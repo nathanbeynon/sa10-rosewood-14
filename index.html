@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta property="og:title" content="14 Rosewood Close, Bryncoch, Neath (SA10 7UL) — 3D Model &amp; Floor Plan" />
-  <meta property="og:description" content="Interactive 3D house &amp; South rear garden explorer with estimated floor plans based on satellite imagery, Aug 2025 Street View, and #15/#17 Rosewood Close." />
+  <meta property="og:title" content="14 Rosewood Close — Vaulted Extension, Garage &amp; Garden Room 3D" />
+  <meta property="og:description" content="Explore a full-width triangular vaulted rear extension matching the main roof pitch, blended garage &amp; cedar garden room, open-plan kitchen island, and Before/After floor plans." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏠</text></svg>" />
-  <title>14 Rosewood Close, Bryncoch, Neath (SA10 7UL) — 3D Plot &amp; Estimated Floor Plan</title>
+  <title>14 Rosewood Close, Bryncoch, Neath (SA10 7UL) — Vaulted Extension &amp; 3D Plot</title>
   <style>
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
-      --surface-2: #0b1220;
       --border: #334155;
       --fg: #f8fafc;
       --muted: #94a3b8;
@@ -26,7 +25,6 @@
     body.theme-light {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #e2e8f0;
       --border: #cbd5e1;
       --fg: #0f172a;
       --muted: #475569;
@@ -58,14 +56,14 @@
     }
     button:hover { border-color: var(--primary); }
     button.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-    button.pill { border-radius: 999px; padding: 5px 11px; }
+    button.walk-btn.active { background: var(--violet); border-color: var(--violet); color: #fff; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
     .hidden { display: none !important; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 8px; }
     .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .ctrl-label { font-size: 12px; color: var(--muted); margin-right: 2px; font-weight: 500; }
     .stage-wrap {
-      position: relative; width: 100%; height: 470px; border-radius: 10px; overflow: hidden;
+      position: relative; width: 100%; height: 485px; border-radius: 10px; overflow: hidden;
       border: 1px solid var(--border); background: #0f172a; touch-action: none;
     }
     @media (max-width: 640px) { .stage-wrap { height: 390px; } }
@@ -74,11 +72,20 @@
     .overlay-top { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 5px; pointer-events: none; }
     .overlay-top button { pointer-events: auto; background: rgba(15,23,42,0.82); color: #f8fafc; border-color: rgba(148,163,184,0.45); backdrop-filter: blur(4px); }
     body.theme-light .overlay-top button { background: rgba(255,255,255,0.92); color: #0f172a; border-color: #cbd5e1; }
+    .walk-banner {
+      position: absolute; top: 8px; right: 8px; max-width: 300px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(15,23,42,0.84); color: #f8fafc; border: 1px solid rgba(192,132,252,0.7);
+      font-size: 11.5px; pointer-events: none; backdrop-filter: blur(4px);
+    }
+    body.theme-light .walk-banner { background: rgba(255,255,255,0.93); color: #0f172a; border-color: #9333ea; }
+    .walk-banner strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
     .hint-pill {
-      position: absolute; bottom: 8px; right: 8px; left: auto; max-width: calc(100% - 16px); font-size: 11px; padding: 4px 9px; border-radius: 999px;
+      position: absolute; bottom: 8px; right: 8px; max-width: calc(100% - 16px); font-size: 11px; padding: 4px 9px; border-radius: 999px;
       background: rgba(15,23,42,0.78); color: #f8fafc; border: 1px solid rgba(148,163,184,0.35); pointer-events: none; text-align: center;
     }
     body.theme-light .hint-pill { background: rgba(255,255,255,0.90); color: #0f172a; border-color: #cbd5e1; }
+    .walk-spots { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 8px; padding: 6px 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+    .walk-spots button { padding: 4px 9px; border-radius: 999px; font-size: 11.5px; }
     .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 9px; }
     @media (max-width: 780px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
     .stat { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
@@ -96,6 +103,11 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
       border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; font-size: 12px;
     }
+    .note-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 12.5px; line-height: 1.5;
+    }
+    .note-box strong { color: var(--fg); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
     th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
@@ -109,12 +121,12 @@
     <header>
       <div class="title">
         <h1>14 Rosewood Close, Bryncoch, Neath (SA10 7UL)</h1>
-        <p>3D Plot &amp; South Garden Explorer · Satellite &amp; Street View Shell · Estimated Floor Plan</p>
+        <p>Vaulted Gable Extension Concept · Blended Garage &amp; Cedar Garden Room · Open-Plan Kitchen / Living</p>
       </div>
       <div class="tabs">
-        <button id="tab-3d" class="active" onclick="switchTab('3d')">3D House &amp; Garden</button>
-        <button id="tab-2d" onclick="switchTab('2d')">Est. 2D Floor Plan</button>
-        <button id="tab-stats" onclick="switchTab('stats')">Sizes &amp; vs Furzeland</button>
+        <button id="tab-3d" class="active" onclick="switchTab('3d')">3D House &amp; Extension</button>
+        <button id="tab-2d" onclick="switchTab('2d')">Before / After Floor Plan</button>
+        <button id="tab-stats" onclick="switchTab('stats')">£200k Budget &amp; Options</button>
         <button onclick="toggleTheme()" title="Switch Light/Dark">☀ / ☾</button>
       </div>
     </header>
@@ -123,141 +135,197 @@
     <div id="panel-3d" class="panel">
       <div class="controls">
         <div class="ctrl-group">
-          <span class="ctrl-label">3D Mode:</span>
+          <span class="ctrl-label">3D View:</span>
           <button id="cut-0" class="active" onclick="setCut(0)">Exterior</button>
+          <button id="cut-3" class="walk-btn" onclick="enterWalk('kitchen')">🚶 Inside Vaulted Ext.</button>
+          <button id="cut-2" onclick="setCut(2)">Ground Floor Plan 3D</button>
           <button id="cut-1" onclick="setCut(1)">1st Floor (Est.)</button>
-          <button id="cut-2" onclick="setCut(2)">Ground Floor (Est.)</button>
         </div>
         <div class="ctrl-group">
-          <span class="ctrl-label">Plot Test:</span>
-          <button id="sc-now" class="active" onclick="setScenario('now')">As-Is (Current)</button>
-          <button id="sc-ext" onclick="setScenario('ext')">Rear Ext. (+22 m²)</button>
-          <button id="sc-nogar" onclick="setScenario('nogar')">No Garage (+20 m²)</button>
+          <span class="ctrl-label">Design:</span>
+          <button id="sc-vault" class="active" onclick="setScenario('vault')">Vaulted + Blended Garage</button>
+          <button id="sc-nogar" onclick="setScenario('nogar')">Vaulted + No Garage</button>
+          <button id="sc-now" onclick="setScenario('now')">As-Is (Current)</button>
           <button id="btn-dims" class="active" onclick="toggleDims()">Labels</button>
           <button onclick="downloadPNG()">Save PNG</button>
         </div>
       </div>
 
+      <div id="finish-bar" class="walk-spots">
+        <span class="ctrl-label">Cladding &amp; Colour:</span>
+        <button id="st-cedar" class="active" onclick="setFinish('cedar')">Warm Cedar + Cream</button>
+        <button id="st-black" onclick="setFinish('black')">Charred Black + Chalk</button>
+        <button id="st-sage" onclick="setFinish('sage')">Sage + Cream</button>
+        <button id="st-orig" onclick="setFinish('orig')">Original Pebbledash</button>
+        <span class="ctrl-label" style="margin-left:6px;">Roof:</span>
+        <button id="rf-slate" class="active" onclick="setRoof('slate')">Dark Slate</button>
+        <button id="rf-zinc" onclick="setRoof('zinc')">Zinc Vault</button>
+        <button id="rf-brown" onclick="setRoof('brown')">Brown Tile</button>
+        <button id="btn-solar" class="active" onclick="toggleSolar()">☀ Solar + Battery: ON</button>
+      </div>
+
+      <div id="walk-bar" class="walk-spots hidden">
+        <span class="ctrl-label">Stand Inside:</span>
+        <button id="wp-kitchen" onclick="enterWalk('kitchen')">From Kitchen / Island</button>
+        <button id="wp-bifold" onclick="enterWalk('bifold')">Looking Back From Patio</button>
+        <button id="wp-sofa" onclick="enterWalk('sofa')">Living Sofa → Garden</button>
+        <button id="wp-dining" onclick="enterWalk('dining')">Dining Table → Vault</button>
+        <button id="wp-gardenrm" onclick="enterWalk('gardenrm')">From Garden Room Deck</button>
+      </div>
+
       <div class="stage-wrap">
         <canvas id="c3d"></canvas>
         <canvas id="hud"></canvas>
-        <div class="overlay-top">
+        <div id="orbit-overlay" class="overlay-top">
+          <button onclick="setCam('garden')">South Garden &amp; Bi-Folds</button>
+          <button onclick="setCam('detail')">Garage Blend Close-Up</button>
           <button onclick="setCam('street')">Street Front (Aug 2025)</button>
-          <button onclick="setCam('garden')">South Rear Garden</button>
-          <button onclick="setCam('overview')">3D Overview</button>
           <button onclick="setCam('aerial')">Top-Down Satellite</button>
         </div>
-        <div class="hint-pill">Drag to orbit · Scroll or pinch to zoom</div>
+        <div id="walk-banner" class="walk-banner hidden">
+          <strong id="wb-title">Open-Plan Vaulted Kitchen / Living</strong>
+          <span id="wb-desc">Full 5.73m vaulted triangle matching main roof pitch, oak collar trusses &amp; 7.3m bi-folds.</span>
+        </div>
+        <div id="hint-pill" class="hint-pill">Drag to orbit · Scroll or pinch to zoom</div>
       </div>
 
       <div class="stat-row">
         <div class="stat">
-          <div class="k">Enclosed South Rear Garden</div>
-          <div class="v green" id="st-garden">~141 m² (1,515 sq ft)</div>
-          <div class="s" id="st-garden-sub">29 m² patio + 112 m² square lawn</div>
+          <div class="k">Vaulted Open-Plan Hub</div>
+          <div class="v" id="st-hub">~63 m² (7.8×8.1m)</div>
+          <div class="s" id="st-hub-sub">+31 m² vaulted ext. · 5.73m peak</div>
         </div>
         <div class="stat">
-          <div class="k">Garage &amp; Driveway (West)</div>
-          <div class="v" id="st-gar">20.3 m² Garage + 50 m² Drive</div>
-          <div class="s" id="st-gar-sub">~2.8×7.2m flat-roof · 3–4 car tandem drive</div>
+          <div class="k">Remaining South Garden</div>
+          <div class="v green" id="st-garden">~99 m² (1,065 sq ft)</div>
+          <div class="s" id="st-garden-sub">After ext. + 10 m² cedar garden rm</div>
         </div>
         <div class="stat">
-          <div class="k">Est. House Floor Area</div>
-          <div class="v">~136 m² (1,464 sq ft)</div>
-          <div class="s">Shell w/ full West dormer · Band E</div>
+          <div class="k">Garage &amp; Garden Room</div>
+          <div class="v" id="st-gar">Blended Garage + 3.6×2.8m</div>
+          <div class="s" id="st-gar-sub">Cedar cladding, anthracite trim &amp; patio doors</div>
         </div>
         <div class="stat">
-          <div class="k">Record Confidence</div>
-          <div class="v amber">Exterior Verified</div>
-          <div class="s">Interior inferred from #15 &amp; #17 Rosewood</div>
+          <div class="k">Upstairs Impact Note</div>
+          <div class="v amber" id="st-note">Bed 2 Window Check</div>
+          <div class="s" id="st-note-sub">Vaulted ridge meets Bed 2 S gable window</div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: 2D ESTIMATED FLOOR PLAN -->
+    <!-- TAB 2: 2D BEFORE / AFTER FLOOR PLAN -->
     <div id="panel-2d" class="panel hidden">
       <div class="controls">
         <div class="ctrl-group">
-          <button id="fp-both" class="active" onclick="setFpView('both')">Both Floors</button>
-          <button id="fp-gf" onclick="setFpView('gf')">Ground Floor Only</button>
-          <button id="fp-ff" onclick="setFpView('ff')">First Floor Only</button>
+          <button id="fp-open" class="active" onclick="setFpMode('open')">Proposed: Open-Plan Vaulted</button>
+          <button id="fp-orig" onclick="setFpMode('orig')">Current (Est. Shell)</button>
         </div>
         <div class="ctrl-group">
-          <span class="badge-est">Estimated Interior — No Published Floorplan / EPC</span>
+          <button id="fp-both" class="active" onclick="setFpView('both')">Both Floors</button>
+          <button id="fp-gf" onclick="setFpView('gf')">Ground Floor</button>
+          <button id="fp-ff" onclick="setFpView('ff')">First Floor</button>
           <button id="fp-furn" class="active" onclick="toggleFpFurn()">Furniture: ON</button>
           <button id="fp-unit" onclick="toggleFpUnit()">Units: Metres (m)</button>
         </div>
       </div>
       <div id="fp-stage" style="width:100%; overflow-x:auto;"></div>
       <div class="fp-footer">
-        <strong id="fp-title">Click or tap any room for estimated size &amp; confidence notes</strong>
-        <span id="fp-note" style="color:var(--muted)">Inferred from identical-shell neighbours #15 (118 m² GIA) &amp; #17 (109 m² EPC) Rosewood Close</span>
+        <strong id="fp-title">Click or tap any room for dimensions &amp; layout notes</strong>
+        <span id="fp-note" style="color:var(--muted)">Proposed layout keeps front bedrooms, stairs &amp; WC intact while opening the full 7.8m rear width</span>
       </div>
     </div>
 
-    <!-- TAB 3: PLOT SIZES & COMPARISON VS 14 FURZELAND DRIVE -->
+    <!-- TAB 3: FULL ARCHITECTURAL MODERNISATION & £200K BUDGET BREAKDOWN -->
     <div id="panel-stats" class="panel hidden">
+      <div class="stat-row" style="margin-top:0; margin-bottom:10px;">
+        <div class="stat">
+          <div class="k">Option A — Smart Core</div>
+          <div class="v">£115k – £135k</div>
+          <div class="s">Vaulted ext., kitchen/island, garage blend, patio</div>
+        </div>
+        <div class="stat">
+          <div class="k">Option B — Full Modern Spec</div>
+          <div class="v green">£175k – £200k</div>
+          <div class="s">+ Render, new roof, windows, solar/battery &amp; garden rm</div>
+        </div>
+        <div class="stat">
+          <div class="k">Solar + Battery Pack (0% VAT)</div>
+          <div class="v">~8.8 kWp + 13.5 kWh</div>
+          <div class="s">~20 all-black panels · wall pack in garage</div>
+        </div>
+        <div class="stat">
+          <div class="k">South Garden Left</div>
+          <div class="v green">~99 m² (Blended)</div>
+          <div class="s">~117 m² if garage removed</div>
+        </div>
+      </div>
+
       <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th>Area / Feature</th>
-              <th>14 Rosewood Close (SA10 7UL)</th>
-              <th>14 Furzeland Drive (SA10 7UF)</th>
-              <th>Notes &amp; Confidence</th>
+              <th>Line Item (2026 South Wales Est.)</th>
+              <th>Scope &amp; Colour / Spec Notes</th>
+              <th>Est. Cost</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Total Plot Area</strong></td>
-              <td><strong>~399 m²</strong> (~0.10 acres)</td>
-              <td>~402–406 m² (~0.10 acres)</td>
-              <td>Satellite calibrated at 0.088 m/px against 2 cars &amp; shell</td>
+              <td><strong>1. Vaulted Rear Extension (31.2 m²)</strong></td>
+              <td>Full-width 7.8×4.0m matching 39.6° pitch, steel beam knock-through, UFH slab, oak collar trusses, 4× Velux, 7.3m anthracite bi-folds + triangular apex glazing</td>
+              <td><strong>£64k – £78k</strong></td>
             </tr>
             <tr>
-              <td><strong>Enclosed Private Garden</strong></td>
-              <td class="green"><strong>~141 m² usable</strong> (12.0×12.9m box)</td>
-              <td>71.6 m² total (42.7 m² open now)</td>
-              <td><strong>~2× total enclosed</strong> · sunny <strong>South-facing</strong> aspect</td>
+              <td><strong>2. Kitchen, Island &amp; Media Wall</strong></td>
+              <td>Matte slate/sage shaker units, double ovens, 2.55m waterfall quartz island + 4 stools, brass tap, fluted-oak media wall &amp; linear fire</td>
+              <td><strong>£26k – £34k</strong></td>
             </tr>
             <tr>
-              <td><strong>Rear Patio &amp; Lawn Breakdown</strong></td>
-              <td>~29 m² rear patio + ~112 m² square lawn</td>
-              <td>Tiered patio + 28.9 m² sheds</td>
-              <td>No oversized shed obstructing the lawn</td>
+              <td><strong>3. Bed 2 Rear Window Fix + Fees</strong></td>
+              <td>Architect, structural calcs, building control + East-side dormer/Velux light for Bed 2 (replaces S gable window met by vaulted roof)</td>
+              <td><strong>£7k – £10k</strong></td>
             </tr>
             <tr>
-              <td><strong>Driveway &amp; Parking</strong></td>
-              <td><strong>~50 m²</strong> (~3.2m × 15.7m West flank)</td>
-              <td>54.2 m² (drive + gravel bay)</td>
-              <td>Brick-paved tandem drive straight to garage door</td>
+              <td><strong>4. Garage Blend (Keep Shell)</strong></td>
+              <td>Re-clad existing 2.8×7.2m garage in matching cedar/black/sage slats, anthracite EPDM coping, roller door &amp; rear sliding patio doors</td>
+              <td><strong>£10k – £14k</strong></td>
             </tr>
             <tr>
-              <td><strong>Garage</strong></td>
-              <td><strong>~20.3 m² intact</strong> (~2.8×7.2m flat-roof)</td>
-              <td>Half-converted (storage + utility)</td>
-              <td>Rear-west flank, white up-and-over door (Aug 2025 SV)</td>
+              <td><strong>5. Exterior Render, Dormers &amp; Windows</strong></td>
+              <td>Full-house silicone K-Rend (warm cream or chalk white), re-clad tile-hung West dormer, replace all uPVC frames in anthracite/black aluminium</td>
+              <td><strong>£22k – £30k</strong></td>
             </tr>
             <tr>
-              <td><strong>Main House Floor Area (Ex. Garage)</strong></td>
-              <td><strong>~136 m² est.</strong> (4–5 beds, Band E)</td>
-              <td>146 m² EPC heated (5 beds)</td>
-              <td>No EPC on file; larger than #15 (121 m²) due to full West dormer</td>
+              <td><strong>6. Roof Replacement (Modern Slate / Zinc)</strong></td>
+              <td>Strip brown tiles → Marley Modern dark grey slate (option: standing-seam zinc on vaulted extension for sharp modern contrast)</td>
+              <td><strong>£14k – £19k</strong></td>
             </tr>
             <tr>
-              <td><strong>Zoopla Guide / Comps</strong></td>
-              <td>Zoopla Est. <strong>£350k</strong> (£330k–£370k)</td>
-              <td>Asking £375k (sold Nov '22 £335k)</td>
-              <td>#15 sold Jul 2025 (£270k); #17 sold Jun 2022 (£285k)</td>
+              <td><strong>7. Solar PV + Home Battery + EV Charger</strong></td>
+              <td>~20× 440W all-black panels (East main slope + West vaulted slope + flat-roof garage tilt array), 13.5 kWh battery + inverter + 7 kW EV charger <em>(UK 0% VAT eligible)</em></td>
+              <td><strong>£11k – £14k</strong></td>
             </tr>
             <tr>
-              <td><strong>Data Provenance</strong></td>
-              <td class="amber">No post-1995 sale / No EPC / No photos</td>
-              <td>Full 2022 listing (28 photos + EPC)</td>
-              <td>Exterior verified; interior layout &amp; sizes are best estimates</td>
+              <td><strong>8. Cedar Garden Room (3.6×2.8m) &amp; Patio</strong></td>
+              <td>Insulated garden office/bar w/ composite deck, anthracite overhanging fascia, power run + porcelain patio terrace wrapping flush from bi-folds</td>
+              <td><strong>£20k – £25k</strong></td>
+            </tr>
+            <tr>
+              <td><strong>9. Contingency (~10%)</strong></td>
+              <td>Groundworks, drainage diversion, steelwork upgrades, finishing buffer</td>
+              <td><strong>£16k – £20k</strong></td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Best 3 Exterior Colour Palettes (Test Live in 3D Tab Above!):</strong><br>
+        • <strong>Warm Cedar + Cream Render (Welsh Scandi — most timeless resale):</strong> Warm off-white silicone render, natural western red cedar vertical slats, dark grey slate roof, RAL 7016 anthracite aluminium frames.<br>
+        • <strong>Charred Black + Chalk White (Bold Modern Barn):</strong> Crisp chalk render, dark Shou Sugi Ban / charred larch cladding, jet-black frames &amp; standing-seam zinc vaulted roof.<br>
+        • <strong>Sage Composite + Cream (Soft Coastal):</strong> Cream render + low-maintenance sage-green fibre-cement cladding, anthracite windows, dark grey slate.<br><br>
+        <strong>Best Place for Solar, Battery &amp; Inverter:</strong> Keep the <strong>Blended Garage</strong>! Mount a <strong>13.5 kWh battery + hybrid inverter + EV charger</strong> cleanly on the garage's dry, frost-free <strong>North-West internal masonry wall</strong> (short cable run to the main board, zero indoor living space lost, safe fire-rated mounting, ventilated). With the East main roof + West vaulted slope + South-facing tilted garage panels, you get <strong>~8.8 kWp generating morning through evening</strong> — ideal for running the open-plan induction hob, EV, and optional Air Source Heat Pump (minus £7,500 BUS grant if eligible!).<br><br>
+        <strong>Resale / Value Reality Check:</strong> On Rosewood Close, <strong>#15</strong> sold Jul 2025 for <strong>£270k</strong> (smaller shell, unmodernised) and Zoopla guides <strong>#14</strong> at ~£350k. Spending the full £180k–£200k creates a stunning forever family home, though you should check local SA10 ceiling prices before viewing it purely as a quick flip — if resale value matters, <strong>Option A (£115k–£135k)</strong> delivers ~85% of the visual impact for much lower capital outlay. <em>(All prices are rough 2026 South Wales guides — always get 3 local builder &amp; MCS solar quotes.)</em>
       </div>
     </div>
   </div>
@@ -268,283 +336,298 @@
     }
 
     let currentTab = '3d';
-    let scenario = 'now';   // 'now' | 'ext' | 'nogar'
-    let cutawayMode = 0;    // 0 = Exterior, 1 = 1st Floor (Est.), 2 = Ground Floor (Est.)
+    let scenario = 'vault'; // 'vault' | 'nogar' | 'now'
+    let cutawayMode = 0;    // 0 = Exterior, 1 = 1st Floor (Est.), 2 = Ground Floor 3D, 3 = Walk Inside Vaulted Ext
+    let finishMode = 'cedar'; // 'cedar' | 'black' | 'sage' | 'orig'
+    let roofMode = 'slate';   // 'slate' | 'zinc' | 'brown'
+    let solarOn = true;
     let showDims = true;
 
-    // World coordinates (1 unit = 1 metre):
-    //   X: West (-X, #12 side, long driveway, full box dormer, garage) -> East (+X, #16 side, central bath dormer)
-    //   Z: North (-Z, Rosewood Close cul-de-sac front) -> South (+Z, sunny enclosed rear patio & lawn)
-    //   Plot span: X = 0.0 .. 12.6, Z = 0.0 .. 32.0 (approx 399 m²)
-    //   Main House Shell: X = 3.6 .. 11.4 (7.8m W-E), Z = 12.2 .. 22.4 (10.2m N-S)
-    //   Garage (Rear-West flank): X = 0.7 .. 3.5 (2.8m), Z = 19.2 .. 26.4 (7.2m)
-    //   Enclosed South Rear Garden: X = 0.5 .. 12.4 (11.9m), Z = 22.4 .. 35.0 (12.6m)
-    let cam = { yaw: -2.42, pitch: 0.54, dist: 33.0, tx: 6.4, ty: 1.6, tz: 19.5 };
+    const FINISHES = {
+      cedar: { wallTex:'render', wallCol:'#f3efe8', baseTex:'render', baseCol:'#e5dfd5', cladTex:'cedar', cladCol:'#ffffff', dormTex:'cedar', dormCol:'#f5ebe0', trim:'#1e293b', frame:'#1e293b', label:'Warm Cedar + Cream Render' },
+      black: { wallTex:'render', wallCol:'#f8fafc', baseTex:'render', baseCol:'#cbd5e1', cladTex:'cedar', cladCol:'#2b2d30', dormTex:'cedar', dormCol:'#272a2e', trim:'#0f172a', frame:'#0f172a', label:'Charred Black + Chalk White' },
+      sage:  { wallTex:'render', wallCol:'#f5f1e8', baseTex:'render', baseCol:'#dcd6c8', cladTex:'cedar', cladCol:'#6f8a78', dormTex:'cedar', dormCol:'#607a69', trim:'#1f2937', frame:'#1f2937', label:'Sage Composite + Cream' },
+      orig:  { wallTex:'pebbledash', wallCol:'#ffffff', baseTex:'brick', baseCol:'#ffffff', cladTex:'pebbledash', cladCol:'#ffffff', dormTex:'darkTile', dormCol:'#ffffff', trim:'#f8fafc', frame:'#ffffff', label:'Original Pebbledash' }
+    };
+    const ROOFS = {
+      slate: { main:'#3f4752', ext:'#334155', flat:'#475569' },
+      zinc:  { main:'#3f4752', ext:'#1e293b', flat:'#334155' },
+      brown: { main:'#ffffff', ext:'#b88664', flat:'#94a3b8' }
+    };
+
+    function setFinish(f) {
+      finishMode = f;
+      ['cedar','black','sage','orig'].forEach(k => document.getElementById('st-'+k).classList.toggle('active', k===f));
+      draw3D();
+    }
+    function setRoof(r) {
+      roofMode = r;
+      ['slate','zinc','brown'].forEach(k => document.getElementById('rf-'+k).classList.toggle('active', k===r));
+      draw3D();
+    }
+    function toggleSolar() {
+      solarOn = !solarOn;
+      const b = document.getElementById('btn-solar');
+      b.classList.toggle('active', solarOn);
+      b.textContent = solarOn ? '☀ Solar + Battery: ON' : '☀ Solar + Battery: OFF';
+      draw3D();
+    }
+
+    // World Coordinates (1 unit = 1m):
+    //   X: West (0.0, #12 side / drive / garage) -> East (12.6, #16 side / bath dormer)
+    //   Z: North (0.0, Rosewood Close cul-de-sac) -> South (35.0, South rear boundary fence)
+    //   Main House Shell: X = 3.60..11.40 (7.80m), Z = 12.20..22.40 (10.20m), eaves 2.72m, ridge 5.95m (pitch = 39.6°)
+    //   Vaulted Rear Ext: X = 3.60..11.40 (7.80m), Z = 22.58..26.58 (4.00m), eaves 2.50m, ridge 5.73m (EXACT same 39.6° pitch!)
+    //   Dark Zinc Link:   Z = 22.40..22.58 (clean 0.18m shadow-gap separation between house & separate vaulted triangle)
+    let cam = { yaw: 1.98, pitch: 0.34, dist: 21.8, tx: 6.4, ty: 2.2, tz: 26.5 };
+    let fpCam = { x: 8.15, y: 1.66, z: 19.35, yaw: 1.72, pitch: 0.03, spot: 'kitchen' };
+
+    const WALK_SPOTS = {
+      kitchen:  { x: 8.20, y: 1.66, z: 19.35, yaw: 1.72,  pitch: 0.04, title: 'From Kitchen & Island', desc: 'Look South past the 2.55m quartz island, 8-seat oak table & soaring 5.73m triangular vaulted ceiling out to the lawn & cedar garden room.' },
+      sofa:     { x: 4.95, y: 1.66, z: 22.10, yaw: 1.32,  pitch: 0.02, title: 'Living Sofa → Garden', desc: 'Relaxed seating zone under the West slope facing the fluted-oak media wall, full-width bi-folds & triangular apex glass.' },
+      dining:   { x: 9.85, y: 1.66, z: 25.05, yaw: -2.05, pitch: 0.14, title: 'Dining Table → Vault', desc: 'Look back up across the exposed oak collar-beam trusses, Velux roof lights, waterfall island & kitchen run.' },
+      bifold:   { x: 7.45, y: 1.72, z: 30.80, yaw: -1.56, pitch: 0.08, title: 'Looking Back From Patio', desc: 'Full-width 7.3m anthracite bi-fold doors, soaring separate vaulted triangle matching the main house pitch, and blended cedar garage on left.' },
+      gardenrm: { x: 3.15, y: 1.72, z: 31.10, yaw: -1.08, pitch: 0.07, title: 'From Garden Room Deck', desc: 'View from the sunlit South-West cedar garden room back across the open lawn toward the vaulted extension & blended garage patio doors.' }
+    };
 
     const canvas = document.getElementById('c3d');
     const hud = document.getElementById('hud');
     const hctx = hud.getContext('2d');
     const gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true, alpha: false });
 
-    function isLight() { return document.body.classList.contains('theme-light'); }
+    const isLight = () => document.body.classList.contains('theme-light');
     function toggleTheme() { document.body.className = isLight() ? 'theme-dark' : 'theme-light'; draw3D(); renderFP(); }
 
     function switchTab(t) {
       currentTab = t;
-      ['3d', '2d', 'stats'].forEach(id => {
-        document.getElementById('tab-' + id).classList.toggle('active', id === t);
-        document.getElementById('panel-' + id).classList.toggle('hidden', id !== t);
+      ['3d','2d','stats'].forEach(id => {
+        document.getElementById('tab-'+id).classList.toggle('active', id===t);
+        document.getElementById('panel-'+id).classList.toggle('hidden', id!==t);
       });
-      if (t === '3d') draw3D();
-      if (t === '2d') renderFP();
+      if (t==='3d') draw3D();
+      if (t==='2d') renderFP();
+    }
+
+    function updateChrome() {
+      const isWalk = (cutawayMode === 3);
+      [0,1,2,3].forEach(i => document.getElementById('cut-'+i).classList.toggle('active', i===cutawayMode));
+      document.getElementById('walk-bar').classList.toggle('hidden', !isWalk);
+      document.getElementById('orbit-overlay').classList.toggle('hidden', isWalk);
+      document.getElementById('walk-banner').classList.toggle('hidden', !isWalk);
+      document.getElementById('hint-pill').textContent = isWalk
+        ? 'Drag to look 360° inside · Pick another spot above'
+        : 'Drag to orbit · Scroll or pinch to zoom';
+      Object.keys(WALK_SPOTS).forEach(k => {
+        const b = document.getElementById('wp-'+k);
+        if (b) b.classList.toggle('active', isWalk && fpCam.spot===k);
+      });
     }
 
     function setScenario(sc) {
       scenario = sc;
-      ['now', 'ext', 'nogar'].forEach(id => document.getElementById('sc-' + id).classList.toggle('active', id === sc));
-      const sg = document.getElementById('st-garden'), sgs = document.getElementById('st-garden-sub');
-      const sr = document.getElementById('st-gar'), srs = document.getElementById('st-gar-sub');
-      if (sc === 'now') {
-        sg.textContent = '~141 m² (1,515 sq ft)';
-        sgs.textContent = '29 m² patio + 112 m² square lawn';
-        sr.textContent = '20.3 m² Garage + 50 m² Drive';
-        srs.textContent = '~2.8×7.2m flat-roof · 3–4 car tandem drive';
-      } else if (sc === 'ext') {
-        sg.textContent = '~119 m² (1,280 sq ft)';
-        sgs.textContent = 'Still 1.7× larger than Furzeland total!';
-        sr.textContent = '20.3 m² Garage + 50 m² Drive';
-        srs.textContent = 'With 6.0×3.6m South rear extension added';
+      ['vault','nogar','now'].forEach(id => document.getElementById('sc-'+id).classList.toggle('active', id===sc));
+      const h = document.getElementById('st-hub'), hs = document.getElementById('st-hub-sub');
+      const g = document.getElementById('st-garden'), gs = document.getElementById('st-garden-sub');
+      const gr = document.getElementById('st-gar'), grs = document.getElementById('st-gar-sub');
+      const n = document.getElementById('st-note'), ns = document.getElementById('st-note-sub');
+      if (sc === 'vault') {
+        h.textContent = '~63 m² (7.8×8.1m)'; hs.textContent = '+31 m² vaulted ext. · 5.73m peak';
+        g.textContent = '~99 m² (1,065 sq ft)'; gs.textContent = 'After ext. + 10 m² cedar garden rm';
+        gr.textContent = 'Blended Garage + 3.6×2.8m'; grs.textContent = 'Cedar clad, anthracite trim & patio doors';
+        n.textContent = 'Bed 2 Window Check'; ns.textContent = 'Ridge meets Bed 2 S gable window';
+      } else if (sc === 'nogar') {
+        h.textContent = '~63 m² (7.8×8.1m)'; hs.textContent = '+31 m² vaulted ext. · 5.73m peak';
+        g.textContent = '~117 m² (1,259 sq ft)'; gs.textContent = 'Full West side opened + evening sun!';
+        gr.textContent = 'Removed + 4.2×3.0m Rm'; grs.textContent = 'Larger garden rm tucked on West boundary';
+        n.textContent = 'Bed 2 Window Check'; ns.textContent = 'Ridge meets Bed 2 S gable window';
       } else {
-        sg.textContent = '~161 m² (1,733 sq ft)';
-        sgs.textContent = 'Full West side + South rear opened up';
-        sr.textContent = 'Garage Removed (+20.3 m²)';
-        srs.textContent = 'Long tandem driveway retained';
+        h.textContent = '~30 m² (Split Rooms)'; hs.textContent = 'Separate Lounge & Kitchen';
+        g.textContent = '~141 m² (1,515 sq ft)'; gs.textContent = '29 m² patio + 112 m² square lawn';
+        gr.textContent = '20.3 m² Existing Garage'; grs.textContent = 'Flat felt roof & white up-and-over door';
+        n.textContent = 'Exterior Verified'; ns.textContent = 'Interior est. from #15 & #17 Rosewood';
+      }
+      if (cutawayMode === 3 && sc === 'now') {
+        cutawayMode = 0; updateChrome();
       }
       draw3D();
     }
 
     function setCut(c) {
       cutawayMode = c;
-      [0, 1, 2].forEach(i => document.getElementById('cut-' + i).classList.toggle('active', i === c));
-      if (c > 0 && cam.pitch < 0.55) cam.pitch = 0.68;
-      if (c > 0 && cam.dist > 26) cam.dist = 23.5;
-      draw3D();
+      if (c > 0 && c < 3) { cam.pitch = Math.max(cam.pitch, 0.65); cam.dist = Math.min(cam.dist, 24.5); cam.tz = 21.5; }
+      updateChrome(); draw3D();
     }
 
-    function toggleDims() {
-      showDims = !showDims;
-      document.getElementById('btn-dims').classList.toggle('active', showDims);
-      draw3D();
+    function enterWalk(spotKey) {
+      if (scenario === 'now') setScenario('vault');
+      const sp = WALK_SPOTS[spotKey] || WALK_SPOTS.kitchen;
+      cutawayMode = 3;
+      fpCam = { x: sp.x, y: sp.y, z: sp.z, yaw: sp.yaw, pitch: sp.pitch, spot: spotKey };
+      document.getElementById('wb-title').textContent = sp.title;
+      document.getElementById('wb-desc').textContent = sp.desc;
+      updateChrome(); draw3D();
     }
+
+    function toggleDims() { showDims = !showDims; document.getElementById('btn-dims').classList.toggle('active', showDims); draw3D(); }
 
     function setCam(preset) {
-      if (preset === 'street') cam = { yaw: -1.82, pitch: 0.24, dist: 23.5, tx: 6.4, ty: 2.2, tz: 16.5 };
-      else if (preset === 'garden') cam = { yaw: 1.98, pitch: 0.52, dist: 22.0, tx: 6.6, ty: 1.2, tz: 26.5 };
-      else if (preset === 'aerial') cam = { yaw: 1.5708, pitch: 1.48, dist: 38.5, tx: 6.5, ty: 0.0, tz: 19.5 };
-      else cam = { yaw: -2.42, pitch: 0.54, dist: 33.0, tx: 6.4, ty: 1.6, tz: 19.5 };
+      if (cutawayMode === 3) cutawayMode = 0;
+      updateChrome();
+      if (preset === 'garden') cam = { yaw: 1.98, pitch: 0.34, dist: 21.8, tx: 6.4, ty: 2.2, tz: 26.5 };
+      else if (preset === 'detail') cam = { yaw: 2.52, pitch: 0.34, dist: 16.5, tx: 4.5, ty: 2.0, tz: 25.0 };
+      else if (preset === 'street') cam = { yaw: -1.88, pitch: 0.24, dist: 24.0, tx: 6.4, ty: 2.2, tz: 16.5 };
+      else cam = { yaw: 1.5708, pitch: 1.48, dist: 38.5, tx: 6.5, ty: 0.0, tz: 20.5 };
       draw3D();
     }
 
     function downloadPNG() {
       draw3D();
-      const out = document.createElement('canvas');
-      out.width = canvas.width; out.height = canvas.height;
-      const octx = out.getContext('2d');
-      octx.drawImage(canvas, 0, 0);
-      octx.drawImage(hud, 0, 0);
-      const link = document.createElement('a');
-      link.download = `14-Rosewood-Close-${scenario}.png`;
-      link.href = out.toDataURL('image/png');
-      link.click();
+      const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height;
+      const oc = out.getContext('2d'); oc.drawImage(canvas,0,0); oc.drawImage(hud,0,0);
+      const a = document.createElement('a'); a.download = `14-Rosewood-${scenario}-${cutawayMode}.png`; a.href = out.toDataURL('image/png'); a.click();
     }
 
-    // --- CAMERA & PROJECTION ---
     function getCameraBasis() {
-      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
-      const eye = [cam.tx + cam.dist * cp * cy, cam.ty + cam.dist * sp, cam.tz + cam.dist * cp * sy];
-      let fx = cam.tx - eye[0], fy = cam.ty - eye[1], fz = cam.tz - eye[2];
-      const fl = Math.hypot(fx, fy, fz) || 1;
-      fx /= fl; fy /= fl; fz /= fl;
-      let rx = -fz, ry = 0, rz = fx;
-      const rl = Math.hypot(rx, rz) || 1;
-      rx /= rl; rz /= rl;
-      const ux = ry * fz - rz * fy, uy = rz * fx - rx * fz, uz = rx * fy - ry * fx;
-      return { eye, f: [fx, fy, fz], r: [rx, ry, rz], u: [ux, uy, uz], fovMul: 1.15 };
+      if (cutawayMode === 3) {
+        const cp=Math.cos(fpCam.pitch), sp=Math.sin(fpCam.pitch), cy=Math.cos(fpCam.yaw), sy=Math.sin(fpCam.yaw);
+        const fx=cp*cy, fy=sp, fz=cp*sy;
+        let rx=-fz, rz=fx; const rl=Math.hypot(rx,rz)||1; rx/=rl; rz/=rl;
+        return { eye:[fpCam.x,fpCam.y,fpCam.z], f:[fx,fy,fz], r:[rx,0,rz], u:[-rz*fy,rz*fx-rx*fz,rx*fy], fovMul:0.70 };
+      }
+      const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch), cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw);
+      const eye=[cam.tx+cam.dist*cp*cy, cam.ty+cam.dist*sp, cam.tz+cam.dist*cp*sy];
+      let fx=cam.tx-eye[0], fy=cam.ty-eye[1], fz=cam.tz-eye[2]; const fl=Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
+      let rx=-fz, rz=fx; const rl=Math.hypot(rx,rz)||1; rx/=rl; rz/=rl;
+      return { eye, f:[fx,fy,fz], r:[rx,0,rz], u:[-rz*fy,rz*fx-rx*fz,rx*fy], fovMul:1.12 };
     }
 
-    function projectPt(pt, basis, w, h) {
-      const dx = pt[0] - basis.eye[0], dy = pt[1] - basis.eye[1], dz = pt[2] - basis.eye[2];
-      const cx = dx * basis.r[0] + dy * basis.r[1] + dz * basis.r[2];
-      const cy = dx * basis.u[0] + dy * basis.u[1] + dz * basis.u[2];
-      const cz = dx * basis.f[0] + dy * basis.f[1] + dz * basis.f[2];
+    function projectPt(pt, b, w, h) {
+      const dx=pt[0]-b.eye[0], dy=pt[1]-b.eye[1], dz=pt[2]-b.eye[2];
+      const cx=dx*b.r[0]+dy*b.r[1]+dz*b.r[2], cy=dx*b.u[0]+dy*b.u[1]+dz*b.u[2], cz=dx*b.f[0]+dy*b.f[1]+dz*b.f[2];
       if (cz < 0.25) return null;
-      const fov = Math.min(w, h) * (basis.fovMul || 1.15);
-      return [w * 0.5 + (cx / cz) * fov, h * 0.5 - (cy / cz) * fov, cz];
+      const fov = Math.min(w, h) * (b.fovMul || 1.12);
+      return [w*0.5+(cx/cz)*fov, h*0.5-(cy/cz)*fov, cz];
     }
 
-    // --- PROCEDURAL WEBGL 1.0 TEXTURES & Z-BUFFERED ENGINE ---
-    const SUN_RAW = [-0.45, 0.78, 0.42];
-    const SUN_LEN = Math.hypot(SUN_RAW[0], SUN_RAW[1], SUN_RAW[2]);
-    const SUN = [SUN_RAW[0]/SUN_LEN, SUN_RAW[1]/SUN_LEN, SUN_RAW[2]/SUN_LEN];
-
-    let glProg = null, glLoc = null, glTex = {};
-    let sceneCacheKey = '', sceneBatches = null;
+    // --- PROCEDURAL WEBGL 1.0 ENGINE ---
+    const SUN_RAW = [-0.42, 0.76, 0.48], SL = Math.hypot(...SUN_RAW), SUN = SUN_RAW.map(v=>v/SL);
+    let glProg=null, glLoc=null, glTex={}, sceneKey='', sceneBatches=null;
 
     function initGL() {
       if (!gl || glProg) return;
-      const vsSrc = `
-        attribute vec3 aPos; attribute vec3 aNorm; attribute vec2 aUV;
-        uniform mat4 uMVP;
-        varying vec3 vNorm; varying vec2 vUV; varying vec3 vWorld;
-        void main() { vNorm = aNorm; vUV = aUV; vWorld = aPos; gl_Position = uMVP * vec4(aPos, 1.0); }
-      `;
-      const fsSrc = `
-        precision mediump float;
-        varying vec3 vNorm; varying vec2 vUV; varying vec3 vWorld;
-        uniform sampler2D uTex; uniform vec2 uTexScale; uniform vec4 uColor;
-        uniform vec3 uSun; uniform vec3 uEye;
-        uniform float uShiny; uniform float uUnlit; uniform float uIndoor;
-        void main() {
-          vec3 tex = texture2D(uTex, vUV * uTexScale).rgb;
-          vec3 base = tex * uColor.rgb;
+      const vs = `attribute vec3 aPos,aNorm; attribute vec2 aUV; uniform mat4 uMVP; varying vec3 vNorm,vWorld; varying vec2 vUV;
+        void main(){ vNorm=aNorm; vUV=aUV; vWorld=aPos; gl_Position=uMVP*vec4(aPos,1.0); }`;
+      const fs = `precision mediump float; varying vec3 vNorm,vWorld; varying vec2 vUV;
+        uniform sampler2D uTex; uniform vec2 uTexScale; uniform vec4 uColor; uniform vec3 uSun,uEye;
+        uniform float uShiny,uUnlit,uIndoor;
+        void main(){
+          vec3 base = texture2D(uTex, vUV * uTexScale).rgb * uColor.rgb;
           if (uUnlit > 0.5) { gl_FragColor = vec4(base, uColor.a); return; }
-          vec3 N = normalize(vNorm);
-          vec3 V = normalize(uEye - vWorld);
+          vec3 N = normalize(vNorm), V = normalize(uEye - vWorld);
           if (uIndoor > 0.5 && dot(N, V) < 0.0) N = -N;
           float ndl = max(dot(N, uSun), 0.0);
-          float backBounce = max(dot(N, -uSun), 0.0) * 0.24;
+          float back = max(dot(N, -uSun), 0.0) * 0.24;
           float hemi = N.y * 0.5 + 0.5;
-          vec3 ambient = mix(vec3(0.42, 0.44, 0.48), vec3(0.72, 0.76, 0.82), hemi);
-          vec3 roomFill = uIndoor > 0.5 ? vec3(0.24, 0.22, 0.20) * max(1.0 - abs(N.y)*0.35, 0.4) : vec3(0.0);
-          vec3 sunCol = vec3(1.02, 0.98, 0.90) * (ndl * (uIndoor > 0.5 ? 0.52 : 0.76) + backBounce);
-          vec3 lit = base * (ambient * 0.84 + sunCol + roomFill);
+          vec3 amb = mix(vec3(0.44,0.45,0.49), vec3(0.73,0.77,0.82), hemi);
+          vec3 fill = uIndoor > 0.5 ? vec3(0.28,0.26,0.22) * max(1.0-abs(N.y)*0.25, 0.55) : vec3(0.0);
+          vec3 sunC = vec3(1.02,0.98,0.91) * (ndl * (uIndoor > 0.5 ? 0.45 : 0.78) + back);
+          vec3 lit = base * (amb * 0.86 + sunC + fill);
           if (uShiny > 0.01) {
-            float fres = pow(1.0 - max(dot(N, V), 0.0), 2.4);
-            lit = mix(lit, vec3(0.86, 0.94, 1.0), fres * uShiny);
+            float fres = pow(1.0 - max(dot(N, V), 0.0), 2.3);
+            lit = mix(lit, vec3(0.84,0.93,1.0), fres * uShiny);
           }
-          gl_FragColor = vec4(clamp(lit, 0.0, 1.0), uColor.a);
-        }
-      `;
-      const comp = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
-      glProg = gl.createProgram();
-      gl.attachShader(glProg, comp(gl.VERTEX_SHADER, vsSrc));
-      gl.attachShader(glProg, comp(gl.FRAGMENT_SHADER, fsSrc));
-      gl.linkProgram(glProg);
-      gl.useProgram(glProg);
+          gl_FragColor = vec4(clamp(lit,0.0,1.0), uColor.a);
+        }`;
+      const comp = (t,s) => { const sh=gl.createShader(t); gl.shaderSource(sh,s); gl.compileShader(sh); return sh; };
+      glProg = gl.createProgram(); gl.attachShader(glProg,comp(gl.VERTEX_SHADER,vs)); gl.attachShader(glProg,comp(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(glProg); gl.useProgram(glProg);
       glLoc = {
-        aPos: gl.getAttribLocation(glProg, 'aPos'), aNorm: gl.getAttribLocation(glProg, 'aNorm'), aUV: gl.getAttribLocation(glProg, 'aUV'),
-        uMVP: gl.getUniformLocation(glProg, 'uMVP'), uTex: gl.getUniformLocation(glProg, 'uTex'), uTexScale: gl.getUniformLocation(glProg, 'uTexScale'),
-        uColor: gl.getUniformLocation(glProg, 'uColor'), uSun: gl.getUniformLocation(glProg, 'uSun'), uEye: gl.getUniformLocation(glProg, 'uEye'),
-        uShiny: gl.getUniformLocation(glProg, 'uShiny'), uUnlit: gl.getUniformLocation(glProg, 'uUnlit'), uIndoor: gl.getUniformLocation(glProg, 'uIndoor')
+        aPos:gl.getAttribLocation(glProg,'aPos'), aNorm:gl.getAttribLocation(glProg,'aNorm'), aUV:gl.getAttribLocation(glProg,'aUV'),
+        uMVP:gl.getUniformLocation(glProg,'uMVP'), uTex:gl.getUniformLocation(glProg,'uTex'), uTexScale:gl.getUniformLocation(glProg,'uTexScale'),
+        uColor:gl.getUniformLocation(glProg,'uColor'), uSun:gl.getUniformLocation(glProg,'uSun'), uEye:gl.getUniformLocation(glProg,'uEye'),
+        uShiny:gl.getUniformLocation(glProg,'uShiny'), uUnlit:gl.getUniformLocation(glProg,'uUnlit'), uIndoor:gl.getUniformLocation(glProg,'uIndoor')
       };
-      const makeTex = (fn) => {
-        const c = document.createElement('canvas'); c.width = 256; c.height = 256; fn(c.getContext('2d'), 256);
-        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        return t;
+      const mk = fn => {
+        const c=document.createElement('canvas'); c.width=256; c.height=256; fn(c.getContext('2d'),256);
+        const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+        gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); return t;
       };
-      let seed = 77; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-      glTex.solid = makeTex((c,s) => { c.fillStyle = '#ffffff'; c.fillRect(0,0,s,s); });
-      glTex.pebbledash = makeTex((c,s) => {
-        c.fillStyle = '#e7dfd1'; c.fillRect(0,0,s,s);
-        for (let i=0;i<4000;i++) { const v=192+Math.floor(rnd()*46); c.fillStyle=`rgb(${v},${v-8},${v-18})`; c.fillRect(rnd()*s,rnd()*s,1.5,1.5); }
+      let sd=77; const rnd=()=>{ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; };
+      glTex.solid = mk((c,s)=>{ c.fillStyle='#fff'; c.fillRect(0,0,s,s); });
+      glTex.pebbledash = mk((c,s)=>{ c.fillStyle='#e7dfd1'; c.fillRect(0,0,s,s); for(let i=0;i<3800;i++){ const v=192+Math.floor(rnd()*46); c.fillStyle=`rgb(${v},${v-8},${v-18})`; c.fillRect(rnd()*s,rnd()*s,1.5,1.5); }});
+      glTex.render = mk((c,s)=>{ c.fillStyle='#f3efe8'; c.fillRect(0,0,s,s); for(let i=0;i<2800;i++){ const v=230+Math.floor(rnd()*22); c.fillStyle=`rgb(${v},${v-3},${v-7})`; c.fillRect(rnd()*s,rnd()*s,1.8,1.8); }});
+      glTex.cedar = mk((c,s)=>{
+        // Architectural vertical cedar slats with dark shadow gaps!
+        c.fillStyle='#2a1a10'; c.fillRect(0,0,s,s);
+        const slats=16, sw=s/slats;
+        for (let i=0;i<slats;i++) {
+          const v=(rnd()-0.5)*28;
+          c.fillStyle=`rgb(${Math.round(182+v)},${Math.round(118+v*0.65)},${Math.round(62+v*0.4)})`;
+          c.fillRect(i*sw+1.5, 0, sw-3, s);
+          c.fillStyle='rgba(90,45,15,0.12)';
+          for (let g=0;g<8;g++) c.fillRect(i*sw+3+rnd()*(sw-6), rnd()*s, 1.2, 30);
+        }
       });
-      glTex.brick = makeTex((c,s) => {
-        c.fillStyle = '#cfc7bc'; c.fillRect(0,0,s,s);
-        const rows=16, cols=6, rh=s/rows, cw=s/cols;
-        for (let r=0;r<rows;r++) { const off=(r%2)*(cw*0.5); for (let col=-1;col<=cols;col++) {
-          const red=128+Math.floor(rnd()*38), grn=54+Math.floor(rnd()*20), blu=40+Math.floor(rnd()*16);
-          c.fillStyle=`rgb(${red},${grn},${blu})`; c.fillRect(col*cw+off+1.5,r*rh+1.5,cw-3,rh-2.5);
+      glTex.brick = mk((c,s)=>{
+        c.fillStyle='#cfc7bc'; c.fillRect(0,0,s,s); const rows=16,cols=6,rh=s/rows,cw=s/cols;
+        for(let r=0;r<rows;r++){ const off=(r%2)*cw*0.5; for(let col=-1;col<=cols;col++){
+          c.fillStyle=`rgb(${128+Math.floor(rnd()*38)},${54+Math.floor(rnd()*20)},${40+Math.floor(rnd()*16)})`;
+          c.fillRect(col*cw+off+1.5,r*rh+1.5,cw-3,rh-2.5);
         }}
       });
-      glTex.blockPave = makeTex((c,s) => {
-        c.fillStyle = '#a89f91'; c.fillRect(0,0,s,s);
-        const rows=14, cols=8, rh=s/rows, cw=s/cols;
-        for (let r=0;r<rows;r++) { const off=(r%2)*(cw*0.5); for (let col=-1;col<=cols;col++) {
-          const red=145+Math.floor(rnd()*34), grn=92+Math.floor(rnd()*24), blu=78+Math.floor(rnd()*18);
-          c.fillStyle=`rgb(${red},${grn},${blu})`; c.fillRect(col*cw+off+1,r*rh+1,cw-2,rh-2);
+      glTex.blockPave = mk((c,s)=>{
+        c.fillStyle='#a89f91'; c.fillRect(0,0,s,s); const rows=14,cols=8,rh=s/rows,cw=s/cols;
+        for(let r=0;r<rows;r++){ const off=(r%2)*cw*0.5; for(let col=-1;col<=cols;col++){
+          c.fillStyle=`rgb(${145+Math.floor(rnd()*34)},${92+Math.floor(rnd()*24)},${78+Math.floor(rnd()*18)})`;
+          c.fillRect(col*cw+off+1,r*rh+1,cw-2,rh-2);
         }}
       });
-      glTex.roofTile = makeTex((c,s) => {
-        c.fillStyle = '#735340'; c.fillRect(0,0,s,s);
-        const rows=14, cols=12, rh=s/rows, cw=s/cols;
-        for (let r=0;r<rows;r++) { for (let col=0;col<cols;col++) {
+      glTex.roofTile = mk((c,s)=>{
+        c.fillStyle='#735340'; c.fillRect(0,0,s,s); const rows=14,cols=12,rh=s/rows,cw=s/cols;
+        for(let r=0;r<rows;r++){ for(let col=0;col<cols;col++){
           const v=(rnd()-0.5)*18; c.fillStyle=`rgb(${Math.round(116+v)},${Math.round(82+v*0.7)},${Math.round(64+v*0.5)})`;
           c.fillRect(col*cw+0.5,r*rh,cw-1,rh-1.8);
         } c.fillStyle='rgba(28,14,8,0.34)'; c.fillRect(0,(r+1)*rh-2,s,2); }
       });
-      glTex.darkTile = makeTex((c,s) => {
-        c.fillStyle = '#4e3123'; c.fillRect(0,0,s,s);
-        const rows=16, cols=14, rh=s/rows, cw=s/cols;
-        for (let r=0;r<rows;r++) { for (let col=0;col<cols;col++) {
+      glTex.darkTile = mk((c,s)=>{
+        c.fillStyle='#4e3123'; c.fillRect(0,0,s,s); const rows=16,cols=14,rh=s/rows,cw=s/cols;
+        for(let r=0;r<rows;r++){ for(let col=0;col<cols;col++){
           const v=(rnd()-0.5)*14; c.fillStyle=`rgb(${Math.round(78+v)},${Math.round(49+v*0.7)},${Math.round(35+v*0.6)})`;
           c.fillRect(col*cw+0.5,r*rh,cw-1,rh-1.5);
         } c.fillStyle='rgba(15,8,4,0.38)'; c.fillRect(0,(r+1)*rh-1.5,s,1.5); }
       });
-      glTex.oakFloor = makeTex((c,s) => {
-        c.fillStyle = '#c89254'; c.fillRect(0,0,s,s);
-        const planks=10, pw=s/planks;
-        for (let p=0;p<planks;p++) { const b=182+Math.floor((rnd()-0.5)*30); c.fillStyle=`rgb(${b+18},${Math.round(b*0.76)},${Math.round(b*0.44)})`;
-          c.fillRect(p*pw+1,0,pw-1.5,s); c.fillStyle='rgba(70,36,12,0.28)'; c.fillRect(p*pw,0,1.2,s); }
+      glTex.oakFloor = mk((c,s)=>{
+        c.fillStyle='#c89254'; c.fillRect(0,0,s,s); const n=10, pw=s/n;
+        for(let p=0;p<n;p++){ const b=188+Math.floor((rnd()-0.5)*28); c.fillStyle=`rgb(${b+16},${Math.round(b*0.78)},${Math.round(b*0.47)})`;
+          c.fillRect(p*pw+1,0,pw-1.5,s); c.fillStyle='rgba(70,36,12,0.25)'; c.fillRect(p*pw,0,1.2,s); }
       });
-      glTex.carpet = makeTex((c,s) => {
-        c.fillStyle = '#e5e0d8'; c.fillRect(0,0,s,s);
-        for (let i=0;i<4500;i++) { const v=210+Math.floor(rnd()*38); c.fillStyle=`rgb(${v},${v},${v})`; c.fillRect(rnd()*s,rnd()*s,1.6,1.6); }
-      });
-      glTex.paving = makeTex((c,s) => {
-        c.fillStyle = '#8b8378'; c.fillRect(0,0,s,s);
-        const n=4, st=s/n;
-        for (let r=0;r<n;r++) for (let col=0;col<n;col++) { const sh=196+Math.floor(rnd()*22); c.fillStyle=`rgb(${sh},${sh-8},${sh-18})`; c.fillRect(col*st+2,r*st+2,st-4,st-4); }
-      });
-      glTex.grass = makeTex((c,s) => {
-        c.fillStyle = '#4d7c0f'; c.fillRect(0,0,s,s);
-        for (let i=0;i<4500;i++) { c.fillStyle=rnd()>0.5?'rgba(132,204,22,0.28)':'rgba(20,83,45,0.24)'; c.fillRect(rnd()*s,rnd()*s,2,3); }
-      });
-      glTex.hedge = makeTex((c,s) => {
-        c.fillStyle = '#166534'; c.fillRect(0,0,s,s);
-        for (let i=0;i<2600;i++) { c.fillStyle=rnd()>0.45?'rgba(34,197,94,0.34)':'rgba(5,46,22,0.36)'; c.beginPath(); c.arc(rnd()*s,rnd()*s,1.5+rnd()*2.5,0,Math.PI*2); c.fill(); }
-      });
-      glTex.wood = makeTex((c,s) => {
-        c.fillStyle = '#9a5428'; c.fillRect(0,0,s,s);
-        const rows=12, rh=s/rows;
-        for (let r=0;r<rows;r++) { const v=(rnd()-0.5)*18; c.fillStyle=`rgb(${Math.round(158+v)},${Math.round(88+v*0.6)},${Math.round(42+v*0.4)})`;
-          c.fillRect(0,r*rh,s,rh-1.5); c.fillStyle='rgba(40,18,6,0.32)'; c.fillRect(0,(r+1)*rh-1.5,s,1.5); }
-      });
-      glTex.tarmac = makeTex((c,s) => {
-        c.fillStyle = '#3b4554'; c.fillRect(0,0,s,s);
-        for (let i=0;i<3600;i++) { const v=46+Math.floor(rnd()*30); c.fillStyle=`rgb(${v},${v+5},${v+12})`; c.fillRect(rnd()*s,rnd()*s,1.8,1.8); }
-      });
-      glTex.felt = makeTex((c,s) => {
-        c.fillStyle = '#94a3b8'; c.fillRect(0,0,s,s);
-        for (let i=0;i<4000;i++) { const v=115+Math.floor(rnd()*65); c.fillStyle=`rgb(${v},${v+4},${v+8})`; c.fillRect(rnd()*s,rnd()*s,2,2); }
-      });
+      glTex.carpet = mk((c,s)=>{ c.fillStyle='#e5e0d8'; c.fillRect(0,0,s,s); for(let i=0;i<4000;i++){ const v=210+Math.floor(rnd()*38); c.fillStyle=`rgb(${v},${v},${v})`; c.fillRect(rnd()*s,rnd()*s,1.6,1.6); }});
+      glTex.paving = mk((c,s)=>{ c.fillStyle='#a8a29e'; c.fillRect(0,0,s,s); const n=4,st=s/n; for(let r=0;r<n;r++) for(let col=0;col<n;col++){ const sh=204+Math.floor(rnd()*20); c.fillStyle=`rgb(${sh},${sh-4},${sh-10})`; c.fillRect(col*st+2,r*st+2,st-4,st-4); }});
+      glTex.grass = mk((c,s)=>{ c.fillStyle='#4d7c0f'; c.fillRect(0,0,s,s); for(let i=0;i<4200;i++){ c.fillStyle=rnd()>0.5?'rgba(132,204,22,0.28)':'rgba(20,83,45,0.24)'; c.fillRect(rnd()*s,rnd()*s,2,3); }});
+      glTex.hedge = mk((c,s)=>{ c.fillStyle='#166534'; c.fillRect(0,0,s,s); for(let i=0;i<2400;i++){ c.fillStyle=rnd()>0.45?'rgba(34,197,94,0.34)':'rgba(5,46,22,0.36)'; c.beginPath(); c.arc(rnd()*s,rnd()*s,1.5+rnd()*2.5,0,Math.PI*2); c.fill(); }});
+      glTex.wood = mk((c,s)=>{ c.fillStyle='#9a5428'; c.fillRect(0,0,s,s); const rows=12,rh=s/rows; for(let r=0;r<rows;r++){ const v=(rnd()-0.5)*18; c.fillStyle=`rgb(${Math.round(158+v)},${Math.round(88+v*0.6)},${Math.round(42+v*0.4)})`; c.fillRect(0,r*rh,s,rh-1.5); }});
+      glTex.tarmac = mk((c,s)=>{ c.fillStyle='#3b4554'; c.fillRect(0,0,s,s); for(let i=0;i<3200;i++){ const v=46+Math.floor(rnd()*30); c.fillStyle=`rgb(${v},${v+5},${v+12})`; c.fillRect(rnd()*s,rnd()*s,1.8,1.8); }});
+      glTex.felt = mk((c,s)=>{ c.fillStyle='#94a3b8'; c.fillRect(0,0,s,s); for(let i=0;i<3500;i++){ const v=115+Math.floor(rnd()*65); c.fillStyle=`rgb(${v},${v+4},${v+8})`; c.fillRect(rnd()*s,rnd()*s,2,2); }});
     }
 
-    const hexToVec4 = (h, a = 1) => { const c = h.replace('#',''); return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255, a]; };
+    const h2v = (h, a=1) => { const c=h.replace('#',''); return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255, a]; };
 
-    function createCollector() {
+    function createCol() {
       const map = new Map();
-      const getArr = (tex, ts, col, alpha=1, shiny=0, unlit=0, indoor=0) => {
+      const get = (tex, ts, col, alpha=1, shiny=0, unlit=0, indoor=0) => {
         const k = `${tex}|${ts[0]}|${ts[1]}|${col}|${alpha}|${shiny}|${unlit}|${indoor}`;
-        if (!map.has(k)) map.set(k, { tex, ts, color: hexToVec4(col, alpha), alpha, shiny, unlit, indoor, pos:[], norm:[], uv:[] });
+        if (!map.has(k)) map.set(k, { tex, ts, color:h2v(col,alpha), alpha, shiny, unlit, indoor, pos:[], norm:[], uv:[] });
         return map.get(k);
       };
-      const tri = (b, p0, p1, p2, uv0, uv1, uv2) => {
-        const ax=p1[0]-p0[0], ay=p1[1]-p0[1], az=p1[2]-p0[2];
-        const bx=p2[0]-p0[0], by=p2[1]-p0[1], bz=p2[2]-p0[2];
-        let nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
-        const nl=Math.hypot(nx,ny,nz)||1; nx/=nl; ny/=nl; nz/=nl;
-        b.pos.push(...p0,...p1,...p2); b.norm.push(nx,ny,nz,nx,ny,nz,nx,ny,nz); b.uv.push(...uv0,...uv1,...uv2);
+      const tri = (b,p0,p1,p2,u0,u1,u2) => {
+        const ax=p1[0]-p0[0], ay=p1[1]-p0[1], az=p1[2]-p0[2], bx=p2[0]-p0[0], by=p2[1]-p0[1], bz=p2[2]-p0[2];
+        let nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx; const nl=Math.hypot(nx,ny,nz)||1; nx/=nl; ny/=nl; nz/=nl;
+        b.pos.push(...p0,...p1,...p2); b.norm.push(nx,ny,nz,nx,ny,nz,nx,ny,nz); b.uv.push(...u0,...u1,...u2);
       };
-      const quad = (b, p0, p1, p2, p3, u=1, v=1) => { tri(b,p0,p1,p2,[0,0],[u,0],[u,v]); tri(b,p0,p2,p3,[0,0],[u,v],[0,v]); };
+      const quad = (b,p0,p1,p2,p3,u=1,v=1) => { tri(b,p0,p1,p2,[0,0],[u,0],[u,v]); tri(b,p0,p2,p3,[0,0],[u,v],[0,v]); };
       const box = (x0,y0,z0,x1,y1,z1,tex,col='#ffffff',o={}) => {
         if (x1<=x0||y1<=y0||z1<=z0) return;
-        const b = getArr(tex, o.ts||[0.5,0.5], col, o.alpha??1, o.shiny??0, o.unlit??0, o.indoor??0);
-        const w=x1-x0, h=y1-y0, d=z1-z0;
+        const b=get(tex,o.ts||[0.5,0.5],col,o.alpha??1,o.shiny??0,o.unlit??0,o.indoor??0), w=x1-x0, h=y1-y0, d=z1-z0;
         if (!o.noTop) quad(b,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],w,d);
         if (!o.noBot) quad(b,[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],w,d);
         quad(b,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],d,h);
@@ -552,396 +635,591 @@
         quad(b,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],w,h);
         quad(b,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],w,h);
       };
-      const polyFloor = (pts, y, tex, col='#ffffff', ts=[0.25,0.25], alpha=1, unlit=0, indoor=0) => {
-        const b = getArr(tex, ts, col, alpha, 0, unlit, indoor);
-        let cx=0, cz=0; for (const p of pts) { cx+=p[0]; cz+=p[1]; } cx/=pts.length; cz/=pts.length;
-        for (let i=0;i<pts.length;i++) {
-          const a=pts[i], d=pts[(i+1)%pts.length];
-          b.pos.push(cx,y,cz, d[0],y,d[1], a[0],y,a[1]); b.norm.push(0,1,0,0,1,0,0,1,0); b.uv.push(cx,cz,d[0],d[1],a[0],a[1]);
-        }
+      const poly = (pts,y,tex,col='#fff',ts=[0.25,0.25],a=1,u=0,ind=0) => {
+        const b=get(tex,ts,col,a,0,u,ind); let cx=0,cz=0; for(const p of pts){cx+=p[0];cz+=p[1];} cx/=pts.length; cz/=pts.length;
+        for(let i=0;i<pts.length;i++){ const p=pts[i],q=pts[(i+1)%pts.length]; b.pos.push(cx,y,cz,q[0],y,q[1],p[0],y,p[1]); b.norm.push(0,1,0,0,1,0,0,1,0); b.uv.push(cx,cz,q[0],q[1],p[0],p[1]); }
       };
-      const gableZ = (x0,z0,x1,z1,yE,yR,rTex,rCol,gTex,gCol) => {
+      const gableZ = (x0,z0,x1,z1,yE,yR,rTex,rCol,gTex,gCol,fascia='#f8fafc',skipSouth=false) => {
         const xm=(x0+x1)*0.5, d=z1-z0, sL=Math.hypot((x1-x0)*0.5,yR-yE);
-        const br=getArr(rTex,[0.45,0.45],rCol,1,0.08,0);
+        const br=get(rTex,[0.45,0.45],rCol,1,0.08,0);
         quad(br,[x0,yE,z0],[x0,yE,z1],[xm,yR,z1],[xm,yR,z0],d,sL);
         quad(br,[xm,yR,z0],[xm,yR,z1],[x1,yE,z1],[x1,yE,z0],d,sL);
-        const bg=getArr(gTex,[0.5,0.5],gCol,1,0,0);
+        const bg=get(gTex,[0.5,0.5],gCol,1,0,0);
         tri(bg,[x1,yE,z0],[x0,yE,z0],[xm,yR,z0],[x1-x0,0],[0,0],[(x1-x0)*0.5,yR-yE]);
-        tri(bg,[x0,yE,z1],[x1,yE,z1],[xm,yR,z1],[0,0],[x1-x0,0],[(x1-x0)*0.5,yR-yE]);
-        box(xm-0.09,yR-0.04,z0,xm+0.09,yR+0.08,z1,'solid','#5c3320');
-        const bf=getArr('solid',[1,1],'#f8fafc',1,0.05,0);
-        for (const gz of [z0-0.03, z1+0.03]) {
-          quad(bf,[x0,yE-0.06,gz],[xm,yR-0.06,gz],[xm,yR+0.06,gz],[x0,yE+0.06,gz],1,1);
-          quad(bf,[xm,yR-0.06,gz],[x1,yE-0.06,gz],[x1,yE+0.06,gz],[xm,yR+0.06,gz],1,1);
+        if (!skipSouth) tri(bg,[x0,yE,z1],[x1,yE,z1],[xm,yR,z1],[0,0],[x1-x0,0],[(x1-x0)*0.5,yR-yE]);
+        box(xm-0.09,yR-0.04,z0,xm+0.09,yR+0.08,z1,'solid','#334155');
+        const bf=get('solid',[1,1],fascia,1,0.08,0);
+        for (const gz of [z0-0.03,z1+0.03]) {
+          quad(bf,[x0,yE-0.08,gz],[xm,yR-0.08,gz],[xm,yR+0.08,gz],[x0,yE+0.08,gz],1,1);
+          quad(bf,[xm,yR-0.08,gz],[x1,yE-0.08,gz],[x1,yE+0.08,gz],[xm,yR+0.08,gz],1,1);
         }
       };
-      const windowUnit = (dir, pos, a0, a1, y0, y1, panes=2, glass='#bae6fd') => {
+      const win = (dir,pos,a0,a1,y0,y1,panes=2,glass='#bae6fd',frame='#ffffff') => {
         const t=0.05;
-        if (dir==='N') {
-          box(a0-0.04,y0-0.04,pos-t,a1+0.04,y0+0.03,pos+0.08,'solid','#ffffff');
-          box(a0,y1-0.04,pos-0.03,a1,y1+0.02,pos+0.08,'solid','#ffffff');
+        if (dir==='N'||dir==='S') {
+          const zA=dir==='N'?pos-t:pos-0.08, zB=dir==='N'?pos+0.08:pos+t;
+          box(a0-0.04,y0-0.04,zA,a1+0.04,y0+0.03,zB,'solid',frame);
+          box(a0,y1-0.04,zA,a1,y1+0.02,zB,'solid',frame);
           const st=(a1-a0)/panes;
-          for (let i=0;i<=panes;i++) box(a0+i*st-0.02,y0,pos-0.03,a0+i*st+0.02,y1,pos+0.08,'solid','#ffffff');
+          for(let i=0;i<=panes;i++) box(a0+i*st-0.022,y0,zA,a0+i*st+0.022,y1,zB,'solid',frame);
           box(a0+0.02,y0+0.03,pos-0.015,a1-0.02,y1-0.03,pos+0.015,'solid',glass,{shiny:0.75});
-        } else if (dir==='S') {
-          box(a0-0.04,y0-0.04,pos-0.08,a1+0.04,y0+0.03,pos+t,'solid','#ffffff');
-          box(a0,y1-0.04,pos-0.08,a1,y1+0.02,pos+0.03,'solid','#ffffff');
-          const st=(a1-a0)/panes;
-          for (let i=0;i<=panes;i++) box(a0+i*st-0.02,y0,pos-0.08,a0+i*st+0.02,y1,pos+0.03,'solid','#ffffff');
-          box(a0+0.02,y0+0.03,pos-0.015,a1-0.02,y1-0.03,pos+0.015,'solid',glass,{shiny:0.75});
-        } else if (dir==='W') {
-          box(pos-t,y0-0.04,a0-0.04,pos+0.08,y0+0.03,a1+0.04,'solid','#ffffff');
-          box(pos-0.03,y1-0.04,a0,pos+0.08,y1+0.02,a1,'solid','#ffffff');
-          const st=(a1-a0)/panes;
-          for (let i=0;i<=panes;i++) box(pos-0.03,y0,a0+i*st-0.02,pos+0.08,y1,a0+i*st+0.02,'solid','#ffffff');
-          box(pos-0.015,y0+0.03,a0+0.02,pos+0.015,y1-0.03,a1-0.02,'solid',glass,{shiny:0.75});
         } else {
-          box(pos-0.08,y0-0.04,a0-0.04,pos+t,y0+0.03,a1+0.04,'solid','#ffffff');
-          box(pos-0.08,y1-0.04,a0,pos+0.03,y1+0.02,a1,'solid','#ffffff');
+          const xA=dir==='W'?pos-t:pos-0.08, xB=dir==='W'?pos+0.08:pos+t;
+          box(xA,y0-0.04,a0-0.04,xB,y0+0.03,a1+0.04,'solid',frame);
+          box(xA,y1-0.04,a0,xB,y1+0.02,a1,'solid',frame);
           const st=(a1-a0)/panes;
-          for (let i=0;i<=panes;i++) box(pos-0.08,y0,a0+i*st-0.02,pos+0.03,y1,a0+i*st+0.02,'solid','#ffffff');
+          for(let i=0;i<=panes;i++) box(xA,y0,a0+i*st-0.022,xB,y1,a0+i*st+0.022,'solid',frame);
           box(pos-0.015,y0+0.03,a0+0.02,pos+0.015,y1-0.03,a1-0.02,'solid',glass,{shiny:0.75});
         }
       };
-      const shrub = (cx, cz, rx, ry, col='#bbf7d0') => {
-        const b = getArr('hedge',[0.8,0.8],col,1,0,0);
-        const rings=5, segs=10;
-        for (let r=0;r<rings;r++) {
-          const p0=(r/rings)*Math.PI*0.5, p1=((r+1)/rings)*Math.PI*0.5;
-          const y0=Math.sin(p0)*ry, y1=Math.sin(p1)*ry, rad0=Math.cos(p0)*rx, rad1=Math.cos(p1)*rx;
-          for (let s=0;s<segs;s++) {
-            const t0=(s/segs)*Math.PI*2, t1=((s+1)/segs)*Math.PI*2;
-            quad(b,[cx+Math.cos(t1)*rad0,y0,cz+Math.sin(t1)*rad0],[cx+Math.cos(t0)*rad0,y0,cz+Math.sin(t0)*rad0],
-                   [cx+Math.cos(t0)*rad1,y1,cz+Math.sin(t0)*rad1],[cx+Math.cos(t1)*rad1,y1,cz+Math.sin(t1)*rad1],0.5,0.5);
+      const shrub = (cx,cz,rx,ry,col='#bbf7d0') => {
+        const b=get('hedge',[0.8,0.8],col,1,0,0);
+        for(let r=0;r<5;r++){
+          const p0=r/5*Math.PI*0.5, p1=(r+1)/5*Math.PI*0.5, y0=Math.sin(p0)*ry, y1=Math.sin(p1)*ry, r0=Math.cos(p0)*rx, r1=Math.cos(p1)*rx;
+          for(let s=0;s<10;s++){ const t0=s/10*Math.PI*2, t1=(s+1)/10*Math.PI*2;
+            quad(b,[cx+Math.cos(t1)*r0,y0,cz+Math.sin(t1)*r0],[cx+Math.cos(t0)*r0,y0,cz+Math.sin(t0)*r0],
+                   [cx+Math.cos(t0)*r1,y1,cz+Math.sin(t0)*r1],[cx+Math.cos(t1)*r1,y1,cz+Math.sin(t1)*r1],0.5,0.5);
           }
         }
       };
-      const castShadow = (x0,z0,x1,z1,h,a=0.22) => {
-        const sx=-(h*SUN[0]/SUN[1])*0.62, sz=-(h*SUN[2]/SUN[1])*0.62;
-        polyFloor([[x0,z0],[x1,z0],[x1+sx,z0+sz],[x1+sx,z1+sz],[x0+sx,z1+sz],[x0,z1]],0.055,'solid','#0f172a',[1,1],a,1);
+      const shadow = (x0,z0,x1,z1,h,a=0.22) => {
+        const sx=-(h*SUN[0]/SUN[1])*0.60, sz=-(h*SUN[2]/SUN[1])*0.60;
+        poly([[x0,z0],[x1,z0],[x1+sx,z0+sz],[x1+sx,z1+sz],[x0+sx,z1+sz],[x0,z1]],0.055,'solid','#0f172a',[1,1],a,1);
       };
-      const bed = (cx,y,cz,w,l,dir,frameCol,duvetCol,dbl=true) => {
+      const sofaL = (x,y,z,col='#e5dfd5') => {
+        // L-shaped modern modular corner sofa facing East (media wall) & South (garden bi-folds!)
+        box(x,y+0.04,z,x+0.92,y+0.42,z+2.65,'solid',col,{indoor:1}); // Main West seat
+        box(x,y+0.42,z,x+0.20,y+0.80,z+2.65,'solid',col,{indoor:1}); // West back
+        box(x+0.92,y+0.04,z,x+2.35,y+0.42,z+0.92,'solid',col,{indoor:1}); // North chaise return
+        box(x+0.92,y+0.42,z,x+2.35,y+0.80,z+0.20,'solid',col,{indoor:1}); // North back
+        box(x+0.20,y+0.42,z+0.22,x+0.42,y+0.72,z+0.68,'solid','#cbd5e1',{indoor:1}); // Scatter cushion 1
+        box(x+0.20,y+0.42,z+2.05,x+0.42,y+0.72,z+2.50,'solid','#334155',{indoor:1}); // Scatter cushion 2
+      };
+      const bed = (cx,y,cz,w,l,dir,fCol,dCol) => {
         const ax=(dir==='E'||dir==='W'), sx=ax?l:w, sz=ax?w:l;
         const x0=cx-sx*0.5, x1=cx+sx*0.5, z0=cz-sz*0.5, z1=cz+sz*0.5;
-        box(x0,y,z0,x1,y+0.32,z1,'wood',frameCol,{indoor:1});
+        box(x0,y,z0,x1,y+0.32,z1,'wood',fCol,{indoor:1});
         box(x0+0.04,y+0.32,z0+0.04,x1-0.04,y+0.50,z1-0.04,'solid','#f8fafc',{indoor:1});
-        box(x0+0.03,y+0.36,z0+0.03,x1-0.03,y+0.54,z1-0.03,'solid',duvetCol,{indoor:1});
-        if (dir==='E') { box(x1-0.07,y,z0,x1,y+0.96,z1,'wood',frameCol,{indoor:1}); box(x1-0.42,y+0.52,z0+0.12,x1-0.10,y+0.64,z1-0.12,'solid','#ffffff',{indoor:1}); }
-        else if (dir==='W') { box(x0,y,z0,x0+0.07,y+0.96,z1,'wood',frameCol,{indoor:1}); box(x0+0.10,y+0.52,z0+0.12,x0+0.42,y+0.64,z1-0.12,'solid','#ffffff',{indoor:1}); }
-        else if (dir==='N') { box(x0,y,z0,x1,y+0.96,z0+0.07,'wood',frameCol,{indoor:1}); box(x0+0.12,y+0.52,z0+0.10,x1-0.12,y+0.64,z0+0.42,'solid','#ffffff',{indoor:1}); }
-        else { box(x0,y,z1-0.07,x1,y+0.96,z1,'wood',frameCol,{indoor:1}); box(x0+0.12,y+0.52,z1-0.42,x1-0.12,y+0.64,z1-0.10,'solid','#ffffff',{indoor:1}); }
+        box(x0+0.03,y+0.36,z0+0.03,x1-0.03,y+0.54,z1-0.03,'solid',dCol,{indoor:1});
+        if(dir==='E') box(x1-0.07,y,z0,x1,y+0.96,z1,'wood',fCol,{indoor:1});
+        if(dir==='W') box(x0,y,z0,x0+0.07,y+0.96,z1,'wood',fCol,{indoor:1});
       };
       const compile = () => {
         const opaque=[], trans=[];
-        for (const it of map.values()) {
-          if (!it.pos.length) continue;
+        for(const it of map.values()){
+          if(!it.pos.length) continue;
           const pb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,pb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(it.pos),gl.STATIC_DRAW);
           const nb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,nb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(it.norm),gl.STATIC_DRAW);
           const ub=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,ub); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(it.uv),gl.STATIC_DRAW);
-          const b={...it,count:it.pos.length/3,pb,nb,ub}; if (it.alpha<0.99) trans.push(b); else opaque.push(b);
+          const b={...it,count:it.pos.length/3,pb,nb,ub}; if(it.alpha<0.99) trans.push(b); else opaque.push(b);
         }
         return { opaque, trans };
       };
-      return { getArr, tri, quad, box, polyFloor, gableZ, windowUnit, shrub, castShadow, bed, compile };
+      return { get, tri, quad, box, poly, gableZ, win, shrub, shadow, sofaL, bed, compile };
+    }
+
+    function buildOpenPlanInterior(m, isFullHeight) {
+      const yF = 0.12;
+      // Seamless wide-plank warm oak flooring spanning ENTIRE knocked-through Lounge/Kitchen/Vaulted Ext!
+      m.poly([[3.66,18.42],[11.34,18.42],[11.34,26.52],[3.66,26.52]], yF, 'oakFloor', '#ffffff', [0.65,0.65], 1, 0, 1);
+
+      // 1. Kitchen Back Run (North wall Z=18.52) & Tall Oven/Fridge Bank + East Wall Run
+      const cab = '#475569'; // Modern matte slate/anthracite shaker cabinets
+      m.box(7.55, yF, 18.48, 11.28, yF + 0.88, 19.12, 'solid', cab, { indoor:1 });
+      m.box(7.53, yF + 0.88, 18.46, 11.30, yF + 0.92, 19.14, 'solid', '#f8fafc', { shiny:0.35, indoor:1 }); // White quartz worktop
+      // Tall integrated fridge/larder/double-oven towers on North-West corner of kitchen
+      m.box(7.55, yF, 18.48, 9.25, yF + 2.18, 19.14, 'solid', '#334155', { indoor:1 });
+      m.box(8.12, yF + 0.78, 19.12, 8.68, yF + 1.48, 19.17, 'solid', '#0f172a', { shiny:0.8, indoor:1 }); // Black double ovens!
+      // East wall base cabinets + worktop
+      m.box(10.68, yF, 19.12, 11.28, yF + 0.88, 22.40, 'solid', cab, { indoor:1 });
+      m.box(10.66, yF + 0.88, 19.12, 11.30, yF + 0.92, 22.42, 'solid', '#f8fafc', { shiny:0.35, indoor:1 });
+      // Induction hob + stainless extractor above East run
+      m.box(10.76, yF + 0.92, 20.45, 11.22, yF + 0.94, 21.25, 'solid', '#0f172a', { shiny:0.85, indoor:1 });
+      if (isFullHeight) {
+        m.box(10.68, yF + 1.48, 19.12, 11.28, yF + 2.14, 20.15, 'solid', '#e2e8f0', { indoor:1 }); // Sleek upper units
+        m.box(10.76, yF + 1.56, 20.40, 11.28, yF + 1.66, 21.30, 'solid', '#cbd5e1', { shiny:0.5, indoor:1 }); // Extractor canopy
+      }
+
+      // 2. Statement Waterfall Kitchen Island (2.55m x 1.25m) + Brass Tap + 4 Bar Stools!
+      m.box(8.20, yF, 20.30, 9.40, yF + 0.88, 22.85, 'solid', '#334155', { indoor:1 });
+      m.box(8.14, yF + 0.88, 20.24, 9.46, yF + 0.94, 22.91, 'solid', '#f8fafc', { shiny:0.45, indoor:1 }); // Thick quartz top
+      m.box(8.14, yF, 20.24, 8.20, yF + 0.94, 22.91, 'solid', '#f8fafc', { shiny:0.45, indoor:1 }); // Waterfall end W? (keep overhang on S/W!)
+      m.box(8.62, yF + 0.91, 21.18, 9.08, yF + 0.95, 21.75, 'solid', '#94a3b8', { shiny:0.6, indoor:1 }); // Undermount sink
+      m.box(9.06, yF + 0.95, 21.44, 9.10, yF + 1.26, 21.48, 'solid', '#d97706', { shiny:0.8, indoor:1 }); // Brushed brass mixer tap
+      for (const sz of [20.62, 21.22, 21.82, 22.42]) {
+        m.box(7.72, yF, sz - 0.14, 8.00, yF + 0.62, sz + 0.14, 'solid', '#1e293b', { indoor:1 });
+        m.box(7.68, yF + 0.62, sz - 0.16, 8.04, yF + 0.68, sz + 0.16, 'wood', '#b45309', { indoor:1 }); // Oak bar stool seat!
+      }
+
+      // 3. Large 8-Seater Warm Oak Dining Table in the Vaulted Glass Bay (Z = 23.60 .. 25.40)
+      m.box(8.25, yF + 0.72, 23.65, 10.65, yF + 0.78, 24.75, 'wood', '#b45309', { shiny:0.2, indoor:1 });
+      for (const [lx,lz] of [[8.40,23.75],[10.42,23.75],[8.40,24.58],[10.42,24.58]]) m.box(lx,yF,lz,lx+0.08,yF+0.72,lz+0.08,'solid','#1e293b',{indoor:1});
+      for (const cx of [8.60, 9.45, 10.30]) {
+        for (const cz of [23.38, 24.98]) {
+          m.box(cx-0.18, yF, cz-0.18, cx+0.18, yF+0.46, cz+0.18, 'solid', '#334155', { indoor:1 });
+        }
+      }
+
+      // 4. Open-Plan Living Zone (West side: L-shaped modular sofa + fluted-oak TV/fire feature wall + rug!)
+      m.poly([[4.15,21.85],[7.30,21.85],[7.30,25.25],[4.15,25.25]], yF + 0.01, 'carpet', '#d6cfc2', [1.5,1.5], 1, 0, 1); // Large woven rug
+      m.sofaL(4.25, yF, 22.05, '#ebe5db');
+      m.box(5.35, yF, 23.45, 6.25, yF + 0.36, 24.25, 'wood', '#b45309', { indoor:1 }); // Coffee table
+      // Low media console & wide flame-effect TV wall on East edge of living zone (facing sofa? Or along West wall Z=23.2..25.6!)
+      if (isFullHeight) {
+        m.box(3.72, yF, 23.15, 3.88, yF + 2.38, 25.45, 'cedar', '#ffffff', { ts:[1.2,1.2], indoor:1 }); // Fluted oak feature wall!
+        m.box(3.86, yF + 1.05, 23.62, 3.92, yF + 1.80, 24.98, 'solid', '#0f172a', { shiny:0.75, indoor:1 }); // 65" mounted TV
+        m.box(3.86, yF + 0.32, 23.58, 3.92, yF + 0.62, 25.02, 'solid', '#1e293b', { indoor:1 }); // Flush linear fire
+      }
+      // Subtle steel/oak goalpost beam header visually separating original house (Z=22.4) from vaulted ceiling!
+      if (isFullHeight) {
+        m.box(3.66, 2.38, 22.28, 11.34, 2.58, 22.58, 'solid', '#f8fafc', { indoor:1 });
+        // Cream plaster side walls + oak fascia inside the vaulted extension (Z=22.58..26.54)
+        m.box(3.62, yF, 22.54, 3.74, 2.50, 26.54, 'solid', '#f5f2ec', { indoor:1 });
+        m.box(11.26, yF, 22.54, 11.38, 2.50, 26.54, 'solid', '#f5f2ec', { indoor:1 });
+        // Smooth inner vaulted ceiling planes (slopes from eaves Y=2.48 at X=3.68/11.32 up to ridge Y=5.62 at X=7.50!)
+        const bc = m.get('solid', [1,1], '#f8fafc', 1, 0, 0, 1);
+        m.quad(bc, [3.68,2.48,22.54], [3.68,2.48,26.56], [7.50,5.62,26.56], [7.50,5.62,22.54], 1, 1);
+        m.quad(bc, [7.50,5.62,22.54], [7.50,5.62,26.56], [11.32,2.48,26.56], [11.32,2.48,22.54], 1, 1);
+        // Back triangular wall closing the North end of the separate vaulted ceiling (Z=22.56, Y=2.50..5.65)
+        m.tri(bc, [3.68,2.48,22.56], [11.32,2.48,22.56], [7.50,5.62,22.56], [0,0],[1,0],[0.5,1]);
+        // Dramatic Exposed Oak Collar-Beam Trusses & Ridge Beam across the Vault!
+        m.box(7.42, 5.44, 22.56, 7.58, 5.62, 26.56, 'wood', '#b45309', { indoor:1 }); // Oak ridge beam
+        for (const tz of [23.35, 24.55, 25.75]) {
+          // Tie/collar beam spanning between sloped rafters at Y=3.65m (X=5.10..9.90) + king post up to ridge!
+          m.box(5.05, 3.55, tz-0.07, 9.95, 3.72, tz+0.07, 'wood', '#b45309', { indoor:1 });
+          m.box(7.43, 3.72, tz-0.06, 7.57, 5.52, tz+0.06, 'wood', '#b45309', { indoor:1 });
+          // Steel tie plates at truss joints (architectural detail!)
+          m.box(7.38, 3.52, tz-0.085, 7.62, 3.78, tz+0.085, 'solid', '#1e293b', { indoor:1 });
+        }
+        // Bright skylight/Velux glass panels inset on both slopes!
+        const vel = m.get('solid', [1,1], '#bae6fd', 0.92, 0.85, 0.45, 1);
+        for (const vz of [23.72, 24.92]) {
+          m.quad(vel, [4.95,3.56,vz], [4.95,3.56,vz+0.78], [6.05,4.46,vz+0.78], [6.05,4.46,vz], 1, 1);
+          m.quad(vel, [8.95,4.46,vz], [8.95,4.46,vz+0.78], [10.05,3.56,vz+0.78], [10.05,3.56,vz], 1, 1);
+        }
+      }
+    }
+
+    function buildVaultedExtensionShell(m, pal, rf) {
+      // Separate full-width triangular vaulted extension matching the main house's exact 39.6° pitch!
+      const anth = pal.trim;
+      // Hollow shadow-gap perimeter collar ring (left pier, right pier, top header — 100% OPEN walkway inside!)
+      m.box(3.52, 0.0, 22.38, 3.68, 2.54, 22.62, 'solid', anth);
+      m.box(11.32, 0.0, 22.38, 11.48, 2.54, 22.62, 'solid', anth);
+      m.box(3.52, 2.38, 22.38, 11.48, 2.56, 22.62, 'solid', anth);
+      // Separate pitched gable roof with skipSouth=true so the entire South triangular apex is pure glass!
+      m.gableZ(3.50, 22.54, 11.50, 26.66, 2.50, 5.73, 'roofTile', rf.ext, pal.wallTex, pal.wallCol, anth, true);
+
+      // Exterior side walls matching chosen architectural palette (Cedar / Charred Black / Sage / Render)
+      m.box(3.52, 0.0, 22.56, 3.66, 2.52, 26.58, pal.cladTex, pal.cladCol, { ts:[0.75,0.75], noTop:true });
+      m.box(11.34, 0.0, 22.56, 11.48, 2.52, 26.58, pal.cladTex, pal.cladCol, { ts:[0.75,0.75], noTop:true });
+
+      // Flush Roof Skylights / Velux Windows on Both Pitched Roof Slopes
+      const vel = m.get('solid', [1,1], '#7dd3fc', 0.94, 0.9, 0.0);
+      for (const vz of [23.72, 24.92]) {
+        m.quad(vel, [4.95,3.74,vz], [4.95,3.74,vz+0.78], [6.05,4.65,vz+0.78], [6.05,4.65,vz], 1, 1);
+        m.quad(vel, [8.95,4.65,vz], [8.95,4.65,vz+0.78], [10.05,3.74,vz+0.78], [10.05,3.74,vz], 1, 1);
+      }
+
+      // Standing-seam zinc ribbing on vaulted roof when 'zinc' roof selected
+      if (roofMode === 'zinc') {
+        const zb = m.get('solid', [1,1], '#64748b', 1, 0.42, 0);
+        for (let rz = 22.85; rz <= 26.40; rz += 0.55) {
+          m.quad(zb, [3.50,2.52,rz], [3.50,2.52,rz+0.055], [7.50,5.76,rz+0.055], [7.50,5.76,rz], 1, 1);
+          m.quad(zb, [7.50,5.76,rz], [7.50,5.76,rz+0.055], [11.50,2.52,rz+0.055], [11.50,2.52,rz], 1, 1);
+        }
+      }
+
+      // Full-width anthracite/black Bi-Fold Doors (stacked open slightly so interior reads cleanly!)
+      m.box(3.54, 2.36, 26.46, 11.46, 2.54, 26.64, 'solid', anth);
+      m.box(3.54, 0.0, 26.46, 3.78, 2.40, 26.64, 'solid', anth);
+      m.box(11.22, 0.0, 26.46, 11.46, 2.40, 26.64, 'solid', anth);
+      m.box(3.78, 0.0, 26.48, 11.22, 0.13, 26.64, 'solid', anth);
+      m.box(3.78, 0.13, 26.42, 4.78, 2.36, 26.49, 'solid', anth);
+      m.box(3.84, 0.21, 26.41, 4.72, 2.28, 26.50, 'solid', '#bae6fd', { alpha:0.35, shiny:0.85 });
+      m.box(10.22, 0.13, 26.42, 11.22, 2.36, 26.49, 'solid', anth);
+      m.box(10.28, 0.21, 26.41, 11.16, 2.28, 26.50, 'solid', '#bae6fd', { alpha:0.35, shiny:0.85 });
+
+      // Full-height triangular apex gable glazing w/ mullions
+      const glz = m.get('solid', [1,1], '#bae6fd', 0.34, 0.88, 0.0);
+      m.tri(glz, [3.82,2.52,26.56], [11.18,2.52,26.56], [7.50,5.56,26.56], [0,0],[1,0],[0.5,1]);
+      m.box(7.45, 2.52, 26.52, 7.55, 5.54, 26.62, 'solid', anth);
+      m.box(5.60, 2.52, 26.52, 5.68, 4.02, 26.62, 'solid', anth);
+      m.box(9.32, 2.52, 26.52, 9.40, 4.02, 26.62, 'solid', anth);
+      m.box(5.10, 3.60, 26.52, 9.90, 3.68, 26.62, 'solid', anth);
+    }
+
+    function addSolarAndBattery(m, hasVault, showGar) {
+      // Sleek all-black monocrystalline solar PV arrays (~8.8 kWp total across East slope, vaulted roof + tilted garage flat-roof!)
+      const pv = m.get('solid', [1,1], '#0f172a', 1.0, 0.88, 0.0);
+      const fr = m.get('solid', [1,1], '#334155', 1.0, 0.4, 0.0);
+      const eY = x => 2.72 + (5.95 - 2.72) * ((11.62 - x) / (11.62 - 7.50)) + 0.09;
+      // 1) Main East roof slope — 2 rows north & south of central East bathroom dormer (~8 panels)
+      for (const [z0, z1] of [[12.6, 15.6], [19.0, 22.0]]) {
+        m.quad(fr, [8.05,eY(8.05),z0], [8.05,eY(8.05),z1], [10.65,eY(10.65),z1], [10.65,eY(10.65),z0], 1, 1);
+        m.quad(pv, [8.12,eY(8.12)+0.02,z0+0.08], [8.12,eY(8.12)+0.02,z1-0.08], [10.58,eY(10.58)+0.02,z1-0.08], [10.58,eY(10.58)+0.02,z0+0.08], 1, 1);
+      }
+      // 2) Vaulted extension West/East lower strips (~6 panels)
+      if (hasVault) {
+        const vE = x => 2.50 + (5.73 - 2.50) * ((11.50 - x) / (11.50 - 7.50)) + 0.09;
+        m.quad(pv, [8.45,vE(8.45),22.72], [8.45,vE(8.45),23.58], [10.85,vE(10.85),23.58], [10.85,vE(10.85),22.72], 1, 1);
+        m.quad(pv, [8.45,vE(8.45),25.80], [8.45,vE(8.45),26.48], [10.85,vE(10.85),26.48], [10.85,vE(10.85),25.80], 1, 1);
+      }
+      // 3) Tilted South-facing solar rack on the flat-roof garage (prime zero-shade generation!) + Wall Battery & EV Charger!
+      if (showGar) {
+        for (const gz of [20.4, 22.1, 23.8, 25.4]) {
+          m.quad(pv, [0.95, 2.66, gz], [3.22, 2.66, gz], [3.22, 3.06, gz - 0.85], [0.95, 3.06, gz - 0.85], 1, 1);
+        }
+        // Twin Tesla Powerwall-style white/slate battery packs + EV charger mounted on garage NW exterior/utility zone indicator
+        m.box(0.56, 0.92, 19.65, 0.66, 2.02, 20.38, 'solid', '#f8fafc', { shiny:0.4 });
+        m.box(0.55, 1.02, 19.72, 0.58, 1.92, 20.31, 'solid', '#22c55e', { unlit:0.7 }); // Subtle status LED strip!
+        m.box(3.38, 1.05, 19.12, 3.56, 1.48, 19.22, 'solid', '#0f172a'); // EV Wallbox by driveway!
+      } else {
+        // Neat slimline outdoor battery cabinet tucked beside West side door
+        m.box(3.40, 0.45, 14.35, 3.60, 1.85, 15.25, 'solid', '#f8fafc', { shiny:0.4 });
+        m.box(3.38, 0.65, 14.48, 3.41, 1.65, 15.12, 'solid', '#22c55e', { unlit:0.7 });
+      }
     }
 
     function buildScene() {
-      const m = createCollector();
+      const m = createCol();
+      const pal = FINISHES[finishMode];
+      const rf = ROOFS[roofMode];
+      const hasVault = (scenario !== 'now');
       const showGar = (scenario !== 'nogar');
-      const showExt = (scenario === 'ext');
+      const blendGar = (scenario === 'vault');
+      const showGardenRm = (scenario !== 'now');
 
-      // 1. ROSEWOOD CLOSE CUL-DE-SAC ROAD & PAVEMENT (NORTH, Z < 5.5)
-      m.polyFloor([[-2.0,-1.5],[16.0,-1.5],[16.0,9.5],[11.5,7.2],[7.0,4.8],[2.0,3.2],[-2.0,3.0]], 0.00, 'tarmac', '#8a94a6', [0.35,0.35]);
-      m.polyFloor([[0.0,3.0],[2.2,3.1],[6.8,4.9],[11.4,7.4],[13.5,9.2],[13.5,10.5],[0.0,10.5]], 0.01, 'tarmac', '#b4becd', [0.4,0.4]);
+      // 1. ROSEWOOD CLOSE CUL-DE-SAC ROAD & PAVEMENT (NORTH)
+      m.poly([[-2.0,-1.5],[16.0,-1.5],[16.0,9.5],[11.5,7.2],[7.0,4.8],[2.0,3.2],[-2.0,3.0]], 0.00, 'tarmac', '#8a94a6', [0.35,0.35]);
+      m.poly([[0.0,3.0],[2.2,3.1],[6.8,4.9],[11.4,7.4],[13.5,9.2],[13.5,10.5],[0.0,10.5]], 0.01, 'tarmac', '#b4becd', [0.4,0.4]);
 
-      // 2. LONG BRICK-PAVED WEST DRIVEWAY (X=0.4..3.5, Z=3.4..19.2)
-      m.polyFloor([[0.4,3.4],[3.55,3.4],[3.55,19.3],[0.4,19.3]], 0.02, 'blockPave', '#ffffff', [0.55,0.55]);
-      // Front North triangular lawn + hedge (between driveway and #16 boundary!)
-      m.polyFloor([[3.55,5.0],[6.8,5.6],[11.8,8.8],[11.8,12.2],[3.55,12.2]], 0.02, 'grass', '#c8e0a8', [0.32,0.32]);
-      m.polyFloor([[11.4,10.5],[12.5,10.5],[12.5,22.4],[11.4,22.4]], 0.02, 'tarmac', '#94a3b8', [0.5,0.5]); // East side access path
+      // 2. WEST BRICK-PAVED DRIVEWAY + FRONT NORTH LAWN
+      m.poly([[0.4,3.4],[3.55,3.4],[3.55,19.3],[0.4,19.3]], 0.02, 'blockPave', '#ffffff', [0.55,0.55]);
+      m.poly([[3.55,5.0],[6.8,5.6],[11.8,8.8],[11.8,12.2],[3.55,12.2]], 0.02, 'grass', '#c8e0a8', [0.32,0.32]);
+      m.poly([[11.4,10.5],[12.5,10.5],[12.5,22.4],[11.4,22.4]], 0.02, 'tarmac', '#94a3b8', [0.5,0.5]);
 
-      // 3. ENCLOSED SOUTH REAR GARDEN (X=0.5..12.4, Z=22.4..35.0 -> ~141 m² usable!)
-      m.polyFloor([[0.5,22.4],[12.4,22.4],[12.4,35.0],[0.5,35.0]], 0.02, 'grass', '#b8de8a', [0.3,0.3]);
-      // Paved South rear patio terrace (~9.2m x 3.2m = 29 m²) + garden path
-      m.polyFloor([[3.5,22.4],[12.2,22.4],[12.2,25.6],[3.5,25.6]], 0.035, 'paving', '#e7d9c2', [0.55,0.55]);
-      m.polyFloor([[7.1,25.6],[8.2,25.6],[8.2,34.4],[7.1,34.4]], 0.035, 'paving', '#e2d7c5', [0.55,0.55]);
+      // 3. ENCLOSED SOUTH REAR GARDEN (12.0 x 12.6m box!)
+      m.poly([[0.5,22.4],[12.4,22.4],[12.4,35.0],[0.5,35.0]], 0.02, 'grass', '#b8de8a', [0.3,0.3]);
+      if (hasVault) {
+        // Large sleek porcelain patio terrace wrapping flush out of the bi-folds across the back!
+        m.poly([[3.5,26.58],[12.2,26.58],[12.2,29.55],[3.5,29.55]], 0.035, 'paving', '#cbd5e1', [0.65,0.65]);
+        if (blendGar) m.poly([[0.7,26.4],[3.5,26.4],[3.5,29.55],[0.7,29.55]], 0.035, 'paving', '#cbd5e1', [0.65,0.65]);
+      } else {
+        m.poly([[3.5,22.4],[12.2,22.4],[12.2,25.6],[3.5,25.6]], 0.035, 'paving', '#e7d9c2', [0.55,0.55]);
+        m.poly([[7.1,25.6],[8.2,25.6],[8.2,34.4],[7.1,34.4]], 0.035, 'paving', '#e2d7c5', [0.55,0.55]);
+      }
 
-      // Plot boundary fences (West #12, East #16, South rear)
+      // Boundary fences (clean dark timber slats on rear for modern look when vault active)
+      const fCol = hasVault ? '#4b3628' : '#8a5228';
       m.box(0.32, 0.0, 4.0, 0.48, 1.05, 19.2, 'brick', '#ffffff', { ts:[0.6,0.6] });
-      m.box(0.32, 0.0, 19.2, 0.48, 1.85, 35.1, 'wood', '#8a5228', { ts:[0.5,0.5] });
-      m.box(12.35, 0.0, 11.5, 12.50, 1.85, 35.1, 'wood', '#8a5228', { ts:[0.5,0.5] });
-      m.box(0.32, 0.0, 34.95, 12.50, 1.85, 35.12, 'wood', '#8a5228', { ts:[0.5,0.5] });
+      m.box(0.32, 0.0, 19.2, 0.48, 1.85, 35.1, 'wood', fCol, { ts:[0.5,0.5] });
+      m.box(12.35, 0.0, 11.5, 12.50, 1.85, 35.1, 'wood', fCol, { ts:[0.5,0.5] });
+      m.box(0.32, 0.0, 34.95, 12.50, 1.85, 35.12, 'wood', fCol, { ts:[0.5,0.5] });
 
-      // Front rounded shrubs + hedge & rear garden shrubs (from Aug 2025 Street View + satellite!)
+      // Landscaping shrubs
       m.shrub(5.2, 8.2, 0.95, 1.45, '#bbf7d0');
       m.shrub(6.8, 10.6, 0.85, 1.25, '#86efac');
       m.shrub(9.8, 8.9, 1.15, 0.95, '#a3e635');
-      m.shrub(8.8, 25.0, 1.15, 1.55, '#86efac'); // Patio shrub on satellite
-      m.shrub(3.2, 33.4, 1.35, 1.65, '#bbf7d0');
-      m.shrub(10.8, 32.8, 1.40, 1.50, '#86efac');
+      m.shrub(10.8, 33.1, 1.30, 1.45, '#86efac');
+      if (!showGardenRm) { m.shrub(8.8, 25.0, 1.15, 1.55, '#86efac'); m.shrub(3.2, 33.4, 1.35, 1.65, '#bbf7d0'); }
 
-      // Shadows
-      m.castShadow(3.6, 12.2, 11.4, 22.4, 5.2, 0.22);
-      if (showGar) m.castShadow(0.65, 19.2, 3.5, 26.4, 2.5, 0.20);
-      if (showExt) m.castShadow(5.0, 22.4, 11.0, 26.0, 2.8, 0.20);
+      // Shadows + Neighbour silhouettes
+      m.shadow(3.6, 12.2, 11.4, hasVault ? 26.6 : 22.4, 5.2, 0.22);
+      if (showGar) m.shadow(0.65, 19.2, 3.5, 26.4, 2.5, 0.18);
+      m.box(-3.6, 0.0, 10.8, -0.4, 4.2, 20.8, 'solid', '#94a3b8', { alpha: 0.24 });
+      m.box(13.2, 0.0, 18.8, 16.2, 4.2, 28.5, 'solid', '#94a3b8', { alpha: 0.24 });
 
-      // Neighbour silhouettes (#12 West, #16 East) for real cul-de-sac context
-      m.box(-3.6, 0.0, 10.8, -0.4, 4.2, 20.8, 'solid', '#94a3b8', { alpha: 0.28 });
-      m.box(13.2, 0.0, 18.8, 16.2, 4.2, 28.5, 'solid', '#94a3b8', { alpha: 0.28 });
-
-      // 4. SIDE-REAR FLAT-ROOF GARAGE (X=0.65..3.50, Z=19.2..26.4 -> 2.85 x 7.2m)
+      // 4. SIDE-REAR GARAGE (Existing vs Blended matching active architectural palette!)
       if (showGar) {
-        m.box(0.65, 0.0, 19.2, 3.50, 0.40, 26.4, 'brick', '#ffffff', { ts:[0.6,0.6], noTop:true });
-        m.box(0.65, 0.40, 19.2, 3.50, 2.38, 26.4, 'pebbledash', '#ffffff', { ts:[0.5,0.5], noTop:true });
-        m.box(0.58, 2.38, 19.12, 3.56, 2.50, 26.48, 'solid', '#f8fafc', { noTop:true });
-        m.polyFloor([[0.58,19.12],[3.56,19.12],[3.56,26.48],[0.58,26.48]], 2.50, 'felt', '#cbd5e1', [0.5,0.5]);
-        // White up-and-over garage door facing North up the driveway!
-        m.box(0.95, 0.05, 19.16, 3.15, 2.15, 19.22, 'solid', '#f8fafc');
-        for (let gy = 0.45; gy <= 1.9; gy += 0.36) m.box(0.98, gy, 19.14, 3.12, gy+0.03, 19.17, 'solid', '#cbd5e1');
+        if (blendGar) {
+          m.box(0.65, 0.0, 19.2, 3.56, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+          m.box(0.58, 2.38, 19.12, 3.60, 2.56, 26.52, 'solid', pal.trim, { noTop:true });
+          m.poly([[0.58,19.12],[3.60,19.12],[3.60,26.52],[0.58,26.52]], 2.56, 'felt', rf.flat, [0.5,0.5]);
+          m.box(0.95, 0.05, 19.16, 3.18, 2.15, 19.22, 'solid', pal.trim);
+          m.win('S', 26.45, 1.05, 3.15, 0.14, 2.20, 2, '#bae6fd', pal.frame);
+        } else {
+          m.box(0.65, 0.0, 19.2, 3.50, 0.40, 26.4, 'brick', '#ffffff', { ts:[0.6,0.6], noTop:true });
+          m.box(0.65, 0.40, 19.2, 3.50, 2.38, 26.4, 'pebbledash', '#ffffff', { ts:[0.5,0.5], noTop:true });
+          m.box(0.58, 2.38, 19.12, 3.56, 2.50, 26.48, 'solid', '#f8fafc', { noTop:true });
+          m.poly([[0.58,19.12],[3.56,19.12],[3.56,26.48],[0.58,26.48]], 2.50, 'felt', '#cbd5e1', [0.5,0.5]);
+          m.box(0.95, 0.05, 19.16, 3.15, 2.15, 19.22, 'solid', '#f8fafc');
+        }
       }
 
-      // Optional South Rear Extension Test (+22 m²: 6.0 x 3.6m)
-      if (showExt) {
-        m.box(5.0, 0.0, 22.4, 11.0, 2.68, 26.0, 'pebbledash', '#ffffff', { ts:[0.5,0.5], noTop:true });
-        m.polyFloor([[4.9,22.4],[11.1,22.4],[11.1,26.1],[4.9,26.1]], 2.74, 'felt', '#64748b', [0.5,0.5]);
-        m.box(5.8, 0.12, 25.98, 10.2, 2.22, 26.06, 'solid', '#7dd3fc', { shiny: 0.85 }); // Bi-fold doors to lawn!
-        for (let bx = 5.8; bx <= 10.2; bx += 1.1) m.box(bx-0.04, 0.12, 25.96, bx+0.04, 2.24, 26.08, 'solid', '#1e293b');
+      // 5. STANDALONE INSULATED GARDEN ROOM (Matches chosen cladding colour!)
+      if (showGardenRm) {
+        const gW = scenario === 'nogar' ? 4.2 : 3.6;
+        const gD = scenario === 'nogar' ? 3.0 : 2.8;
+        const gx0 = 0.72, gx1 = gx0 + gW, gz1 = 34.40, gz0 = gz1 - gD;
+        m.poly([[gx0 - 0.1, gz0 - 1.15], [gx1 + 0.1, gz0 - 1.15], [gx1 + 0.1, gz0], [gx0 - 0.1, gz0]], 0.04, 'wood', '#334155', [0.7,0.7]);
+        m.box(gx0, 0.04, gz0, gx1, 2.36, gz1, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+        m.box(gx0 - 0.12, 2.36, gz0 - 0.45, gx1 + 0.12, 2.56, gz1 + 0.12, 'solid', pal.trim);
+        m.win('N', gz0 - 0.02, gx0 + 0.35, gx1 - 0.35, 0.16, 2.22, 3, '#bae6fd', pal.frame);
+        m.shadow(gx0, gz0, gx1, gz1, 2.5, 0.18);
       }
 
-      // 5. MAIN HOUSE (Exterior vs Estimated Ground/1st Floor Dollhouse Cutaways)
-      if (cutawayMode === 0) {
-        // Full brick lower band + pebble-dashed upper gable (matched to Aug 2025 Street View step_93.png!)
-        m.box(3.6, 0.0, 12.2, 11.4, 0.88, 22.4, 'brick', '#ffffff', { ts:[0.6,0.6], noTop:true });
-        m.box(3.6, 0.88, 12.2, 11.4, 2.72, 22.4, 'pebbledash', '#ffffff', { ts:[0.5,0.5] });
-        // North Front Gable Windows + Side Entrance Door (West side, facing driveway!)
-        m.windowUnit('N', 12.20, 4.45, 7.25, 0.92, 2.08, 3, '#7dd3fc');
-        m.windowUnit('N', 12.20, 8.20, 10.45, 0.92, 2.08, 2, '#7dd3fc');
-        m.windowUnit('W', 3.60, 15.80, 17.00, 0.14, 2.14, 2, '#60a5fa'); // Main side entrance door off driveway
-        // South Rear Garden Windows & Patio Door
-        m.windowUnit('S', 22.40, 4.55, 6.75, 0.98, 2.08, 2, '#7dd3fc');
-        m.windowUnit('S', 22.40, 7.45, 10.45, 0.14, 2.10, 3, '#7dd3fc');
+      // 6. MAIN HOUSE + VAULTED EXTENSION MODES
+      if (cutawayMode === 0 || cutawayMode === 3) {
+        m.box(3.6, 0.0, 12.2, 11.4, 0.88, hasVault ? 18.42 : 22.4, pal.baseTex, pal.baseCol, { ts:[0.6,0.6], noTop:true });
+        m.box(3.6, 0.88, 12.2, 11.4, 2.72, hasVault ? 18.42 : 22.4, pal.wallTex, pal.wallCol, { ts:[0.5,0.5] });
+        if (hasVault) {
+          m.box(3.52, 0.0, 18.42, 3.64, 2.72, 22.40, pal.wallTex, pal.wallCol);
+          m.box(11.36, 0.0, 18.42, 11.48, 2.72, 22.40, pal.wallTex, pal.wallCol);
+          m.box(3.64, 2.50, 18.42, 11.36, 2.72, 22.40, 'solid', '#f8fafc', { indoor:1 });
+          m.box(3.64, 0.12, 18.38, 11.36, 2.52, 18.48, 'solid', '#f5f2ec', { indoor:1 });
+        } else {
+          m.win('S', 22.40, 4.55, 6.75, 0.98, 2.08, 2, '#7dd3fc', pal.frame);
+          m.win('S', 22.40, 7.45, 10.45, 0.14, 2.10, 3, '#7dd3fc', pal.frame);
+        }
+        m.win('N', 12.20, 4.45, 7.25, 0.92, 2.08, 3, '#7dd3fc', pal.frame);
+        m.win('N', 12.20, 8.20, 10.45, 0.92, 2.08, 2, '#7dd3fc', pal.frame);
+        m.win('W', 3.60, 15.80, 17.00, 0.14, 2.14, 2, '#60a5fa', pal.frame);
 
-        // Main pitched roof (ridge running North–South at X = 7.50)
-        m.gableZ(3.38, 11.98, 11.62, 22.62, 2.72, 5.95, 'roofTile', '#ffffff', 'pebbledash', '#ffffff');
-        // North Front Gable First-Floor Window (Aug 2025 Street View!)
-        m.windowUnit('N', 12.00, 6.35, 8.65, 3.55, 4.68, 2, '#7dd3fc');
-        m.windowUnit('S', 22.60, 6.35, 8.65, 3.55, 4.68, 2, '#7dd3fc');
+        // Main Roof + Dormers (live cladding, frame & roof finish swap!)
+        m.gableZ(3.38, 11.98, 11.62, 22.62, 2.72, 5.95, 'roofTile', rf.main, pal.wallTex, pal.wallCol, pal.trim);
+        m.win('N', 12.00, 6.35, 8.65, 3.55, 4.68, 2, '#7dd3fc', pal.frame);
+        if (!hasVault) m.win('S', 22.60, 6.35, 8.65, 3.55, 4.68, 2, '#7dd3fc', pal.frame);
 
-        // FULL-WIDTH WEST BOX DORMER (brown tile-hung, huge silver/grey flat roof matching satellite!)
-        m.box(3.75, 3.10, 12.60, 7.15, 5.22, 21.95, 'darkTile', '#ffffff', { ts:[0.55,0.55], noTop:true });
-        m.box(3.70, 5.22, 12.55, 7.20, 5.34, 22.00, 'solid', '#f8fafc', { noTop:true });
-        m.polyFloor([[3.70,12.55],[7.20,12.55],[7.20,22.00],[3.70,22.00]], 5.34, 'felt', '#cbd5e1', [0.45,0.45]);
-        m.windowUnit('W', 3.75, 13.40, 15.65, 3.82, 4.92, 2, '#7dd3fc');
-        m.windowUnit('W', 3.75, 16.55, 17.65, 3.85, 4.90, 1, '#38bdf8');
-        m.windowUnit('W', 3.75, 18.65, 21.05, 3.82, 4.92, 2, '#7dd3fc');
+        // Full-width West box dormer + central East bathroom dormer
+        m.box(3.75, 3.10, 12.60, 7.15, 5.22, 21.95, pal.dormTex, pal.dormCol, { ts:[0.62,0.62], noTop:true });
+        m.box(3.70, 5.22, 12.55, 7.20, 5.34, 22.00, 'solid', pal.trim, { noTop:true });
+        m.poly([[3.70,12.55],[7.20,12.55],[7.20,22.00],[3.70,22.00]], 5.34, 'felt', rf.flat, [0.45,0.45]);
+        m.win('W', 3.75, 13.40, 15.65, 3.82, 4.92, 2, '#7dd3fc', pal.frame);
+        m.win('W', 3.75, 16.55, 17.65, 3.85, 4.90, 1, '#38bdf8', pal.frame);
+        m.win('W', 3.75, 18.65, 21.05, 3.82, 4.92, 2, '#7dd3fc', pal.frame);
 
-        // CENTRAL EAST BATHROOM DORMER (smaller flat roof facing #16!)
-        m.box(8.85, 3.40, 16.10, 11.20, 5.08, 18.60, 'roofTile', '#ffffff', { ts:[0.5,0.5], noTop:true });
-        m.box(8.82, 5.08, 16.06, 11.25, 5.20, 18.64, 'solid', '#f8fafc', { noTop:true });
-        m.polyFloor([[8.82,16.06],[11.25,16.06],[11.25,18.64],[8.82,18.64]], 5.20, 'felt', '#94a3b8', [0.5,0.5]);
-        m.windowUnit('E', 11.20, 16.65, 17.95, 3.92, 4.82, 2, '#e0f2fe');
+        m.box(8.85, 3.40, 16.10, 11.20, 5.08, 18.60, pal.dormTex, pal.dormCol, { ts:[0.6,0.6], noTop:true });
+        m.box(8.82, 5.08, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
+        m.poly([[8.82,16.06],[11.25,16.06],[11.25,18.64],[8.82,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
+        m.win('E', 11.20, 16.65, 17.95, 3.92, 4.82, 2, '#e0f2fe', pal.frame);
+
+        if (solarOn) addSolarAndBattery(m, hasVault, showGar);
+
+        if (hasVault) {
+          buildVaultedExtensionShell(m, pal, rf);
+          buildOpenPlanInterior(m, true);
+        }
       } else if (cutawayMode === 2) {
-        // ESTIMATED GROUND FLOOR DOLLHOUSE (modeled after #15 & #17 Rosewood Close!)
-        const yF = 0.12, yW = 1.65;
-        m.polyFloor([[3.6,12.2],[7.4,12.2],[7.4,16.0],[3.6,16.0]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Sitting / Front Bed
-        m.polyFloor([[7.4,12.2],[11.4,12.2],[11.4,16.0],[7.4,16.0]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Rear Bed / Study
-        m.polyFloor([[3.6,16.0],[7.4,16.0],[7.4,18.4],[3.6,18.4]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Hall & Stairs
-        m.polyFloor([[7.4,16.0],[11.4,16.0],[11.4,18.4],[7.4,18.4]], yF, 'paving', '#cbd5e1', [0.8,0.8], 1, 0, 1); // WC + Utility
-        m.polyFloor([[3.6,18.4],[7.8,18.4],[7.8,22.4],[3.6,22.4]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Lounge
-        m.polyFloor([[7.8,18.4],[11.4,18.4],[11.4,22.4],[7.8,22.4]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Kitchen / Diner
-        // Cutaway walls
-        m.box(3.52,0,12.12,11.48,1.05,12.28,'pebbledash','#ffffff');
-        m.box(3.52,0,22.32,11.48,1.05,22.48,'pebbledash','#ffffff');
-        m.box(3.52,0,12.12,3.68,1.05,22.48,'pebbledash','#ffffff');
-        m.box(11.32,0,12.12,11.48,1.05,22.48,'pebbledash','#ffffff');
+        // 3D GROUND FLOOR DOLLHOUSE (Shows full knocked-through 63 m² open-plan kitchen/island/dining/living!)
+        const yF=0.12, yW=1.55;
+        m.poly([[3.6,12.2],[7.4,12.2],[7.4,16.0],[3.6,16.0]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
+        m.poly([[7.4,12.2],[11.4,12.2],[11.4,16.0],[7.4,16.0]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
+        m.poly([[3.6,16.0],[7.4,16.0],[7.4,18.4],[3.6,18.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
+        m.poly([[7.4,16.0],[11.4,16.0],[11.4,18.4],[7.4,18.4]], yF, 'paving', '#cbd5e1', [0.8,0.8], 1, 0, 1);
+        m.box(3.52,0,12.12,11.48,1.05,12.28,'pebbledash','#fff');
+        m.box(3.52,0,12.12,3.68,1.05,hasVault?26.58:22.48,'pebbledash','#fff');
+        m.box(11.32,0,12.12,11.48,1.05,hasVault?26.58:22.48,'pebbledash','#fff');
         m.box(7.35,yF,12.28,7.47,yW,18.4,'solid','#f5efe6',{indoor:1});
         m.box(3.68,yF,15.95,11.32,yW,16.07,'solid','#f5efe6',{indoor:1});
         m.box(3.68,yF,18.35,11.32,yW,18.47,'solid','#f5efe6',{indoor:1});
-        m.box(7.75,yF,18.47,7.87,yW,22.32,'solid','#f5efe6',{indoor:1});
-        // Open-tread stairs + basic Lounge/Kitchen/Bed furniture
-        for (let s=0;s<11;s++) m.box(4.6+s*0.26, yF+0.15+s*0.18, 16.2, 4.82+s*0.26, yF+0.20+s*0.18, 17.0, 'wood', '#b45309', {indoor:1});
-        m.box(4.2,yF,20.9,6.4,yF+0.78,21.75,'solid','#be123c',{indoor:1}); // Lounge sofa
-        m.box(8.1,yF,18.6,11.1,yF+0.88,19.2,'solid','#f5f0e6',{indoor:1}); // Kitchen run
-        m.box(8.8,yF,20.6,10.2,yF+0.74,21.6,'wood','#7c2d12',{indoor:1});  // Dining table
-        m.bed(9.6,yF,13.6,1.35,1.95,'E','#7c2d12','#60a5fa',true);         // GF Bed 4 / Study
+        for(let s=0;s<11;s++) m.box(4.6+s*0.26,yF+0.15+s*0.18,16.2,4.82+s*0.26,yF+0.20+s*0.18,17.0,'wood','#b45309',{indoor:1});
+        m.bed(9.6,yF,13.6,1.35,1.95,'E','#7c2d12','#60a5fa');
+        if (hasVault) {
+          buildOpenPlanInterior(m, false);
+          // Low threshold bar showing full-width bi-fold opening!
+          m.box(3.60,0.0,26.48,11.40,0.16,26.62,'solid','#1e293b');
+        } else {
+          m.poly([[3.6,18.4],[7.8,18.4],[7.8,22.4],[3.6,22.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
+          m.poly([[7.8,18.4],[11.4,18.4],[11.4,22.4],[7.8,22.4]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1);
+          m.box(3.52,0,22.32,11.48,1.05,22.48,'pebbledash','#fff');
+          m.box(7.75,yF,18.47,7.87,yW,22.32,'solid','#f5efe6',{indoor:1});
+          m.box(4.2,yF,20.9,6.4,yF+0.78,21.75,'solid','#be123c',{indoor:1});
+          m.box(8.1,yF,18.6,11.1,yF+0.88,19.2,'solid','#f5f0e6',{indoor:1});
+        }
       } else {
-        // ESTIMATED 1ST FLOOR DOLLHOUSE (Full-width West dormer + East sloped eaves + central Bath dormer!)
-        m.box(3.6, 0.0, 12.2, 11.4, 2.72, 22.4, 'pebbledash', '#f1f5f9');
-        const yF = 2.72, yW = 4.18;
-        m.polyFloor([[3.7,12.3],[7.2,12.3],[7.2,16.2],[3.7,16.2]], yF, 'carpet', '#c7d2fe', [1.2,1.2], 1, 0, 1); // Bed 3 (West Dormer N)
-        m.polyFloor([[3.7,16.2],[7.2,16.2],[7.2,18.6],[3.7,18.6]], yF, 'carpet', '#dfd6c7', [1.2,1.2], 1, 0, 1); // Landing
-        m.polyFloor([[3.7,18.6],[7.2,18.6],[7.2,22.3],[3.7,22.3]], yF, 'carpet', '#bae6fd', [1.2,1.2], 1, 0, 1); // Bed 4 (West Dormer S)
-        m.polyFloor([[7.2,12.3],[11.2,12.3],[11.2,16.2],[7.2,16.2]], yF, 'carpet', '#dfd6c7', [1.2,1.2], 1, 0, 1); // Bed 1 (Master N)
-        m.polyFloor([[7.2,16.2],[11.2,16.2],[11.2,18.6],[7.2,18.6]], yF, 'paving', '#cbd5e1', [0.9,0.9], 1, 0, 1); // Central Dormer Bath
-        m.polyFloor([[7.2,18.6],[11.2,18.6],[11.2,22.3],[7.2,22.3]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Bed 2 (S)
-        // Cutaway walls
-        m.box(3.6,yF,12.2,11.3,3.72,12.35,'pebbledash','#ffffff');
-        m.box(3.6,yF,22.25,11.3,3.72,22.4,'pebbledash','#ffffff');
-        m.box(3.6,yF,12.2,3.75,3.72,22.4,'darkTile','#ffffff');
-        m.box(11.15,yF,12.2,11.3,3.55,22.4,'pebbledash','#ffffff');
+        // 1ST FLOOR DOLLHOUSE (Unchanged upper shell + shows separate vaulted roof extending out South!)
+        m.box(3.6,0,12.2,11.4,2.72,22.4,'pebbledash','#f1f5f9');
+        const yF=2.72, yW=4.18;
+        m.poly([[3.7,12.3],[7.2,12.3],[7.2,16.2],[3.7,16.2]], yF, 'carpet', '#c7d2fe', [1.2,1.2], 1, 0, 1);
+        m.poly([[3.7,16.2],[7.2,16.2],[7.2,18.6],[3.7,18.6]], yF, 'carpet', '#dfd6c7', [1.2,1.2], 1, 0, 1);
+        m.poly([[3.7,18.6],[7.2,18.6],[7.2,22.3],[3.7,22.3]], yF, 'carpet', '#bae6fd', [1.2,1.2], 1, 0, 1);
+        m.poly([[7.2,12.3],[11.2,12.3],[11.2,16.2],[7.2,16.2]], yF, 'carpet', '#dfd6c7', [1.2,1.2], 1, 0, 1);
+        m.poly([[7.2,16.2],[11.2,16.2],[11.2,18.6],[7.2,18.6]], yF, 'paving', '#cbd5e1', [0.9,0.9], 1, 0, 1);
+        m.poly([[7.2,18.6],[11.2,18.6],[11.2,22.3],[7.2,22.3]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
+        m.box(3.6,yF,12.2,11.3,3.72,12.35,'pebbledash','#fff');
+        m.box(3.6,yF,22.25,11.3,3.72,22.4,'pebbledash','#fff');
+        m.box(3.6,yF,12.2,3.75,3.72,22.4,'darkTile','#fff');
+        m.box(11.15,yF,12.2,11.3,3.55,22.4,'pebbledash','#fff');
         m.box(7.15,yF,12.35,7.27,yW,22.25,'solid','#f5efe6',{indoor:1});
         m.box(3.75,yF,16.15,11.15,yW,16.27,'solid','#f5efe6',{indoor:1});
         m.box(3.75,yF,18.55,11.15,yW,18.67,'solid','#f5efe6',{indoor:1});
-        // Estimated beds + bath
-        m.bed(9.6,yF,14.2,1.58,2.05,'E','#4a1d0f','#e5c17b',true);  // Bed 1 Master
-        m.bed(9.6,yF,20.4,1.45,2.00,'E','#d97706','#f1f5f9',true);  // Bed 2
-        m.bed(5.0,yF,13.6,1.25,1.95,'W','#1e293b','#f472b6',false); // Bed 3
-        m.bed(5.2,yF,20.6,1.38,1.98,'W','#334155','#38bdf8',true);  // Bed 4
-        m.box(9.4,yF,17.85,11.05,yF+0.55,18.5,'solid','#ffffff',{indoor:1}); // Bath
+        m.bed(9.6,yF,14.2,1.58,2.05,'E','#4a1d0f','#e5c17b');
+        m.bed(9.6,yF,20.4,1.45,2.00,'E','#d97706','#f1f5f9');
+        m.bed(5.0,yF,13.6,1.25,1.95,'W','#1e293b','#f472b6');
+        m.bed(5.2,yF,20.6,1.38,1.98,'W','#334155','#38bdf8');
+        m.box(9.4,yF,17.85,11.05,yF+0.55,18.5,'solid','#ffffff',{indoor:1});
+        if (hasVault) buildVaultedExtensionShell(m, pal, rf);
       }
 
       return m.compile();
     }
 
-    function mulMat4(a, b) {
-      const o = new Float32Array(16);
-      for (let c=0;c<4;c++) for (let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
-      return o;
-    }
-    function makeMVP(b, w, h) {
-      const e=b.eye, r=b.r, u=b.u, f=b.f;
-      const view = new Float32Array([r[0],u[0],-f[0],0, r[1],u[1],-f[1],0, r[2],u[2],-f[2],0,
+    function mul4(a,b){ const o=new Float32Array(16); for(let c=0;c<4;c++) for(let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]; return o; }
+    function mvpOf(b,w,h){
+      const e=b.eye,r=b.r,u=b.u,f=b.f;
+      const V=new Float32Array([r[0],u[0],-f[0],0, r[1],u[1],-f[1],0, r[2],u[2],-f[2],0,
         -(r[0]*e[0]+r[1]*e[1]+r[2]*e[2]), -(u[0]*e[0]+u[1]*e[1]+u[2]*e[2]), (f[0]*e[0]+f[1]*e[1]+f[2]*e[2]), 1]);
-      const fov=Math.min(w,h)*(b.fovMul||1.15), sx=(2*fov)/w, sy=(2*fov)/h, n=0.8, far=140;
-      const proj = new Float32Array([sx,0,0,0, 0,sy,0,0, 0,0,-(far+n)/(far-n),-1, 0,0,-(2*far*n)/(far-n),0]);
-      return mulMat4(proj, view);
+      const fov=Math.min(w,h)*(b.fovMul||1.12), sx=2*fov/w, sy=2*fov/h, n=cutawayMode===3?0.15:0.8, far=140;
+      const P=new Float32Array([sx,0,0,0, 0,sy,0,0, 0,0,-(far+n)/(far-n),-1, 0,0,-2*far*n/(far-n),0]);
+      return mul4(P,V);
     }
-    function drawList(list, mvp, eye) {
-      for (const b of list) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, b.pb); gl.enableVertexAttribArray(glLoc.aPos); gl.vertexAttribPointer(glLoc.aPos,3,gl.FLOAT,false,0,0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, b.nb); gl.enableVertexAttribArray(glLoc.aNorm); gl.vertexAttribPointer(glLoc.aNorm,3,gl.FLOAT,false,0,0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, b.ub); gl.enableVertexAttribArray(glLoc.aUV); gl.vertexAttribPointer(glLoc.aUV,2,gl.FLOAT,false,0,0);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, glTex[b.tex]||glTex.solid);
-        gl.uniform1i(glLoc.uTex, 0); gl.uniformMatrix4fv(glLoc.uMVP, false, mvp);
-        gl.uniform2fv(glLoc.uTexScale, b.ts); gl.uniform4fv(glLoc.uColor, b.color);
-        gl.uniform3fv(glLoc.uSun, SUN); gl.uniform3fv(glLoc.uEye, eye);
-        gl.uniform1f(glLoc.uShiny, b.shiny); gl.uniform1f(glLoc.uUnlit, b.unlit); gl.uniform1f(glLoc.uIndoor, b.indoor||0);
-        gl.drawArrays(gl.TRIANGLES, 0, b.count);
+    function drawList(list,mvp,eye){
+      for(const b of list){
+        gl.bindBuffer(gl.ARRAY_BUFFER,b.pb); gl.enableVertexAttribArray(glLoc.aPos); gl.vertexAttribPointer(glLoc.aPos,3,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,b.nb); gl.enableVertexAttribArray(glLoc.aNorm); gl.vertexAttribPointer(glLoc.aNorm,3,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,b.ub); gl.enableVertexAttribArray(glLoc.aUV); gl.vertexAttribPointer(glLoc.aUV,2,gl.FLOAT,false,0,0);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,glTex[b.tex]||glTex.solid);
+        gl.uniform1i(glLoc.uTex,0); gl.uniformMatrix4fv(glLoc.uMVP,false,mvp); gl.uniform2fv(glLoc.uTexScale,b.ts);
+        gl.uniform4fv(glLoc.uColor,b.color); gl.uniform3fv(glLoc.uSun,SUN); gl.uniform3fv(glLoc.uEye,eye);
+        gl.uniform1f(glLoc.uShiny,b.shiny); gl.uniform1f(glLoc.uUnlit,b.unlit); gl.uniform1f(glLoc.uIndoor,b.indoor||0);
+        gl.drawArrays(gl.TRIANGLES,0,b.count);
       }
     }
 
     function drawHUD(basis, w, h) {
-      const dpr = window.devicePixelRatio || 1;
-      if (hud.width !== Math.round(w*dpr) || hud.height !== Math.round(h*dpr)) { hud.width = Math.round(w*dpr); hud.height = Math.round(h*dpr); }
-      hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      hctx.clearRect(0, 0, w, h);
-      if (!showDims) return;
-      const light = isLight();
-      const pillBg = light ? 'rgba(255,255,255,0.92)' : 'rgba(15,23,42,0.88)';
-      const pillTxt = light ? '#0f172a' : '#f8fafc';
-      const placedBoxes = [];
-      const label = (pt, t1, t2, accent) => {
-        const p = projectPt(pt, basis, w, h); if (!p) return;
-        hctx.font = '700 12px sans-serif';
-        const tw = Math.max(hctx.measureText(t1).width, t2?hctx.measureText(t2).width:0) + 16, th = t2?34:22;
-        const rx = p[0]-tw*0.5, ry = p[1]-th*0.5;
-        if (rx<6||ry<42||rx+tw>w-6||ry+th>h-28) return;
-        for (const b of placedBoxes) {
-          if (rx < b.x+b.w+6 && rx+tw+6 > b.x && ry < b.y+b.h+6 && ry+th+6 > b.y) return;
-        }
-        placedBoxes.push({ x:rx, y:ry, w:tw, h:th });
-        hctx.fillStyle = pillBg; hctx.strokeStyle = accent||'rgba(148,163,184,0.6)'; hctx.lineWidth = 1.3;
+      const dpr=window.devicePixelRatio||1;
+      if(hud.width!==Math.round(w*dpr)||hud.height!==Math.round(h*dpr)){ hud.width=Math.round(w*dpr); hud.height=Math.round(h*dpr); }
+      hctx.setTransform(dpr,0,0,dpr,0,0); hctx.clearRect(0,0,w,h);
+      if(!showDims || cutawayMode===3) return;
+      const light=isLight(), bg=light?'rgba(255,255,255,0.92)':'rgba(15,23,42,0.88)', fg=light?'#0f172a':'#f8fafc', boxes=[];
+      const lbl=(pt,t1,t2,acc)=>{
+        const p=projectPt(pt,basis,w,h); if(!p) return;
+        hctx.font='700 12px sans-serif';
+        const tw=Math.max(hctx.measureText(t1).width,t2?hctx.measureText(t2).width:0)+16, th=t2?34:22;
+        const rx=p[0]-tw*0.5, ry=p[1]-th*0.5;
+        if(rx<6||ry<42||rx+tw>w-6||ry+th>h-28) return;
+        for(const b of boxes) if(rx<b.x+b.w+6&&rx+tw+6>b.x&&ry<b.y+b.h+6&&ry+th+6>b.y) return;
+        boxes.push({x:rx,y:ry,w:tw,h:th});
+        hctx.fillStyle=bg; hctx.strokeStyle=acc||'rgba(148,163,184,0.6)'; hctx.lineWidth=1.3;
         hctx.beginPath(); hctx.roundRect(rx,ry,tw,th,6); hctx.fill(); hctx.stroke();
-        hctx.fillStyle = pillTxt; hctx.textAlign='center'; hctx.textBaseline='middle';
-        if (t2) { hctx.font='700 12px sans-serif'; hctx.fillText(t1,p[0],ry+11); hctx.font='500 11.5px sans-serif'; hctx.fillText(t2,p[0],ry+24); }
+        hctx.fillStyle=fg; hctx.textAlign='center'; hctx.textBaseline='middle';
+        if(t2){ hctx.font='700 12px sans-serif'; hctx.fillText(t1,p[0],ry+11); hctx.font='500 11.5px sans-serif'; hctx.fillText(t2,p[0],ry+24); }
         else { hctx.font='700 12px sans-serif'; hctx.fillText(t1,p[0],ry+11); }
       };
-      if (cutawayMode === 0) {
-        if (scenario==='now') label([7.2, 0.7, 29.8], 'South Rear Garden: ~141 m²', '29 m² patio + 112 m² lawn', '#22c55e');
-        else if (scenario==='ext') label([7.2, 0.7, 30.8], 'Garden Left: ~119 m²', 'After 6.0×3.6m rear extension', '#22c55e');
-        else label([5.2, 0.7, 28.5], 'Opened Garden: ~161 m²', 'Garage removed (+20.3 m²)', '#22c55e');
-        if (scenario!=='nogar') label([2.1, 2.9, 22.8], 'Flat-Roof Garage', '~2.8×7.2m (20.3 m²)', '#f59e0b');
-        label([2.0, 0.6, 11.2], 'Brick-Paved Drive', '~3.2×15.7m (~50 m²)', '#0ea5e9');
-        label([5.5, 5.8, 17.2], 'Full West Box Dormer', 'Tile-hung (Aug 2025 SV)', '#a855f7');
-        label([10.0, 5.6, 17.3], 'East Bath Dormer', 'Central rear', '#2dd4bf');
-      } else if (cutawayMode === 2) {
-        label([5.6, 1.3, 20.4], 'Lounge (Est.)', '~3.6×4.9m', '#f87171');
-        label([9.6, 1.3, 20.4], 'Kitchen/Diner', '~3.5×3.6m', '#fbbf24');
-        label([5.5, 1.3, 14.0], 'Sitting / Bed 5', '~3.6×3.2m', '#a78bfa');
-        label([9.4, 1.3, 14.0], 'Bed 4 / Study', '~3.4×2.4m', '#60a5fa');
+      if (cutawayMode===0) {
+        if (scenario==='vault') {
+          lbl([7.5,5.9,26.4],'Vaulted Triangle (5.73m peak)','Same 39.6° pitch as main roof','#a855f7');
+          lbl([7.5,1.2,27.0],'7.3m Bi-Fold Doors','Full-width garden opening','#0ea5e9');
+          lbl([2.1,2.9,22.8],'Blended Garage','Cedar clad + patio doors','#f59e0b');
+          lbl([2.5,2.7,32.9],'Cedar Garden Rm','3.6×2.8m (10 m²)','#22c55e');
+          lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','Still bigger than Furzeland!','#22c55e');
+        } else if (scenario==='nogar') {
+          lbl([7.5,5.9,26.4],'Vaulted Triangle (5.73m peak)','Same 39.6° pitch as main roof','#a855f7');
+          lbl([2.8,2.8,32.9],'Larger Garden Rm','4.2×3.0m (12.6 m²)','#22c55e');
+          lbl([8.2,0.6,31.4],'Open Garden: ~117 m²','Garage cleared + evening sun','#22c55e');
+        } else {
+          lbl([7.2,0.7,29.8],'South Rear Garden: ~141 m²','29 m² patio + 112 m² lawn','#22c55e');
+          lbl([2.1,2.9,22.8],'Existing Garage','~2.8×7.2m flat felt','#f59e0b');
+        }
+      } else if (cutawayMode===2) {
+        if (scenario!=='now') {
+          lbl([8.8,1.5,21.5],'2.55m Kitchen Island','+ 4 bar stools','#0ea5e9');
+          lbl([9.4,1.3,24.4],'Dining Zone','8-seater oak table','#fbbf24');
+          lbl([5.6,1.3,23.6],'Living Sofa','Faces media wall & bi-folds','#f87171');
+        } else {
+          lbl([5.6,1.3,20.4],'Lounge (Est.)','~3.6×4.9m','#f87171');
+          lbl([9.6,1.3,20.4],'Kitchen (Est.)','~3.5×3.6m','#fbbf24');
+        }
+        lbl([5.5,1.3,14.0],'Sitting / Bed 5','~3.6×3.2m','#a78bfa');
       } else {
-        label([9.3, 4.1, 14.2], 'Bed 1 (Master)', '~4.5×3.7m (Est.)', '#a78bfa');
-        label([9.3, 4.1, 20.4], 'Bed 2 (Est.)', '~3.8×3.1m', '#818cf8');
-        label([5.4, 4.1, 14.2], 'Bed 3 (Dormer)', '~3.6×3.0m', '#c084fc');
-        label([5.4, 4.1, 20.4], 'Bed 4 (Dormer)', '~3.6×3.0m', '#e879f9');
-        label([9.3, 4.1, 17.4], 'Bathroom', 'Central dormer', '#2dd4bf');
+        lbl([9.3,4.1,14.2],'Bed 1 (Master)','~4.5×3.7m','#a78bfa');
+        lbl([9.3,4.1,20.4],'Bed 2 (Rear)','Check S window!','#f59e0b');
+        lbl([5.4,4.1,14.2],'Bed 3 (Dormer)','~3.6×3.0m','#c084fc');
+        lbl([5.4,4.1,20.4],'Bed 4 (Dormer)','~3.6×3.0m','#e879f9');
       }
     }
 
     function draw3D() {
       if (currentTab !== '3d') return;
       initGL();
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width || 800, h = rect.height || 470;
-      if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) { canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr); }
-      const basis = getCameraBasis();
+      const dpr=window.devicePixelRatio||1, rect=canvas.getBoundingClientRect(), w=rect.width||800, h=rect.height||485;
+      if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){ canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr); }
+      const basis=getCameraBasis();
       if (gl) {
-        const key = `${scenario}|${cutawayMode}`;
-        if (key !== sceneCacheKey) { sceneBatches = buildScene(); sceneCacheKey = key; }
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        if (isLight()) gl.clearColor(0.84, 0.91, 0.98, 1); else gl.clearColor(0.06, 0.10, 0.17, 1);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE);
-        const mvp = makeMVP(basis, w, h);
-        gl.disable(gl.BLEND); gl.depthMask(true); drawList(sceneBatches.opaque, mvp, basis.eye);
-        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); drawList(sceneBatches.trans, mvp, basis.eye);
+        const key=`${scenario}|${cutawayMode}|${finishMode}|${roofMode}|${solarOn}`;
+        if(key!==sceneKey){ sceneBatches=buildScene(); sceneKey=key; }
+        gl.viewport(0,0,canvas.width,canvas.height);
+        if(isLight()||cutawayMode===3) gl.clearColor(0.84,0.91,0.98,1); else gl.clearColor(0.06,0.10,0.17,1);
+        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE);
+        const mvp=mvpOf(basis,w,h);
+        gl.disable(gl.BLEND); gl.depthMask(true); drawList(sceneBatches.opaque,mvp,basis.eye);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); drawList(sceneBatches.trans,mvp,basis.eye);
         gl.depthMask(true);
       }
-      drawHUD(basis, w, h);
+      drawHUD(basis,w,h);
     }
 
-    // Orbit Drag / Touch Pinch / Wheel
+    // Orbit / First-Person Look + Touch Pinch + Wheel
     let drag=false, lx=0, ly=0, pinch=0;
-    canvas.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
-    window.addEventListener('mousemove', e => {
-      if (!drag) return;
-      cam.yaw += (e.clientX-lx)*0.008; cam.pitch = Math.max(0.14, Math.min(1.50, cam.pitch+(e.clientY-ly)*0.007));
-      lx=e.clientX; ly=e.clientY; draw3D();
+    canvas.addEventListener('mousedown', e=>{ drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e=>{
+      if(!drag) return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+      if(cutawayMode===3){ fpCam.yaw-=dx*0.0055; fpCam.pitch=Math.max(-0.95,Math.min(0.95,fpCam.pitch+dy*0.005)); }
+      else { cam.yaw+=dx*0.008; cam.pitch=Math.max(0.14,Math.min(1.50,cam.pitch+dy*0.007)); }
+      draw3D();
     });
-    window.addEventListener('mouseup', () => { drag=false; });
-    canvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.max(12, Math.min(50, cam.dist*(e.deltaY>0?1.08:0.92))); draw3D(); }, { passive: false });
-    canvas.addEventListener('touchstart', e => {
-      if (e.touches.length===1) { drag=true; lx=e.touches[0].clientX; ly=e.touches[0].clientY; }
-      else if (e.touches.length===2) { drag=false; pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
-    }, { passive: true });
-    canvas.addEventListener('touchmove', e => {
+    window.addEventListener('mouseup', ()=>{ drag=false; });
+    canvas.addEventListener('wheel', e=>{ e.preventDefault(); if(cutawayMode!==3){ cam.dist=Math.max(10,Math.min(50,cam.dist*(e.deltaY>0?1.08:0.92))); draw3D(); }}, {passive:false});
+    canvas.addEventListener('touchstart', e=>{
+      if(e.touches.length===1){ drag=true; lx=e.touches[0].clientX; ly=e.touches[0].clientY; }
+      else if(e.touches.length===2){ drag=false; pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); }
+    }, {passive:true});
+    canvas.addEventListener('touchmove', e=>{
       e.preventDefault();
-      if (e.touches.length===1 && drag) {
-        cam.yaw += (e.touches[0].clientX-lx)*0.009; cam.pitch = Math.max(0.14, Math.min(1.50, cam.pitch+(e.touches[0].clientY-ly)*0.0075));
-        lx=e.touches[0].clientX; ly=e.touches[0].clientY; draw3D();
-      } else if (e.touches.length===2 && pinch>0) {
-        const nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-        cam.dist=Math.max(12,Math.min(50,cam.dist*(pinch/(nd||1)))); pinch=nd; draw3D();
+      if(e.touches.length===1&&drag){
+        const dx=e.touches[0].clientX-lx, dy=e.touches[0].clientY-ly; lx=e.touches[0].clientX; ly=e.touches[0].clientY;
+        if(cutawayMode===3){ fpCam.yaw-=dx*0.0065; fpCam.pitch=Math.max(-0.95,Math.min(0.95,fpCam.pitch+dy*0.0055)); }
+        else { cam.yaw+=dx*0.009; cam.pitch=Math.max(0.14,Math.min(1.50,cam.pitch+dy*0.0075)); }
+        draw3D();
+      } else if(e.touches.length===2&&pinch>0&&cutawayMode!==3){
+        const nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+        cam.dist=Math.max(10,Math.min(50,cam.dist*(pinch/(nd||1)))); pinch=nd; draw3D();
       }
-    }, { passive: false });
-    canvas.addEventListener('touchend', () => { drag=false; pinch=0; });
+    }, {passive:false});
+    canvas.addEventListener('touchend', ()=>{ drag=false; pinch=0; });
 
-    // --- 2D ESTIMATED FLOOR PLAN (Based on #15 & #17 Rosewood Close identical shells + full West dormer!) ---
+    // --- 2D BEFORE / AFTER FLOOR PLAN ---
+    let fpMode = 'open'; // 'open' | 'orig'
     let fpView = window.innerWidth < 640 ? 'gf' : 'both';
     let fpMetric = true, fpFurn = true, fpSel = null;
 
-    const fpRooms = {
-      garage:  { floor:'gf', name:'Flat-Roof Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#64748b', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Satellite-measured flat-roof garage tucked on rear-West flank with white up-and-over door facing the brick-paved driveway.' },
-      sit:     { floor:'gf', name:'Sitting / Bed 5 (Est.)', short:'Sitting/B5', dimM:'~3.6×3.2m', dimFt:"~11'10×10'6", area:'~11.5 m²', color:'#a78bfa', x:2.9, y:0.4, w:3.7, h:3.6, lx:4.75, ly:2.2, note:'Estimated front-West reception/bedroom matching #15 (3.59×3.16m) & #17 (3.65×3.13m).' },
-      study:   { floor:'gf', name:'Bed 4 / Study (Est.)', short:'Bed 4/Study', dimM:'~3.4×2.4m', dimFt:"~11'2×7'10", area:'~8.2 m²', color:'#60a5fa', x:6.6, y:0.4, w:3.8, h:3.6, lx:8.5, ly:2.2, note:'Estimated front-East room matching #15 (3.38×2.20m) & #17 (3.36×2.24m).' },
-      hall:    { floor:'gf', name:'Hall & Stairs (Est.)', short:'Hall', dimM:'~3.8×2.2m', dimFt:"~12'6×7'3", area:'~8.4 m²', color:'#cbd5e1', x:2.9, y:4.0, w:3.7, h:2.3, lx:4.75, ly:5.15, note:'Side entrance off West brick-paved driveway leading into hallway with open-tread stairs.' },
-      wc:      { floor:'gf', name:'Cloakroom / WC (Est.)', short:'WC', dimM:'~2.4×1.2m', dimFt:"~7'10×3'11", area:'~2.9 m²', color:'#2dd4bf', x:6.6, y:4.0, w:3.8, h:2.3, lx:8.5, ly:5.15, note:'Matches both #15 (2.37×1.13m) & #17 (2.40×1.21m) ground floor cloakroom position.' },
-      lounge:  { floor:'gf', name:'Lounge (Est.)', short:'Lounge', dimM:'~3.6×4.9m', dimFt:"~11'10×16'1", area:'~17.6 m²', color:'#f87171', x:2.9, y:6.3, w:4.0, h:4.1, lx:4.9, ly:8.35, note:'Sunny South-facing rear Lounge overlooking patio & enclosed garden (matches #15 & #17).' },
-      kitchen: { floor:'gf', name:'Kitchen / Diner (Est.)', short:'Kitchen/Din', dimM:'~3.5×3.6m', dimFt:"~11'6×11'10", area:'~12.6 m²', color:'#fbbf24', x:6.9, y:6.3, w:3.5, h:4.1, lx:8.65, ly:8.35, note:'Rear-East kitchen/diner with direct access out to the South paved patio terrace.' },
-      bed3:    { floor:'ff', name:'Bed 3 — Dormer (Est.)', short:'Bed 3', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#c084fc', x:2.9, y:0.4, w:3.4, h:3.7, lx:4.6, ly:2.25, note:'Full-height headroom inside the tile-hung West box dormer (North end).' },
-      landing: { floor:'ff', name:'Landing (Est.)', short:'Landing', dimM:'~3.4×2.2m', dimFt:"~11'2×7'3", area:'~7.5 m²', color:'#cbd5e1', x:2.9, y:4.1, w:3.4, h:2.3, lx:4.6, ly:5.25, note:'Central West dormer landing connecting all 4 upstairs bedrooms & East dormer bathroom.' },
-      bed4:    { floor:'ff', name:'Bed 4 — Dormer (Est.)', short:'Bed 4', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#e879f9', x:2.9, y:6.4, w:3.4, h:4.0, lx:4.6, ly:8.4, note:'Full-height headroom inside the tile-hung West box dormer (South end).' },
-      bed1:    { floor:'ff', name:'Bed 1 — Master (Est.)', short:'Bedroom 1', dimM:'~4.5×3.7m', dimFt:"~14'9×12'2", area:'~16.6 m²', color:'#a78bfa', x:6.3, y:0.4, w:4.1, h:3.7, lx:8.35, ly:2.25, note:'North gable front-facing master bedroom matching #15 (4.61×4.47m) & #17 (4.49×3.76m).' },
-      bath:    { floor:'ff', name:'Bathroom — Dormer (Est.)', short:'Bathroom', dimM:'~2.2×1.7m', dimFt:"~7'3×5'7", area:'~3.8 m²', color:'#2dd4bf', x:6.3, y:4.1, w:4.1, h:2.3, lx:7.75, ly:5.15, note:'Central East flat-roofed bathroom dormer verified on satellite image.' },
-      bed2:    { floor:'ff', name:'Bed 2 — Rear (Est.)', short:'Bedroom 2', dimM:'~3.8×3.1m', dimFt:"~12'6×10'2", area:'~11.8 m²', color:'#818cf8', x:6.3, y:6.4, w:4.1, h:4.0, lx:8.35, ly:8.4, note:'South gable bedroom overlooking the enclosed rear garden & patio.' }
-    };
+    const roomsBase = [
+      { id:'sit',   floor:'gf', name:'Sitting / Bed 5 (Est.)', short:'Sitting/B5', dimM:'~3.6×3.2m', dimFt:"~11'10×10'6", area:'~11.5 m²', color:'#a78bfa', x:2.9, y:0.4, w:3.7, h:3.6, lx:4.75, ly:2.2, note:'Front-West reception/bedroom retained untouched from current layout.' },
+      { id:'study', floor:'gf', name:'Bed 4 / Study (Est.)', short:'Bed 4/Study', dimM:'~3.4×2.4m', dimFt:"~11'2×7'10", area:'~8.2 m²', color:'#60a5fa', x:6.6, y:0.4, w:3.8, h:3.6, lx:8.5, ly:2.2, note:'Front-East room retained untouched.' },
+      { id:'hall',  floor:'gf', name:'Hall & Stairs (Est.)', short:'Hall', dimM:'~3.8×2.2m', dimFt:"~12'6×7'3", area:'~8.4 m²', color:'#cbd5e1', x:2.9, y:4.0, w:3.7, h:2.3, lx:4.75, ly:5.15, note:'Side entrance off West driveway & open-tread stairs.' },
+      { id:'wc',    floor:'gf', name:'Cloakroom / WC (Est.)', short:'WC', dimM:'~2.4×1.2m', dimFt:"~7'10×3'11", area:'~2.9 m²', color:'#2dd4bf', x:6.6, y:4.0, w:3.8, h:2.3, lx:8.5, ly:5.15, note:'Ground floor WC retained behind kitchen tall unit wall.' },
+      { id:'bed3',  floor:'ff', name:'Bed 3 — Dormer', short:'Bed 3', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#c084fc', x:2.9, y:0.4, w:3.4, h:3.7, lx:4.6, ly:2.25, note:'Full-height West box dormer (North).' },
+      { id:'land',  floor:'ff', name:'Landing', short:'Landing', dimM:'~3.4×2.2m', dimFt:"~11'2×7'3", area:'~7.5 m²', color:'#cbd5e1', x:2.9, y:4.1, w:3.4, h:2.3, lx:4.6, ly:5.25, note:'Central West dormer landing.' },
+      { id:'bed4',  floor:'ff', name:'Bed 4 — Dormer', short:'Bed 4', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#e879f9', x:2.9, y:6.4, w:3.4, h:4.0, lx:4.6, ly:8.4, note:'Full-height West box dormer (South).' },
+      { id:'bed1',  floor:'ff', name:'Bed 1 — Master', short:'Bedroom 1', dimM:'~4.5×3.7m', dimFt:"~14'9×12'2", area:'~16.6 m²', color:'#a78bfa', x:6.3, y:0.4, w:4.1, h:3.7, lx:8.35, ly:2.25, note:'North gable master bedroom.' },
+      { id:'bath',  floor:'ff', name:'Bathroom — Dormer', short:'Bathroom', dimM:'~2.2×1.7m', dimFt:"~7'3×5'7", area:'~3.8 m²', color:'#2dd4bf', x:6.3, y:4.1, w:4.1, h:2.3, lx:7.75, ly:5.15, note:'Central East flat-roofed bathroom dormer.' },
+      { id:'bed2',  floor:'ff', name:'Bed 2 — Rear', short:'Bedroom 2', dimM:'~3.8×3.1m', dimFt:"~12'6×10'2", area:'~11.8 m²', color:'#818cf8', x:6.3, y:6.4, w:4.1, h:4.0, lx:8.35, ly:8.4, note:'CHECK: Vaulted extension ridge meets Bed 2 South gable window — move window to East gable or add Velux.' }
+    ];
 
+    function getFpRooms() {
+      const list = [...roomsBase];
+      if (fpMode === 'open') {
+        list.push(
+          { id:'gar', floor:'gf', name:'Blended Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#b45309', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Existing shell re-clad in matching cedar slats + anthracite coping + rear glass patio doors.' },
+          { id:'hub', floor:'gf', name:'Open-Plan Vaulted Hub', short:'Kitchen / Island / Dining / Living', dimM:'7.8×8.1m', dimFt:"25'7×26'7", area:'~63 m²', color:'#0ea5e9', x:2.9, y:6.3, w:7.5, h:8.1, lx:6.65, ly:13.55, note:'Separate full-width vaulted extension (+31 m²) joined via steel beam to knocked-through Lounge/Kitchen. Features 2.55m quartz island, 8-seat table, L-sofa, oak collar trusses & 7.3m bi-folds.' }
+        );
+      } else {
+        list.push(
+          { id:'gar', floor:'gf', name:'Flat-Roof Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#64748b', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Original flat felt garage w/ white up-and-over door.' },
+          { id:'lng', floor:'gf', name:'Lounge (Est.)', short:'Lounge', dimM:'~3.6×4.9m', dimFt:"~11'10×16'1", area:'~17.6 m²', color:'#f87171', x:2.9, y:6.3, w:4.0, h:4.1, lx:4.9, ly:8.35, note:'Current split Lounge overlooking patio.' },
+          { id:'kit', floor:'gf', name:'Kitchen / Diner (Est.)', short:'Kitchen/Din', dimM:'~3.5×3.6m', dimFt:"~11'6×11'10", area:'~12.6 m²', color:'#fbbf24', x:6.9, y:6.3, w:3.5, h:4.1, lx:8.65, ly:8.35, note:'Current split rear Kitchen/Diner.' }
+        );
+      }
+      return list;
+    }
+
+    function setFpMode(m) { fpMode=m; ['open','orig'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===m)); renderFP(); }
     function setFpView(v) { fpView=v; ['both','gf','ff'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===v)); renderFP(); }
     function toggleFpFurn() { fpFurn=!fpFurn; const b=document.getElementById('fp-furn'); b.textContent=fpFurn?'Furniture: ON':'Furniture: OFF'; b.classList.toggle('active',fpFurn); renderFP(); }
-    function toggleFpUnit() { fpMetric=!fpMetric; document.getElementById('fp-unit').textContent=fpMetric?'Units: Metres (m)':'Units: Feet (ft)'; if (fpSel) selectFp(fpSel); else renderFP(); }
+    function toggleFpUnit() { fpMetric=!fpMetric; document.getElementById('fp-unit').textContent=fpMetric?'Units: Metres (m)':'Units: Feet (ft)'; if(fpSel) selectFp(fpSel); else renderFP(); }
     function selectFp(id) {
-      fpSel=id; const r=fpRooms[id];
+      fpSel=id; const r=getFpRooms().find(x=>x.id===id); if(!r) return;
       document.getElementById('fp-title').textContent=`${r.name} — ${fpMetric?r.dimM+' ('+r.area+')':r.dimFt}`;
       document.getElementById('fp-note').textContent=r.note; renderFP();
     }
@@ -950,65 +1228,72 @@
       const l=isLight(), wCol=l?'#1e293b':'#e2e8f0', sCol=l?'#64748b':'#94a3b8', win=l?'#0284c7':'#38bdf8';
       const tM=l?'#0f172a':'#f8fafc', tD=l?'#334155':'#cbd5e1', fFill=l?'rgba(15,23,42,0.09)':'rgba(248,250,252,0.12)';
       const S=v=>(v*sc).toFixed(1), X=v=>(ox+v*sc).toFixed(1), Y=v=>(28+v*sc).toFixed(1);
+      const isOpen = (fpMode==='open');
       let o='<g>';
-      o+=`<text x="${X(6.4)}" y="16" text-anchor="middle" fill="${tM}" font-size="13" font-weight="700">${floor==='gf'?'EST. GROUND FLOOR (~74 m² + garage)':'EST. FIRST FLOOR (~62 m²)'}</text>`;
+      o+=`<text x="${X(6.4)}" y="16" text-anchor="middle" fill="${tM}" font-size="12.5" font-weight="700">${floor==='gf'?(isOpen?'PROPOSED GF (~105 m² + garage)':'EST. GROUND FLOOR (~74 m²)'):'EST. FIRST FLOOR (~62 m²)'}</text>`;
       o+=`<text x="${X(6.6)}" y="${Y(0.18)}" text-anchor="middle" fill="${sCol}" font-size="10.5">↑ North Front (Rosewood Close)</text>`;
-      o+=`<text x="${X(6.6)}" y="${Y(10.85)}" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="600">↓ Sunny South Rear Garden (~141 m²)</text>`;
-      for (const [id,r] of Object.entries(fpRooms)) {
-        if (r.floor!==floor) continue;
-        const sel=fpSel===id;
-        o+=`<rect class="room-poly ${sel?'active':''}" onclick="selectFp('${id}')" x="${X(r.x)}" y="${Y(r.y)}" width="${S(r.w)}" height="${S(r.h)}" fill="${r.color}" fill-opacity="${sel?0.42:0.20}" stroke="${wCol}" stroke-width="${sel?2.4:1.5}"/>`;
+      for (const r of getFpRooms().filter(x=>x.floor===floor)) {
+        const sel=fpSel===r.id;
+        o+=`<rect class="room-poly ${sel?'active':''}" onclick="selectFp('${r.id}')" x="${X(r.x)}" y="${Y(r.y)}" width="${S(r.w)}" height="${S(r.h)}" fill="${r.color}" fill-opacity="${sel?0.42:0.18}" stroke="${wCol}" stroke-width="${sel?2.4:1.5}"/>`;
+      }
+      if (floor==='gf' && isOpen) {
+        // Dashed line showing old rear wall (Y=10.4) & vaulted ridge centerline (X=6.65)
+        o+=`<line x1="${X(2.9)}" y1="${Y(10.4)}" x2="${X(10.4)}" y2="${Y(10.4)}" stroke="${sCol}" stroke-dasharray="4,3" stroke-width="1.3"/>`;
+        o+=`<line x1="${X(6.65)}" y1="${Y(10.4)}" x2="${X(6.65)}" y2="${Y(14.4)}" stroke="#a855f7" stroke-dasharray="5,3" stroke-width="1.6"/>`;
+        o+=`<text x="${X(6.65)}" y="${Y(14.95)}" text-anchor="middle" fill="#0ea5e9" font-size="10.5" font-weight="700">↓ 7.3m Bi-Fold Doors → South Lawn (~99 m²)</text>`;
+      } else {
+        o+=`<text x="${X(6.6)}" y="${Y(10.85)}" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="600">↓ Sunny South Rear Garden</text>`;
       }
       if (fpFurn) {
         o+=`<g fill="${fFill}" stroke="${sCol}" stroke-width="1" pointer-events="none">`;
-        if (floor==='gf') {
-          o+=`<rect x="${X(3.3)}" y="${Y(8.9)}" width="${S(2.1)}" height="${S(0.85)}" rx="2"/>`; // Lounge sofa
-          o+=`<rect x="${X(7.2)}" y="${Y(6.55)}" width="${S(2.9)}" height="${S(0.6)}"/>`; // Kitchen run
-          o+=`<rect x="${X(8.0)}" y="${Y(8.4)}" width="${S(1.4)}" height="${S(1.0)}" rx="4"/>`; // Dining table
-          o+=`<rect x="${X(8.1)}" y="${Y(0.6)}" width="${S(1.4)}" height="${S(1.9)}" rx="2"/>`; // Bed 4/Study
+        if (floor==='gf' && isOpen) {
+          o+=`<rect x="${X(6.6)}" y="${Y(6.45)}" width="${S(3.6)}" height="${S(0.65)}"/>`; // Kitchen back run
+          o+=`<rect x="${X(9.65)}" y="${Y(7.1)}" width="${S(0.6)}" height="${S(3.3)}"/>`;  // Kitchen East run
+          o+=`<rect x="${X(7.3)}" y="${Y(8.2)}" width="${S(1.25)}" height="${S(2.55)}" rx="2"/>`; // Waterfall Island!
+          o+=`<rect x="${X(7.3)}" y="${Y(11.6)}" width="${S(2.4)}" height="${S(1.1)}" rx="4"/>`;  // 8-seat Dining Table!
+          o+=`<rect x="${X(3.5)}" y="${Y(9.9)}" width="${S(0.9)}" height="${S(2.6)}" rx="2"/>`;   // L-sofa West leg
+          o+=`<rect x="${X(4.4)}" y="${Y(9.9)}" width="${S(1.4)}" height="${S(0.9)}" rx="2"/>`;   // L-sofa North return
+          o+=`<rect x="${X(4.6)}" y="${Y(11.3)}" width="${S(0.9)}" height="${S(0.75)}" rx="1"/>`; // Coffee table
+        } else if (floor==='gf') {
+          o+=`<rect x="${X(3.3)}" y="${Y(8.9)}" width="${S(2.1)}" height="${S(0.85)}" rx="2"/>`;
+          o+=`<rect x="${X(7.2)}" y="${Y(6.55)}" width="${S(2.9)}" height="${S(0.6)}"/>`;
+          o+=`<rect x="${X(8.0)}" y="${Y(8.4)}" width="${S(1.4)}" height="${S(1.0)}" rx="4"/>`;
         } else {
-          o+=`<rect x="${X(8.3)}" y="${Y(0.9)}" width="${S(1.6)}" height="${S(2.0)}" rx="2"/>`; // Bed 1
-          o+=`<rect x="${X(8.3)}" y="${Y(7.4)}" width="${S(1.5)}" height="${S(2.0)}" rx="2"/>`; // Bed 2
-          o+=`<rect x="${X(3.2)}" y="${Y(0.9)}" width="${S(1.1)}" height="${S(1.9)}" rx="2"/>`; // Bed 3
-          o+=`<rect x="${X(3.2)}" y="${Y(7.4)}" width="${S(1.3)}" height="${S(1.9)}" rx="2"/>`; // Bed 4
-          o+=`<rect x="${X(8.8)}" y="${Y(4.9)}" width="${S(1.4)}" height="${S(0.7)}" rx="3"/>`; // Bath
+          o+=`<rect x="${X(8.3)}" y="${Y(0.9)}" width="${S(1.6)}" height="${S(2.0)}" rx="2"/>`;
+          o+=`<rect x="${X(8.3)}" y="${Y(7.4)}" width="${S(1.5)}" height="${S(2.0)}" rx="2"/>`;
+          o+=`<rect x="${X(3.2)}" y="${Y(0.9)}" width="${S(1.1)}" height="${S(1.9)}" rx="2"/>`;
+          o+=`<rect x="${X(3.2)}" y="${Y(7.4)}" width="${S(1.3)}" height="${S(1.9)}" rx="2"/>`;
+          o+=`<rect x="${X(8.8)}" y="${Y(4.9)}" width="${S(1.4)}" height="${S(0.7)}" rx="3"/>`;
         }
         o+='</g>';
       }
       if (floor==='gf') {
         o+=`<line x1="${X(0.45)}" y1="${Y(6.4)}" x2="${X(2.55)}" y2="${Y(6.4)}" stroke="#f59e0b" stroke-width="3.6"/>`;
-        o+=`<line x1="${X(2.9)}" y1="${Y(4.6)}" x2="${X(2.9)}" y2="${Y(5.6)}" stroke="${win}" stroke-width="3.6"/>`;
-        o+=`<line x1="${X(3.6)}" y1="${Y(0.4)}" x2="${X(5.9)}" y2="${Y(0.4)}" stroke="${win}" stroke-width="3.6"/>`;
-        o+=`<line x1="${X(7.2)}" y1="${Y(0.4)}" x2="${X(9.4)}" y2="${Y(0.4)}" stroke="${win}" stroke-width="3.6"/>`;
-        o+=`<line x1="${X(3.6)}" y1="${Y(10.4)}" x2="${X(6.1)}" y2="${Y(10.4)}" stroke="${win}" stroke-width="3.6"/>`;
-        o+=`<line x1="${X(7.5)}" y1="${Y(10.4)}" x2="${X(9.6)}" y2="${Y(10.4)}" stroke="${win}" stroke-width="3.6"/>`;
-      } else {
-        o+=`<line x1="${X(2.9)}" y1="${Y(1.2)}" x2="${X(2.9)}" y2="${Y(3.1)}" stroke="${win}" stroke-width="3.8"/>`;
-        o+=`<line x1="${X(2.9)}" y1="${Y(4.7)}" x2="${X(2.9)}" y2="${Y(5.8)}" stroke="${win}" stroke-width="3.8"/>`;
-        o+=`<line x1="${X(2.9)}" y1="${Y(7.4)}" x2="${X(2.9)}" y2="${Y(9.3)}" stroke="${win}" stroke-width="3.8"/>`;
-        o+=`<line x1="${X(7.2)}" y1="${Y(0.4)}" x2="${X(9.3)}" y2="${Y(0.4)}" stroke="${win}" stroke-width="3.8"/>`;
-        o+=`<line x1="${X(7.2)}" y1="${Y(10.4)}" x2="${X(9.3)}" y2="${Y(10.4)}" stroke="${win}" stroke-width="3.8"/>`;
-        o+=`<line x1="${X(10.4)}" y1="${Y(4.7)}" x2="${X(10.4)}" y2="${Y(5.8)}" stroke="${win}" stroke-width="3.8"/>`;
+        if (isOpen) {
+          o+=`<line x1="${X(3.1)}" y1="${Y(14.4)}" x2="${X(10.2)}" y2="${Y(14.4)}" stroke="${win}" stroke-width="4.4"/>`; // 7.3m Bi-Folds!
+          o+=`<line x1="${X(0.6)}" y1="${Y(13.2)}" x2="${X(2.4)}" y2="${Y(13.2)}" stroke="${win}" stroke-width="3.6"/>`;  // Garage rear patio doors!
+        }
       }
-      for (const [id,r] of Object.entries(fpRooms)) {
-        if (r.floor!==floor) continue;
+      const useShort = (fpView==='both' || window.innerWidth < 540);
+      for (const r of getFpRooms().filter(x=>x.floor===floor)) {
         const dim = fpMetric ? r.dimM : r.dimFt;
-        const useShort = (fpView==='both' || window.innerWidth < 540);
-        o+=`<text x="${X(r.lx)}" y="${parseFloat(Y(r.ly))-5}" text-anchor="middle" fill="${tM}" font-size="11.5" font-weight="700" pointer-events="none">${useShort?r.short:r.name}</text>`;
+        o+=`<text x="${X(r.lx)}" y="${parseFloat(Y(r.ly))-5}" text-anchor="middle" fill="${tM}" font-size="11.5" font-weight="700" pointer-events="none">${(r.id==='hub'&&useShort)?'Open-Plan Hub':(useShort?r.short:r.name)}</text>`;
         o+=`<text x="${X(r.lx)}" y="${parseFloat(Y(r.ly))+9}" text-anchor="middle" fill="${tD}" font-size="11" pointer-events="none">${dim}</text>`;
       }
       return o+'</g>';
     }
 
     function renderFP() {
+      const h = fpMode==='open' ? 445 : 385;
       let svg = '';
-      if (fpView === 'both') svg = `<svg viewBox="0 0 740 385" style="width:100%;height:auto;display:block;">${drawFpGroup('gf',34,25.8)}${drawFpGroup('ff',360,25.8)}</svg>`;
-      else svg = `<svg viewBox="0 0 420 395" style="width:100%;max-width:520px;margin:0 auto;height:auto;display:block;">${drawFpGroup(fpView,52,27.0)}</svg>`;
+      if (fpView==='both') svg = `<svg viewBox="0 0 740 ${h}" style="width:100%;height:auto;display:block;">${drawFpGroup('gf',34,25.2)}${drawFpGroup('ff',360,25.2)}</svg>`;
+      else svg = `<svg viewBox="0 0 420 ${h}" style="width:100%;max-width:520px;margin:0 auto;height:auto;display:block;">${drawFpGroup(fpView,52,26.0)}</svg>`;
       document.getElementById('fp-stage').innerHTML = svg;
     }
 
     window.addEventListener('resize', draw3D);
     ['both','gf','ff'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===fpView));
+    updateChrome();
     draw3D();
   </script>
 </body>
