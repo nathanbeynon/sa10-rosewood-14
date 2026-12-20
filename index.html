@@ -126,7 +126,7 @@
       <div class="tabs">
         <button id="tab-3d" class="active" onclick="switchTab('3d')">3D House &amp; Extension</button>
         <button id="tab-2d" onclick="switchTab('2d')">Before / After Floor Plan</button>
-        <button id="tab-stats" onclick="switchTab('stats')">£200k Budget &amp; Options</button>
+        <button id="tab-stats" onclick="switchTab('stats')">£100k Plan &amp; Budget</button>
         <button onclick="toggleTheme()" title="Switch Light/Dark">☀ / ☾</button>
       </div>
     </header>
@@ -217,8 +217,9 @@
     <div id="panel-2d" class="panel hidden">
       <div class="controls">
         <div class="ctrl-group">
-          <button id="fp-open" class="active" onclick="setFpMode('open')">Proposed: Open-Plan Vaulted</button>
-          <button id="fp-orig" onclick="setFpMode('orig')">Current (Est. Shell)</button>
+          <button id="fp-open" class="active" onclick="setFpMode('open')">Proposed: Vaulted Open-Plan</button>
+          <button id="fp-orig" onclick="setFpMode('orig')">Current: Full Dormer (Est.)</button>
+          <button id="fp-pre" onclick="setFpMode('pre')">Pre-Dormer 3-Bed (#4/#15)</button>
         </div>
         <div class="ctrl-group">
           <button id="fp-both" class="active" onclick="setFpView('both')">Both Floors</button>
@@ -231,32 +232,32 @@
       <div id="fp-stage" style="width:100%; overflow-x:auto;"></div>
       <div class="fp-footer">
         <strong id="fp-title">Click or tap any room for dimensions &amp; layout notes</strong>
-        <span id="fp-note" style="color:var(--muted)">Proposed layout keeps front bedrooms, stairs &amp; WC intact while opening the full 7.8m rear width</span>
+        <span id="fp-note" style="color:var(--muted)">Corrected from #4 (3-bed), #15 (118 m² GIA) &amp; #17 (109 m² EPC) Rosewood Close L-shaped plans</span>
       </div>
     </div>
 
-    <!-- TAB 3: FULL ARCHITECTURAL MODERNISATION & £200K BUDGET BREAKDOWN -->
+    <!-- TAB 3: £100K SMART DIY + PRO PLAN & £200K FULL SPEC COMPARISON -->
     <div id="panel-stats" class="panel hidden">
       <div class="stat-row" style="margin-top:0; margin-bottom:10px;">
         <div class="stat">
-          <div class="k">Option A — Smart Core</div>
-          <div class="v">£115k – £135k</div>
-          <div class="s">Vaulted ext., kitchen/island, garage blend, patio</div>
+          <div class="k">£100k Target Build</div>
+          <div class="v green">~£88k – £94k</div>
+          <div class="s">Vaulted ext. shell + DIY fit-out</div>
         </div>
         <div class="stat">
-          <div class="k">Option B — Full Modern Spec</div>
-          <div class="v green">£175k – £200k</div>
-          <div class="s">+ Render, new roof, windows, solar/battery &amp; garden rm</div>
+          <div class="k">DIY Labour Saved</div>
+          <div class="v green">~£18k – £24k</div>
+          <div class="s">Demo, kitchen fit, floors, paint, cedar clad</div>
         </div>
         <div class="stat">
-          <div class="k">Solar + Battery Pack (0% VAT)</div>
-          <div class="v">~8.8 kWp + 13.5 kWh</div>
-          <div class="s">~20 all-black panels · wall pack in garage</div>
+          <div class="k">Contingency Kept</div>
+          <div class="v amber">~£6k – £12k</div>
+          <div class="s">Untouched safety net inside £100k</div>
         </div>
         <div class="stat">
-          <div class="k">South Garden Left</div>
-          <div class="v green">~99 m² (Blended)</div>
-          <div class="s">~117 m² if garage removed</div>
+          <div class="k">Phase 2 Later (Defer)</div>
+          <div class="v">~£55k – £65k</div>
+          <div class="s">Render, roof, solar/battery, garden rm</div>
         </div>
       </div>
 
@@ -264,68 +265,101 @@
         <table>
           <thead>
             <tr>
-              <th>Line Item (2026 South Wales Est.)</th>
-              <th>Scope &amp; Colour / Spec Notes</th>
+              <th>Item (2026 South Wales Est.)</th>
+              <th>Who Does It?</th>
+              <th>What To Spend On / Smart Savings</th>
               <th>Est. Cost</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Vaulted Rear Extension (31.2 m²)</strong></td>
-              <td>Full-width 7.8×4.0m matching 39.6° pitch, steel beam knock-through, UFH slab, oak collar trusses, 4× Velux, 7.3m anthracite bi-folds + triangular apex glazing</td>
-              <td><strong>£64k – £78k</strong></td>
+              <td><strong>1. Strip-Out &amp; Demolition</strong></td>
+              <td><span class="green">DIY</span></td>
+              <td>Skips only — rip out old kitchen, tiles, flooring &amp; stud partitions before builder starts (saves £2k–£3.5k)</td>
+              <td><strong>£600 – £900</strong></td>
             </tr>
             <tr>
-              <td><strong>2. Kitchen, Island &amp; Media Wall</strong></td>
-              <td>Matte slate/sage shaker units, double ovens, 2.55m waterfall quartz island + 4 stools, brass tap, fluted-oak media wall &amp; linear fire</td>
-              <td><strong>£26k – £34k</strong></td>
+              <td><strong>2. Plans, Structural Eng &amp; Bldg Control</strong></td>
+              <td><strong>PRO</strong></td>
+              <td>Architectural drawings, steel calcs, Building Regs &amp; Bed 2 South window solution</td>
+              <td><strong>£3,500 – £5,000</strong></td>
             </tr>
             <tr>
-              <td><strong>3. Bed 2 Rear Window Fix + Fees</strong></td>
-              <td>Architect, structural calcs, building control + East-side dormer/Velux light for Bed 2 (replaces S gable window met by vaulted roof)</td>
-              <td><strong>£7k – £10k</strong></td>
+              <td><strong>3. Vaulted Ext. Watertight Shell</strong></td>
+              <td><strong>PRO</strong></td>
+              <td>7.8×3.4m–3.8m matching 39.6° pitch, slab, cavity walls, oak-ready roof + 2–4× Velux (shrinking depth from 4.0m→3.4m saves ~£6k!)</td>
+              <td><strong>£36,000 – £42,000</strong></td>
             </tr>
             <tr>
-              <td><strong>4. Garage Blend (Keep Shell)</strong></td>
-              <td>Re-clad existing 2.8×7.2m garage in matching cedar/black/sage slats, anthracite EPDM coping, roller door &amp; rear sliding patio doors</td>
-              <td><strong>£10k – £14k</strong></td>
+              <td><strong>4. Steels &amp; Rear Wall Knock-Through</strong></td>
+              <td><strong>PRO</strong></td>
+              <td>Open up L-shaped Lounge/Dining/Kitchen rear wall into one big open-plan vaulted hub</td>
+              <td><strong>£5,500 – £7,500</strong></td>
             </tr>
             <tr>
-              <td><strong>5. Exterior Render, Dormers &amp; Windows</strong></td>
-              <td>Full-house silicone K-Rend (warm cream or chalk white), re-clad tile-hung West dormer, replace all uPVC frames in anthracite/black aluminium</td>
-              <td><strong>£22k – £30k</strong></td>
+              <td><strong>5. 7.3m Bi-Folds + Apex Triangle Glass</strong></td>
+              <td><strong>PRO</strong></td>
+              <td>Anthracite aluminium full-width bi-fold doors + matching triangular apex glazing (FENSA/warranty fitted)</td>
+              <td><strong>£11,000 – £14,000</strong></td>
             </tr>
             <tr>
-              <td><strong>6. Roof Replacement (Modern Slate / Zinc)</strong></td>
-              <td>Strip brown tiles → Marley Modern dark grey slate (option: standing-seam zinc on vaulted extension for sharp modern contrast)</td>
-              <td><strong>£14k – £19k</strong></td>
+              <td><strong>6. First-Fix Electrics, Plumbing &amp; Gas</strong></td>
+              <td><strong>PRO</strong></td>
+              <td>Certified Part P &amp; Gas Safe (run Cat6/empty ducts yourself first; lay £150 spare duct for future solar &amp; garden room!)</td>
+              <td><strong>£5,000 – £6,500</strong></td>
             </tr>
             <tr>
-              <td><strong>7. Solar PV + Home Battery + EV Charger</strong></td>
-              <td>~20× 440W all-black panels (East main slope + West vaulted slope + flat-roof garage tilt array), 13.5 kWh battery + inverter + 7 kW EV charger <em>(UK 0% VAT eligible)</em></td>
-              <td><strong>£11k – £14k</strong></td>
+              <td><strong>7. Plastering (Vaulted Ceiling Skim)</strong></td>
+              <td><strong>PRO</strong></td>
+              <td>5.7m high overhead ceiling — worth paying a plasterer for crisp straight lines</td>
+              <td><strong>£2,200 – £3,000</strong></td>
             </tr>
             <tr>
-              <td><strong>8. Cedar Garden Room (3.6×2.8m) &amp; Patio</strong></td>
-              <td>Insulated garden office/bar w/ composite deck, anthracite overhanging fascia, power run + porcelain patio terrace wrapping flush from bi-folds</td>
-              <td><strong>£20k – £25k</strong></td>
+              <td><strong>8. Kitchen + 2.55m Island + Quartz</strong></td>
+              <td><span class="amber">HYBRID</span></td>
+              <td><strong>DIY</strong> fit flat-pack units (DIY Kitchens/Howdens) + <strong>PRO</strong> measure &amp; fit quartz worktops (saves £3k–£5k)</td>
+              <td><strong>£9,500 – £13,500</strong></td>
             </tr>
             <tr>
-              <td><strong>9. Contingency (~10%)</strong></td>
-              <td>Groundworks, drainage diversion, steelwork upgrades, finishing buffer</td>
-              <td><strong>£16k – £20k</strong></td>
+              <td><strong>9. Flooring (63 m² Open-Plan)</strong></td>
+              <td><span class="green">DIY</span></td>
+              <td>Click LVT or engineered oak floating floor across whole rear hub (saves £1.8k–£2.5k)</td>
+              <td><strong>£2,400 – £3,400</strong></td>
+            </tr>
+            <tr>
+              <td><strong>10. Skirting, Decorating &amp; Media Wall</strong></td>
+              <td><span class="green">DIY</span></td>
+              <td>Prime, paint, skirting, architraves &amp; fluted-oak TV feature wall (saves £3k–£4.5k)</td>
+              <td><strong>£1,500 – £2,200</strong></td>
+            </tr>
+            <tr>
+              <td><strong>11. Garage Blend Exterior Facelift</strong></td>
+              <td><span class="green">DIY</span></td>
+              <td>Keep garage shell &amp; flat roof; DIY batten + cedar/composite slats + dark fascia paint (add £1.8k pro roller door if funds left)</td>
+              <td><strong>£2,800 – £4,500</strong></td>
+            </tr>
+            <tr>
+              <td><strong>12. Flush Patio Outside Bi-Folds</strong></td>
+              <td><span class="green">DIY</span></td>
+              <td>Porcelain patio or composite deck apron directly outside bi-folds (saves £4k–£5k labour)</td>
+              <td><strong>£2,200 – £3,500</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Phase 2 (DEFER to Stay ≤ £100k)</strong></td>
+              <td><span style="color:var(--muted); font-weight:700;">LATER</span></td>
+              <td>Full-house K-Rend (£15–18k), new dark slate roof (£14–19k), 8.8 kWp solar + 13.5 kWh battery (£11–14k, 0% VAT), 3.6×2.8m cedar garden room (£14–18k)</td>
+              <td><em>£0 now</em></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="note-box">
-        <strong>Best 3 Exterior Colour Palettes (Test Live in 3D Tab Above!):</strong><br>
-        • <strong>Warm Cedar + Cream Render (Welsh Scandi — most timeless resale):</strong> Warm off-white silicone render, natural western red cedar vertical slats, dark grey slate roof, RAL 7016 anthracite aluminium frames.<br>
-        • <strong>Charred Black + Chalk White (Bold Modern Barn):</strong> Crisp chalk render, dark Shou Sugi Ban / charred larch cladding, jet-black frames &amp; standing-seam zinc vaulted roof.<br>
-        • <strong>Sage Composite + Cream (Soft Coastal):</strong> Cream render + low-maintenance sage-green fibre-cement cladding, anthracite windows, dark grey slate.<br><br>
-        <strong>Best Place for Solar, Battery &amp; Inverter:</strong> Keep the <strong>Blended Garage</strong>! Mount a <strong>13.5 kWh battery + hybrid inverter + EV charger</strong> cleanly on the garage's dry, frost-free <strong>North-West internal masonry wall</strong> (short cable run to the main board, zero indoor living space lost, safe fire-rated mounting, ventilated). With the East main roof + West vaulted slope + South-facing tilted garage panels, you get <strong>~8.8 kWp generating morning through evening</strong> — ideal for running the open-plan induction hob, EV, and optional Air Source Heat Pump (minus £7,500 BUS grant if eligible!).<br><br>
-        <strong>Resale / Value Reality Check:</strong> On Rosewood Close, <strong>#15</strong> sold Jul 2025 for <strong>£270k</strong> (smaller shell, unmodernised) and Zoopla guides <strong>#14</strong> at ~£350k. Spending the full £180k–£200k creates a stunning forever family home, though you should check local SA10 ceiling prices before viewing it purely as a quick flip — if resale value matters, <strong>Option A (£115k–£135k)</strong> delivers ~85% of the visual impact for much lower capital outlay. <em>(All prices are rough 2026 South Wales guides — always get 3 local builder &amp; MCS solar quotes.)</em>
+        <strong>Where NOT to Cheap Out vs. Best Places to DIY:</strong><br>
+        • <strong>Spend Pro money on:</strong> the <strong>watertight vaulted shell, steel knock-through, bi-fold/apex glazing, electrics/gas, and high-ceiling plastering</strong> — those are hard to fix later and carry Building Control / warranty risk.<br>
+        • <strong>Keep cash via DIY on:</strong> <strong>strip-out, fitting kitchen carcasses, flooring, decorating, fluted-oak media wall, garage exterior cladding, and patio slabbing</strong> — zero structural risk and saves ~<strong>£18k–£24k</strong>.<br>
+        • <strong>Do these £450 "Now" tricks for Phase 2:</strong> Drop a spare <strong>armoured SWA cable duct</strong> under your patio toward the SW corner (for a future garden room) and an empty <strong>conduit from the loft → garage NW wall</strong> (for future solar + 13.5 kWh battery) while floors/walls are open!<br>
+        • <strong>3-Bed Pre-Dormer Investigation (#4, #15, #17 Rosewood Close):</strong> Confirmed! Every dormer house on Rosewood Close started as the exact same asymmetric chalet-dormer template: <strong>Ground Floor</strong> had an <strong>L-shaped Lounge + Dining Room</strong> wrapping around the <strong>mid-East flank Kitchen</strong> (side door out East), a compact <strong>WC (2.4×1.15m)</strong>, side <strong>Hallway + open-tread stairs</strong> off the West driveway, and <strong>2 ground-floor rooms</strong> (Bed 3/Sitting + Bed 4/Study). <strong>Upstairs originally (#4 — marketed as a 3-bed!)</strong> had just <strong>Bed 1 + Bed 2 + central East dormer Bathroom</strong>. Adding the full-width West box dormer is what created the extra upstairs bedroom/landing headroom. Toggle <strong>"Pre-Dormer 3-Bed (#4/#15)"</strong> in the Floor Plan tab to compare all 3 stages!
       </div>
     </div>
   </div>
@@ -1020,12 +1054,16 @@
           // Low threshold bar showing full-width bi-fold opening!
           m.box(3.60,0.0,26.48,11.40,0.16,26.62,'solid','#1e293b');
         } else {
-          m.poly([[3.6,18.4],[7.8,18.4],[7.8,22.4],[3.6,22.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
-          m.poly([[7.8,18.4],[11.4,18.4],[11.4,22.4],[7.8,22.4]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1);
+          // Corrected Current Ground Floor matching #4 / #15 / #17 Rosewood Close L-shaped Lounge+Dining around mid-East Kitchen!
+          m.poly([[3.6,18.4],[7.35,18.4],[7.35,22.4],[3.6,22.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1); // Lounge (S-W)
+          m.poly([[7.35,19.75],[11.4,19.75],[11.4,22.4],[7.35,22.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1); // Dining Area (S-E)
+          m.poly([[7.35,16.0],[11.4,16.0],[11.4,19.75],[7.35,19.75]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Mid-East Kitchen
           m.box(3.52,0,22.32,11.48,1.05,22.48,'pebbledash','#fff');
-          m.box(7.75,yF,18.47,7.87,yW,22.32,'solid','#f5efe6',{indoor:1});
-          m.box(4.2,yF,20.9,6.4,yF+0.78,21.75,'solid','#be123c',{indoor:1});
-          m.box(8.1,yF,18.6,11.1,yF+0.88,19.2,'solid','#f5f0e6',{indoor:1});
+          m.box(7.35,yF,19.65,11.32,yW,19.78,'solid','#f5efe6',{indoor:1}); // Kitchen / Dining wall
+          m.box(7.35,yF,16.0,7.47,yW,19.75,'solid','#f5efe6',{indoor:1});  // Kitchen / Hall wall
+          m.box(4.2,yF,20.9,6.4,yF+0.78,21.75,'solid','#be123c',{indoor:1}); // Lounge sofa
+          m.box(8.8,yF,20.6,10.3,yF+0.75,21.5,'wood','#7c2d12',{indoor:1});  // Dining table in SE corner
+          m.box(10.65,yF,16.2,11.28,yF+0.88,19.4,'solid','#f5f0e6',{indoor:1}); // Kitchen run on mid-East flank
         }
       } else {
         // 1ST FLOOR DOLLHOUSE (Unchanged upper shell + shows separate vaulted roof extending out South!)
@@ -1118,8 +1156,9 @@
           lbl([9.4,1.3,24.4],'Dining Zone','8-seater oak table','#fbbf24');
           lbl([5.6,1.3,23.6],'Living Sofa','Faces media wall & bi-folds','#f87171');
         } else {
-          lbl([5.6,1.3,20.4],'Lounge (Est.)','~3.6×4.9m','#f87171');
-          lbl([9.6,1.3,20.4],'Kitchen (Est.)','~3.5×3.6m','#fbbf24');
+          lbl([5.4,1.3,20.4],'Lounge (Est.)','~3.6×4.8m','#f87171');
+          lbl([9.4,1.3,21.1],'Dining Area','~3.4×2.6m','#fb923c');
+          lbl([9.4,1.3,17.8],'Kitchen (Mid-E)','~3.4×3.6m','#fbbf24');
         }
         lbl([5.5,1.3,14.0],'Sitting / Bed 5','~3.6×3.2m','#a78bfa');
       } else {
@@ -1179,42 +1218,57 @@
     }, {passive:false});
     canvas.addEventListener('touchend', ()=>{ drag=false; pinch=0; });
 
-    // --- 2D BEFORE / AFTER FLOOR PLAN ---
-    let fpMode = 'open'; // 'open' | 'orig'
+    // --- 2D FLOOR PLANS: CORRECTED TO TRUE #4 / #15 / #17 ROSEWOOD CLOSE L-SHAPED SHELL ---
+    // (Verified from #4 3-bed Rightmove 3D plan, #15 dimensioned 118 m² GIA plan & #17 109 m² EPC plan!)
+    let fpMode = 'open'; // 'open' | 'orig' | 'pre'
     let fpView = window.innerWidth < 640 ? 'gf' : 'both';
     let fpMetric = true, fpFurn = true, fpSel = null;
 
-    const roomsBase = [
-      { id:'sit',   floor:'gf', name:'Sitting / Bed 5 (Est.)', short:'Sitting/B5', dimM:'~3.6×3.2m', dimFt:"~11'10×10'6", area:'~11.5 m²', color:'#a78bfa', x:2.9, y:0.4, w:3.7, h:3.6, lx:4.75, ly:2.2, note:'Front-West reception/bedroom retained untouched from current layout.' },
-      { id:'study', floor:'gf', name:'Bed 4 / Study (Est.)', short:'Bed 4/Study', dimM:'~3.4×2.4m', dimFt:"~11'2×7'10", area:'~8.2 m²', color:'#60a5fa', x:6.6, y:0.4, w:3.8, h:3.6, lx:8.5, ly:2.2, note:'Front-East room retained untouched.' },
-      { id:'hall',  floor:'gf', name:'Hall & Stairs (Est.)', short:'Hall', dimM:'~3.8×2.2m', dimFt:"~12'6×7'3", area:'~8.4 m²', color:'#cbd5e1', x:2.9, y:4.0, w:3.7, h:2.3, lx:4.75, ly:5.15, note:'Side entrance off West driveway & open-tread stairs.' },
-      { id:'wc',    floor:'gf', name:'Cloakroom / WC (Est.)', short:'WC', dimM:'~2.4×1.2m', dimFt:"~7'10×3'11", area:'~2.9 m²', color:'#2dd4bf', x:6.6, y:4.0, w:3.8, h:2.3, lx:8.5, ly:5.15, note:'Ground floor WC retained behind kitchen tall unit wall.' },
-      { id:'bed3',  floor:'ff', name:'Bed 3 — Dormer', short:'Bed 3', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#c084fc', x:2.9, y:0.4, w:3.4, h:3.7, lx:4.6, ly:2.25, note:'Full-height West box dormer (North).' },
-      { id:'land',  floor:'ff', name:'Landing', short:'Landing', dimM:'~3.4×2.2m', dimFt:"~11'2×7'3", area:'~7.5 m²', color:'#cbd5e1', x:2.9, y:4.1, w:3.4, h:2.3, lx:4.6, ly:5.25, note:'Central West dormer landing.' },
-      { id:'bed4',  floor:'ff', name:'Bed 4 — Dormer', short:'Bed 4', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#e879f9', x:2.9, y:6.4, w:3.4, h:4.0, lx:4.6, ly:8.4, note:'Full-height West box dormer (South).' },
-      { id:'bed1',  floor:'ff', name:'Bed 1 — Master', short:'Bedroom 1', dimM:'~4.5×3.7m', dimFt:"~14'9×12'2", area:'~16.6 m²', color:'#a78bfa', x:6.3, y:0.4, w:4.1, h:3.7, lx:8.35, ly:2.25, note:'North gable master bedroom.' },
-      { id:'bath',  floor:'ff', name:'Bathroom — Dormer', short:'Bathroom', dimM:'~2.2×1.7m', dimFt:"~7'3×5'7", area:'~3.8 m²', color:'#2dd4bf', x:6.3, y:4.1, w:4.1, h:2.3, lx:7.75, ly:5.15, note:'Central East flat-roofed bathroom dormer.' },
-      { id:'bed2',  floor:'ff', name:'Bed 2 — Rear', short:'Bedroom 2', dimM:'~3.8×3.1m', dimFt:"~12'6×10'2", area:'~11.8 m²', color:'#818cf8', x:6.3, y:6.4, w:4.1, h:4.0, lx:8.35, ly:8.4, note:'CHECK: Vaulted extension ridge meets Bed 2 South gable window — move window to East gable or add Velux.' }
-    ];
-
     function getFpRooms() {
-      const list = [...roomsBase];
+      const gfFront = [
+        { id:'bed3',  floor:'gf', name:'GF Bed 3 / Sitting', short:'Bed 3 / Sit', dimM:'3.59×3.16m', dimFt:"11'9×10'4", area:'11.3 m²', color:'#a78bfa', x:2.9, y:0.4, w:3.9, h:3.3, lx:4.85, ly:2.05, note:'Matches #15 (3.59×3.16m) & #17 (3.65×3.13m) front-West room beside driveway.' },
+        { id:'bed4',  floor:'gf', name:'GF Bed 4 / Study', short:'Bed 4/Study', dimM:'3.38×2.20m', dimFt:"11'1×7'3", area:'7.4 m²', color:'#60a5fa', x:6.8, y:0.4, w:3.6, h:2.35, lx:8.6, ly:1.58, note:'Exact #15 (3.38×2.20m) & #17 (3.36×2.24m) smaller front-East room next to compact WC.' },
+        { id:'wc',    floor:'gf', name:'Compact WC', short:'WC', dimM:'2.37×1.13m', dimFt:"7'9×3'8", area:'2.7 m²', color:'#2dd4bf', x:6.8, y:2.75, w:3.6, h:1.2, lx:8.6, ly:3.35, note:'Compact cloakroom strip sandwiched between GF Bed 4 and mid-East flank Kitchen (exact match to #4, #15 & #17!).' },
+        { id:'hall',  floor:'gf', name:'Hall & Stairs', short:'Hall/Stairs', dimM:'~3.9×2.2m', dimFt:"~12'10×7'3", area:'~8.6 m²', color:'#cbd5e1', x:2.9, y:3.7, w:3.9, h:2.25, lx:4.85, ly:4.82, note:'Side entrance off West driveway with open-tread stairs rising up the spine.' }
+      ];
+      const ff = (fpMode === 'pre')
+        ? [
+            // TRUE PRE-DORMER 3/4-BED SHELL (#4 & #15 Rosewood Close — NO West box dormer, just central East Bathroom dormer!)
+            { id:'bed1p', floor:'ff', name:'Bed 1 (Full Gable)', short:'Bedroom 1', dimM:'4.61×4.47m', dimFt:"15'1×14'8", area:'20.6 m²', color:'#a78bfa', x:2.9, y:0.4, w:7.5, h:3.75, lx:6.65, ly:2.28, note:'BEFORE West dormer conversion (#4 & #15): full-width North gable bedroom under sloping eaves!' },
+            { id:'landp', floor:'ff', name:'Stairs / Landing', short:'Landing', dimM:'~3.6×2.4m', dimFt:"~11'10×7'10", area:'~8.6 m²', color:'#cbd5e1', x:2.9, y:4.15, w:3.8, h:2.45, lx:4.8, ly:5.38, note:'Under low sloped West eaves before the box dormer was added.' },
+            { id:'bathp', floor:'ff', name:'Bathroom (Dormer)', short:'Bathroom', dimM:'1.70×2.19m', dimFt:"5'7×7'2", area:'3.7 m²', color:'#2dd4bf', x:6.7, y:4.15, w:3.7, h:2.45, lx:8.0, ly:5.38, note:'Original central East flat-roofed bathroom dormer (exact #15 dimension: 1.70×2.19m).' },
+            { id:'bed2p', floor:'ff', name:'Bed 2 (Full Gable)', short:'Bedroom 2', dimM:'4.39×3.13m', dimFt:"14'5×10'3", area:'13.7 m²', color:'#818cf8', x:2.9, y:6.6, w:7.5, h:3.8, lx:6.65, ly:8.5, note:'BEFORE West dormer conversion (#4 & #15): full-width South gable bedroom.' }
+          ]
+        : [
+            // AFTER FULL-WIDTH WEST BOX DORMER CONVERSION (#14 Rosewood Close current upstairs shell!)
+            { id:'bed3u', floor:'ff', name:'Bed 3 (West Dormer)', short:'Bed 3', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#c084fc', x:2.9, y:0.4, w:3.4, h:3.75, lx:4.6, ly:2.28, note:'Gained full-height headroom from the West box dormer (North end).' },
+            { id:'landu', floor:'ff', name:'Landing', short:'Landing', dimM:'~3.4×2.4m', dimFt:"~11'2×7'10", area:'~8.1 m²', color:'#cbd5e1', x:2.9, y:4.15, w:3.4, h:2.45, lx:4.6, ly:5.38, note:'Central full-height West dormer landing.' },
+            { id:'bed4u', floor:'ff', name:'Bed 4 (West Dormer)', short:'Bed 4', dimM:'~3.6×3.0m', dimFt:"~11'10×9'10", area:'~10.8 m²', color:'#e879f9', x:2.9, y:6.6, w:3.4, h:3.8, lx:4.6, ly:8.5, note:'Full-height headroom inside South end of the West box dormer.' },
+            { id:'bed1u', floor:'ff', name:'Bed 1 (North Gable)', short:'Bedroom 1', dimM:'~4.4×3.7m', dimFt:"~14'5×12'2", area:'~16.3 m²', color:'#a78bfa', x:6.3, y:0.4, w:4.1, h:3.75, lx:8.35, ly:2.28, note:'North gable main bedroom overlooking cul-de-sac.' },
+            { id:'bathu', floor:'ff', name:'Bathroom (E Dormer)', short:'Bathroom', dimM:'~2.2×1.7m', dimFt:"~7'3×5'7", area:'~3.8 m²', color:'#2dd4bf', x:6.3, y:4.15, w:4.1, h:2.45, lx:7.75, ly:5.38, note:'Central East flat-roofed bathroom dormer verified on satellite.' },
+            { id:'bed2u', floor:'ff', name:'Bed 2 (South Gable)', short:'Bedroom 2', dimM:'~3.8×3.1m', dimFt:"~12'6×10'2", area:'~11.8 m²', color:'#818cf8', x:6.3, y:6.6, w:4.1, h:3.8, lx:8.35, ly:8.5, note:'CHECK: Vaulted extension ridge meets Bed 2 S gable window — relocate window East or add Velux.' }
+          ];
+
       if (fpMode === 'open') {
-        list.push(
-          { id:'gar', floor:'gf', name:'Blended Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#b45309', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Existing shell re-clad in matching cedar slats + anthracite coping + rear glass patio doors.' },
-          { id:'hub', floor:'gf', name:'Open-Plan Vaulted Hub', short:'Kitchen / Island / Dining / Living', dimM:'7.8×8.1m', dimFt:"25'7×26'7", area:'~63 m²', color:'#0ea5e9', x:2.9, y:6.3, w:7.5, h:8.1, lx:6.65, ly:13.55, note:'Separate full-width vaulted extension (+31 m²) joined via steel beam to knocked-through Lounge/Kitchen. Features 2.55m quartz island, 8-seat table, L-sofa, oak collar trusses & 7.3m bi-folds.' }
-        );
-      } else {
-        list.push(
-          { id:'gar', floor:'gf', name:'Flat-Roof Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#64748b', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Original flat felt garage w/ white up-and-over door.' },
-          { id:'lng', floor:'gf', name:'Lounge (Est.)', short:'Lounge', dimM:'~3.6×4.9m', dimFt:"~11'10×16'1", area:'~17.6 m²', color:'#f87171', x:2.9, y:6.3, w:4.0, h:4.1, lx:4.9, ly:8.35, note:'Current split Lounge overlooking patio.' },
-          { id:'kit', floor:'gf', name:'Kitchen / Diner (Est.)', short:'Kitchen/Din', dimM:'~3.5×3.6m', dimFt:"~11'6×11'10", area:'~12.6 m²', color:'#fbbf24', x:6.9, y:6.3, w:3.5, h:4.1, lx:8.65, ly:8.35, note:'Current split rear Kitchen/Diner.' }
-        );
+        return [
+          ...gfFront,
+          { id:'util', floor:'gf', name:'Walk-In Pantry / Utility', short:'Utility / Pantry', dimM:'~3.6×2.0m', dimFt:"~11'10×6'7", area:'~7.2 m²', color:'#94a3b8', x:6.8, y:3.95, w:3.6, h:2.0, lx:8.6, ly:4.95, note:'Reuses the rear half of the old mid-East Kitchen behind the tall oven/fridge wall — ideal hidden laundry, boot room & larder!' },
+          { id:'gar', floor:'gf', name:'Blended Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#b45309', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Keep shell, DIY clad in cedar/composite + dark fascia; ideal dry NW wall for future 13.5 kWh battery!' },
+          { id:'hub', floor:'gf', name:'Open-Plan Vaulted Hub', short:'Kitchen / Island / Dining / Living', dimM:'7.8×8.1m', dimFt:"25'7×26'7", area:'~63 m²', color:'#0ea5e9', x:2.9, y:5.95, w:7.5, h:8.45, lx:6.65, ly:13.55, note:'Knocks out the old L-shaped Lounge/Dining rear wall & lower Kitchen into the separate full-width vaulted extension w/ 2.55m island & 7.3m bi-folds.' },
+          ...ff
+        ];
       }
-      return list;
+      return [
+        ...gfFront,
+        { id:'gar', floor:'gf', name:'Flat-Roof Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#64748b', x:0.2, y:6.4, w:2.6, h:6.8, lx:1.5, ly:9.8, note:'Flat-roof rear-West garage w/ white up-and-over door.' },
+        { id:'kit', floor:'gf', name:'Kitchen (Mid-East Flank)', short:'Kitchen', dimM:'3.36×3.65m', dimFt:"11'0×12'0", area:'12.3 m²', color:'#fbbf24', x:6.8, y:3.95, w:3.6, h:3.55, lx:8.6, ly:5.72, note:'CORRECTED: Matches #4, #15 (3.36×3.65m) & #17 (3.59×3.52m) — sits mid-East between WC and Dining Area with side door out East!' },
+        { id:'lng', floor:'gf', name:'Lounge (L-Shape)', short:'Lounge', dimM:'3.58×4.77m', dimFt:"11'9×15'8", area:'17.1 m²', color:'#f87171', x:2.9, y:5.95, w:3.9, h:4.45, lx:4.85, ly:8.18, note:'L-shaped Lounge connecting straight open into the Dining Room corner (exact #4/#15/#17 layout).' },
+        { id:'din', floor:'gf', name:'Dining Room (Corner)', short:'Dining Rm', dimM:'3.37×2.64m', dimFt:"11'1×8'8", area:'8.9 m²', color:'#fb923c', x:6.8, y:7.5, w:3.6, h:2.9, lx:8.6, ly:8.95, note:'Rear-East corner Dining Room wrapping around the mid-East Kitchen (exact #4/#15/#17 match!).' },
+        ...ff
+      ];
     }
 
-    function setFpMode(m) { fpMode=m; ['open','orig'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===m)); renderFP(); }
+    function setFpMode(m) { fpMode=m; ['open','orig','pre'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===m)); renderFP(); }
     function setFpView(v) { fpView=v; ['both','gf','ff'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===v)); renderFP(); }
     function toggleFpFurn() { fpFurn=!fpFurn; const b=document.getElementById('fp-furn'); b.textContent=fpFurn?'Furniture: ON':'Furniture: OFF'; b.classList.toggle('active',fpFurn); renderFP(); }
     function toggleFpUnit() { fpMetric=!fpMetric; document.getElementById('fp-unit').textContent=fpMetric?'Units: Metres (m)':'Units: Feet (ft)'; if(fpSel) selectFp(fpSel); else renderFP(); }
@@ -1230,7 +1284,7 @@
       const S=v=>(v*sc).toFixed(1), X=v=>(ox+v*sc).toFixed(1), Y=v=>(28+v*sc).toFixed(1);
       const isOpen = (fpMode==='open');
       let o='<g>';
-      o+=`<text x="${X(6.4)}" y="16" text-anchor="middle" fill="${tM}" font-size="12.5" font-weight="700">${floor==='gf'?(isOpen?'PROPOSED GF (~105 m² + garage)':'EST. GROUND FLOOR (~74 m²)'):'EST. FIRST FLOOR (~62 m²)'}</text>`;
+      o+=`<text x="${X(6.4)}" y="16" text-anchor="middle" fill="${tM}" font-size="12.5" font-weight="700">${floor==='gf'?(isOpen?'PROPOSED GF (~105 m² + garage)':'CORRECTED GF (#4/#15/#17 Plan)'):(fpMode==='pre'?'PRE-DORMER 1ST FL (~47 m²)':'FULL-DORMER 1ST FL (~62 m²)')}</text>`;
       o+=`<text x="${X(6.6)}" y="${Y(0.18)}" text-anchor="middle" fill="${sCol}" font-size="10.5">↑ North Front (Rosewood Close)</text>`;
       for (const r of getFpRooms().filter(x=>x.floor===floor)) {
         const sel=fpSel===r.id;
@@ -1247,17 +1301,22 @@
       if (fpFurn) {
         o+=`<g fill="${fFill}" stroke="${sCol}" stroke-width="1" pointer-events="none">`;
         if (floor==='gf' && isOpen) {
-          o+=`<rect x="${X(6.6)}" y="${Y(6.45)}" width="${S(3.6)}" height="${S(0.65)}"/>`; // Kitchen back run
-          o+=`<rect x="${X(9.65)}" y="${Y(7.1)}" width="${S(0.6)}" height="${S(3.3)}"/>`;  // Kitchen East run
-          o+=`<rect x="${X(7.3)}" y="${Y(8.2)}" width="${S(1.25)}" height="${S(2.55)}" rx="2"/>`; // Waterfall Island!
-          o+=`<rect x="${X(7.3)}" y="${Y(11.6)}" width="${S(2.4)}" height="${S(1.1)}" rx="4"/>`;  // 8-seat Dining Table!
-          o+=`<rect x="${X(3.5)}" y="${Y(9.9)}" width="${S(0.9)}" height="${S(2.6)}" rx="2"/>`;   // L-sofa West leg
-          o+=`<rect x="${X(4.4)}" y="${Y(9.9)}" width="${S(1.4)}" height="${S(0.9)}" rx="2"/>`;   // L-sofa North return
-          o+=`<rect x="${X(4.6)}" y="${Y(11.3)}" width="${S(0.9)}" height="${S(0.75)}" rx="1"/>`; // Coffee table
+          o+=`<rect x="${X(6.6)}" y="${Y(6.05)}" width="${S(3.6)}" height="${S(0.65)}"/>`;
+          o+=`<rect x="${X(9.65)}" y="${Y(6.7)}" width="${S(0.6)}" height="${S(3.3)}"/>`;
+          o+=`<rect x="${X(7.3)}" y="${Y(8.2)}" width="${S(1.25)}" height="${S(2.55)}" rx="2"/>`;
+          o+=`<rect x="${X(7.3)}" y="${Y(11.5)}" width="${S(2.4)}" height="${S(1.1)}" rx="4"/>`;
+          o+=`<rect x="${X(3.5)}" y="${Y(9.8)}" width="${S(0.9)}" height="${S(2.5)}" rx="2"/>`;
+          o+=`<rect x="${X(4.4)}" y="${Y(9.8)}" width="${S(1.4)}" height="${S(0.9)}" rx="2"/>`;
+          o+=`<rect x="${X(4.6)}" y="${Y(11.2)}" width="${S(0.9)}" height="${S(0.75)}" rx="1"/>`;
         } else if (floor==='gf') {
-          o+=`<rect x="${X(3.3)}" y="${Y(8.9)}" width="${S(2.1)}" height="${S(0.85)}" rx="2"/>`;
-          o+=`<rect x="${X(7.2)}" y="${Y(6.55)}" width="${S(2.9)}" height="${S(0.6)}"/>`;
-          o+=`<rect x="${X(8.0)}" y="${Y(8.4)}" width="${S(1.4)}" height="${S(1.0)}" rx="4"/>`;
+          // Corrected #4/#15/#17 L-shape Lounge + Dining Room + mid-East Kitchen run!
+          o+=`<rect x="${X(3.3)}" y="${Y(9.1)}" width="${S(2.1)}" height="${S(0.85)}" rx="2"/>`;
+          o+=`<rect x="${X(9.7)}" y="${Y(4.15)}" width="${S(0.6)}" height="${S(3.1)}"/>`;
+          o+=`<rect x="${X(7.8)}" y="${Y(8.35)}" width="${S(1.5)}" height="${S(1.1)}" rx="4"/>`;
+        } else if (fpMode==='pre') {
+          o+=`<rect x="${X(5.85)}" y="${Y(0.75)}" width="${S(1.6)}" height="${S(2.0)}" rx="2"/>`;
+          o+=`<rect x="${X(5.85)}" y="${Y(7.95)}" width="${S(1.6)}" height="${S(2.0)}" rx="2"/>`;
+          o+=`<rect x="${X(8.9)}" y="${Y(4.9)}" width="${S(1.3)}" height="${S(0.7)}" rx="3"/>`;
         } else {
           o+=`<rect x="${X(8.3)}" y="${Y(0.9)}" width="${S(1.6)}" height="${S(2.0)}" rx="2"/>`;
           o+=`<rect x="${X(8.3)}" y="${Y(7.4)}" width="${S(1.5)}" height="${S(2.0)}" rx="2"/>`;
@@ -1267,11 +1326,18 @@
         }
         o+='</g>';
       }
+      if (floor==='gf' && !isOpen) {
+        // Erase wall between Lounge & Dining Room to show the true open L-shape!
+        o+=`<line x1="${X(6.8)}" y1="${Y(7.6)}" x2="${X(6.8)}" y2="${Y(10.3)}" stroke="#f8fafc" stroke-width="3.6"/>`;
+        o+=`<line x1="${X(6.8)}" y1="${Y(7.6)}" x2="${X(6.8)}" y2="${Y(10.3)}" stroke="${sCol}" stroke-dasharray="3,3" stroke-width="1.2"/>`;
+        // Kitchen side door out East + WC door
+        o+=`<line x1="${X(10.4)}" y1="${Y(5.3)}" x2="${X(10.4)}" y2="${Y(6.15)}" stroke="${win}" stroke-width="3.6"/>`;
+      }
       if (floor==='gf') {
         o+=`<line x1="${X(0.45)}" y1="${Y(6.4)}" x2="${X(2.55)}" y2="${Y(6.4)}" stroke="#f59e0b" stroke-width="3.6"/>`;
         if (isOpen) {
-          o+=`<line x1="${X(3.1)}" y1="${Y(14.4)}" x2="${X(10.2)}" y2="${Y(14.4)}" stroke="${win}" stroke-width="4.4"/>`; // 7.3m Bi-Folds!
-          o+=`<line x1="${X(0.6)}" y1="${Y(13.2)}" x2="${X(2.4)}" y2="${Y(13.2)}" stroke="${win}" stroke-width="3.6"/>`;  // Garage rear patio doors!
+          o+=`<line x1="${X(3.1)}" y1="${Y(14.4)}" x2="${X(10.2)}" y2="${Y(14.4)}" stroke="${win}" stroke-width="4.4"/>`;
+          o+=`<line x1="${X(0.6)}" y1="${Y(13.2)}" x2="${X(2.4)}" y2="${Y(13.2)}" stroke="${win}" stroke-width="3.6"/>`;
         }
       }
       const useShort = (fpView==='both' || window.innerWidth < 540);
