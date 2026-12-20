@@ -355,11 +355,17 @@
       </div>
 
       <div class="note-box">
-        <strong>Where NOT to Cheap Out vs. Best Places to DIY:</strong><br>
-        • <strong>Spend Pro money on:</strong> the <strong>watertight vaulted shell, steel knock-through, bi-fold/apex glazing, electrics/gas, and high-ceiling plastering</strong> — those are hard to fix later and carry Building Control / warranty risk.<br>
-        • <strong>Keep cash via DIY on:</strong> <strong>strip-out, fitting kitchen carcasses, flooring, decorating, fluted-oak media wall, garage exterior cladding, and patio slabbing</strong> — zero structural risk and saves ~<strong>£18k–£24k</strong>.<br>
-        • <strong>Do these £450 "Now" tricks for Phase 2:</strong> Drop a spare <strong>armoured SWA cable duct</strong> under your patio toward the SW corner (for a future garden room) and an empty <strong>conduit from the loft → garage NW wall</strong> (for future solar + 13.5 kWh battery) while floors/walls are open!<br>
-        • <strong>3-Bed Pre-Dormer Investigation (#4, #15, #17 Rosewood Close):</strong> Confirmed! Every dormer house on Rosewood Close started as the exact same asymmetric chalet-dormer template: <strong>Ground Floor</strong> had an <strong>L-shaped Lounge + Dining Room</strong> wrapping around the <strong>mid-East flank Kitchen</strong> (side door out East), a compact <strong>WC (2.4×1.15m)</strong>, side <strong>Hallway + open-tread stairs</strong> off the West driveway, and <strong>2 ground-floor rooms</strong> (Bed 3/Sitting + Bed 4/Study). <strong>Upstairs originally (#4 — marketed as a 3-bed!)</strong> had just <strong>Bed 1 + Bed 2 + central East dormer Bathroom</strong>. Adding the full-width West box dormer is what created the extra upstairs bedroom/landing headroom. Toggle <strong>"Pre-Dormer 3-Bed (#4/#15)"</strong> in the Floor Plan tab to compare all 3 stages!
+        <strong>Full-House Gut Reality Check (Artex + Insulation + Woodwork + Rewire + Heating):</strong><br>
+        If the <strong>entire ~136 m² house</strong> also needs gutting, <strong>you cannot realistically do BOTH a full gut reno AND the 7.8×4.0m vaulted extension all-pro inside £100k</strong>. Here are the true 2026 South Wales whole-house baseline costs <em>before</em> adding an extension:<br>
+        • <strong>Artex Ceilings (STOP before sanding/scraping!):</strong> Pre-1999 UK Artex commonly contains white asbestos. Test samples first (<strong>~£250–£400</strong>). Standard safe UK fix = <strong>over-board w/ 12.5mm plasterboard + skim flat</strong> (<strong>~£3,800–£5,500</strong> for ~105 m² of ceilings) + replaster tired walls = <strong>~£9k–£14k total</strong>.<br>
+        • <strong>Full Insulation Upgrade (Sloped Rafters, Loft &amp; Cold Walls):</strong> 300mm loft wool + PIR rigid boards on sloped dormer cheeks/eaves + insulated plasterboard on cold gables = <strong>~£6k–£10k pro</strong> (or <strong>~£3k–£5k DIY</strong>!).<br>
+        • <strong>All Internal Woodwork:</strong> 10–12 new oak/white doors, skirting, architraves, window sills &amp; staircase refurb = <strong>~£6k–£10k pro</strong> (materials only <strong>~£3.5k–£5k DIY</strong>).<br>
+        • <strong>Full Rewire + Consumer Unit (Part P PRO):</strong> <strong>£6.5k–£9.5k</strong> · <strong>New Boiler + Rads/Pipes (Gas Safe PRO):</strong> <strong>£7k–£10k</strong> · <strong>2× Bathrooms (Family + GF WC):</strong> <strong>£6k–£9.5k</strong> (DIY rip-out saves ~£2.5k).<br><br>
+        <strong>Smartest £100k Strategy When the Whole House Needs Work:</strong><br>
+        • <strong>Option 1 — "Gut Whole House First, Ext. Phase 2" (~£65k–£80k now):</strong> Make the whole existing 136 m² house warm, Artex-free, insulated, rewired, oak-doored, new kitchen inside the existing shell (opening up the L-shaped Lounge/Dining/Kitchen!) — keep <strong>£20k–£35k banked</strong> toward the vaulted extension next.<br>
+        • <strong>Option 2 — "Shrink Vaulted Ext. to 3.0m + Heavy DIY Everything" (~£95k–£105k, tight!):</strong> 3.0m deep vaulted shell + bi-folds/apex (~£48k–£52k) + heavy-DIY house gut (~£45k–£50k) — leaves very thin contingency.<br>
+        • <strong>True All-In Cost (Full Gut + Full 4.0m Vaulted Ext. + Windows + Garage Blend):</strong> <strong>~£135k–£165k</strong> (heavy DIY) or <strong>~£165k–£200k</strong> (all-pro + solar/garden room).<br><br>
+        <strong>£450 "Do Now" Future-Proofing Trick:</strong> While floors/trenches are open, drop a spare <strong>armoured SWA duct</strong> to the SW garden corner (garden room) and an empty <strong>loft → garage NW wall conduit</strong> (future solar + 13.5 kWh battery)!
       </div>
     </div>
   </div>
@@ -644,7 +650,11 @@
       glTex.felt = mk((c,s)=>{ c.fillStyle='#94a3b8'; c.fillRect(0,0,s,s); for(let i=0;i<3500;i++){ const v=115+Math.floor(rnd()*65); c.fillStyle=`rgb(${v},${v+4},${v+8})`; c.fillRect(rnd()*s,rnd()*s,2,2); }});
     }
 
-    const h2v = (h, a=1) => { const c=h.replace('#',''); return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255, a]; };
+    const h2v = (h, a=1) => {
+      let c = h.replace('#','');
+      if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+      return [parseInt(c.slice(0,2),16)/255, parseInt(c.slice(2,4),16)/255, parseInt(c.slice(4,6),16)/255, a];
+    };
 
     function createCol() {
       const map = new Map();
@@ -668,6 +678,12 @@
         quad(b,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],d,h);
         quad(b,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],w,h);
         quad(b,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],w,h);
+      };
+      const wallGap = (axis, fixed, th, a0, a1, yb, yt, gaps, tex, col, ind=1) => {
+        const hs = th*0.5, sorted = [...gaps].sort((u,v)=>u[0]-v[0]); let cur = a0;
+        const put = (s0,s1) => { if(s1-s0<0.02) return; if(axis==='X') box(fixed-hs,yb,s0,fixed+hs,yt,s1,tex,col,{indoor:ind}); else box(s0,yb,fixed-hs,s1,yt,fixed+hs,tex,col,{indoor:ind}); };
+        for (const [g0,g1] of sorted) { put(cur, Math.max(cur,g0)); cur = Math.max(cur, g1); }
+        put(cur, a1);
       };
       const poly = (pts,y,tex,col='#fff',ts=[0.25,0.25],a=1,u=0,ind=0) => {
         const b=get(tex,ts,col,a,0,u,ind); let cx=0,cz=0; for(const p of pts){cx+=p[0];cz+=p[1];} cx/=pts.length; cz/=pts.length;
@@ -749,7 +765,7 @@
         }
         return { opaque, trans };
       };
-      return { get, tri, quad, box, poly, gableZ, win, shrub, shadow, sofaL, bed, compile };
+      return { get, tri, quad, box, wallGap, poly, gableZ, win, shrub, shadow, sofaL, bed, compile };
     }
 
     function buildOpenPlanInterior(m, isFullHeight) {
@@ -1035,58 +1051,86 @@
           buildOpenPlanInterior(m, true);
         }
       } else if (cutawayMode === 2) {
-        // 3D GROUND FLOOR DOLLHOUSE (Shows full knocked-through 63 m² open-plan kitchen/island/dining/living!)
-        const yF=0.12, yW=1.55;
-        m.poly([[3.6,12.2],[7.4,12.2],[7.4,16.0],[3.6,16.0]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
-        m.poly([[7.4,12.2],[11.4,12.2],[11.4,16.0],[7.4,16.0]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
-        m.poly([[3.6,16.0],[7.4,16.0],[7.4,18.4],[3.6,18.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
-        m.poly([[7.4,16.0],[11.4,16.0],[11.4,18.4],[7.4,18.4]], yF, 'paving', '#cbd5e1', [0.8,0.8], 1, 0, 1);
-        m.box(3.52,0,12.12,11.48,1.05,12.28,'pebbledash','#fff');
-        m.box(3.52,0,12.12,3.68,1.05,hasVault?26.58:22.48,'pebbledash','#fff');
-        m.box(11.32,0,12.12,11.48,1.05,hasVault?26.58:22.48,'pebbledash','#fff');
-        m.box(7.35,yF,12.28,7.47,yW,18.4,'solid','#f5efe6',{indoor:1});
-        m.box(3.68,yF,15.95,11.32,yW,16.07,'solid','#f5efe6',{indoor:1});
-        m.box(3.68,yF,18.35,11.32,yW,18.47,'solid','#f5efe6',{indoor:1});
-        for(let s=0;s<11;s++) m.box(4.6+s*0.26,yF+0.15+s*0.18,16.2,4.82+s*0.26,yF+0.20+s*0.18,17.0,'wood','#b45309',{indoor:1});
-        m.bed(9.6,yF,13.6,1.35,1.95,'E','#7c2d12','#60a5fa');
+        // 3D GROUND FLOOR DOLLHOUSE — 100% MATCHED TO CORRECTED #4 / #15 / #17 ROSEWOOD L-SHAPED SHELL!
+        //   Z = 12.20..15.50: Front-West Bed 3/Sit (X=3.6..7.5) & Front-East Bed 4/Study (X=7.5..11.4, Z=12.2..14.65)
+        //   Z = 14.65..15.85: Compact WC (X=7.5..11.4, sandwiched between Bed 4 & mid-East Kitchen!)
+        //   Z = 15.50..17.85: Side Hallway + Open-Tread Stairs (X=3.6..7.5, entrance door on West driveway wall!)
+        //   Z = 15.85..19.55: Mid-East Kitchen (X=7.5..11.4) OR Utility/Pantry (Z=15.85..17.85) in Vaulted Open-Plan mode!
+        //   Z = 17.85..22.40: L-Shaped Lounge (X=3.6..7.5) + Dining Rm (X=7.5..11.4, Z=19.55..22.40) -> Vaulted Extension (Z=22.4..26.58)!
+        const yF=0.12, yW=1.52, yOut=1.28, cream='#f3efe8';
+        // Floors (explicit 6-digit hex, zero #fff bug!)
+        m.poly([[3.60,12.20],[7.50,12.20],[7.50,15.50],[3.60,15.50]], yF, 'carpet', '#e2d9c8', [1.1,1.1], 1, 0, 1); // GF Bed 3 / Sit
+        m.poly([[7.50,12.20],[11.40,12.20],[11.40,14.65],[7.50,14.65]], yF, 'carpet', '#d8e2dc', [1.1,1.1], 1, 0, 1); // GF Bed 4 / Study
+        m.poly([[7.50,14.65],[11.40,14.65],[11.40,15.85],[7.50,15.85]], yF, 'paving', '#cbd5e1', [0.8,0.8], 1, 0, 1); // Compact WC
+        m.poly([[3.60,15.50],[7.50,15.50],[7.50,17.85],[3.60,17.85]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Hall & Stairs
+        // Exterior cutaway perimeter shell (smooth cream inside, rendered/pebbledash outside, real window/door gaps!)
+        m.wallGap('Z', 12.20, 0.18, 3.52, 11.48, 0.0, yOut, [[4.45,7.05],[8.35,10.35]], 'pebbledash', '#f0ebe1', 0); // North street wall
+        m.wallGap('X', 3.60, 0.18, 12.20, hasVault?26.58:22.40, 0.0, yOut, [[16.05,17.05]], 'pebbledash', '#f0ebe1', 0); // West driveway wall w/ front door gap!
+        m.wallGap('X', 11.40, 0.18, 12.20, hasVault?26.58:22.40, 0.0, yOut, [[17.10,18.05]], 'pebbledash', '#f0ebe1', 0); // East flank w/ Kitchen side door!
+        // Internal crisp cream partitions WITH real doorway gaps!
+        m.wallGap('X', 7.50, 0.12, 12.28, 17.85, yF, yW, [[13.20,13.95],[14.90,15.60],[16.45,17.25]], 'solid', cream); // Bed3/Bed4, WC, Kitchen/Utility doors!
+        m.wallGap('Z', 15.50, 0.12, 3.68, 7.50, yF, yW, [[6.45,7.20]], 'solid', cream); // Hall <-> Bed 3 door!
+        m.wallGap('Z', 14.65, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // Bed 4 / WC
+        m.wallGap('Z', 15.85, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // WC / Kitchen (or Utility)
+        m.wallGap('Z', 17.85, 0.12, 3.68, hasVault?11.32:7.50, yF, yW, [[5.45,6.45]], 'solid', cream); // Hall <-> Lounge doorway!
+        // Open-tread staircase rising East-to-West along Hallway wall (exact #4/#15/#17 position!)
+        for(let s=0;s<11;s++) m.box(4.75+s*0.24, yF+0.12+s*0.17, 15.62, 4.96+s*0.24, yF+0.17+s*0.17, 16.42, 'wood', '#b45309', {indoor:1});
+        // Front room beds + compact WC sanitaryware
+        m.bed(4.75, yF, 13.75, 1.40, 1.98, 'W', '#7c2d12', '#93c5fd'); // GF Bed 3 double/sofa bed
+        m.bed(9.95, yF, 13.40, 0.95, 1.92, 'E', '#7c2d12', '#60a5fa'); // GF Bed 4 single / study bed
+        m.box(10.75, yF, 14.95, 11.28, yF+0.42, 15.42, 'solid', '#ffffff', {indoor:1}); // WC bowl
+        m.box(11.02, yF+0.42, 14.95, 11.30, yF+0.82, 15.42, 'solid', '#ffffff', {indoor:1}); // WC cistern
+        m.box(9.85, yF, 14.80, 10.35, yF+0.78, 15.18, 'solid', '#f8fafc', {indoor:1}); // Basin
+
         if (hasVault) {
+          // Proposed Open-Plan: Utility/Pantry (Z=15.85..17.85) behind Kitchen tall wall + 63 m² Open-Plan Hub!
+          m.poly([[7.50,15.85],[11.40,15.85],[11.40,17.85],[7.50,17.85]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Utility/Pantry!
+          m.box(10.68, yF, 16.00, 11.28, yF+0.88, 17.75, 'solid', '#475569', {indoor:1}); // Utility counter + washer
           buildOpenPlanInterior(m, false);
-          // Low threshold bar showing full-width bi-fold opening!
           m.box(3.60,0.0,26.48,11.40,0.16,26.62,'solid','#1e293b');
         } else {
-          // Corrected Current Ground Floor matching #4 / #15 / #17 Rosewood Close L-shaped Lounge+Dining around mid-East Kitchen!
-          m.poly([[3.6,18.4],[7.35,18.4],[7.35,22.4],[3.6,22.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1); // Lounge (S-W)
-          m.poly([[7.35,19.75],[11.4,19.75],[11.4,22.4],[7.35,22.4]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1); // Dining Area (S-E)
-          m.poly([[7.35,16.0],[11.4,16.0],[11.4,19.75],[7.35,19.75]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Mid-East Kitchen
-          m.box(3.52,0,22.32,11.48,1.05,22.48,'pebbledash','#fff');
-          m.box(7.35,yF,19.65,11.32,yW,19.78,'solid','#f5efe6',{indoor:1}); // Kitchen / Dining wall
-          m.box(7.35,yF,16.0,7.47,yW,19.75,'solid','#f5efe6',{indoor:1});  // Kitchen / Hall wall
-          m.box(4.2,yF,20.9,6.4,yF+0.78,21.75,'solid','#be123c',{indoor:1}); // Lounge sofa
-          m.box(8.8,yF,20.6,10.3,yF+0.75,21.5,'wood','#7c2d12',{indoor:1});  // Dining table in SE corner
-          m.box(10.65,yF,16.2,11.28,yF+0.88,19.4,'solid','#f5f0e6',{indoor:1}); // Kitchen run on mid-East flank
+          // Corrected Current Shell (#4/#15/#17): L-shape Lounge + Dining wrapping around mid-East Kitchen!
+          m.poly([[3.60,17.85],[7.50,17.85],[7.50,22.40],[3.60,22.40]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Lounge (S-W)
+          m.poly([[7.50,19.55],[11.40,19.55],[11.40,22.40],[7.50,22.40]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Dining Corner (S-E)
+          m.poly([[7.50,15.85],[11.40,15.85],[11.40,19.55],[7.50,19.55]], yF, 'paving', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Mid-East Kitchen!
+          m.wallGap('Z', 22.40, 0.18, 3.52, 11.48, 0.0, yOut, [[4.55,6.75],[7.95,10.35]], 'pebbledash', '#f0ebe1', 0); // South garden wall w/ real window gaps!
+          m.wallGap('Z', 19.55, 0.12, 7.50, 11.32, yF, yW, [[8.20,9.05]], 'solid', cream); // Kitchen <-> Dining doorway!
+          // Open L-shape Lounge <-> Dining (no solid wall blocking!)
+          m.box(4.15, yF, 21.05, 6.45, yF+0.78, 21.85, 'solid', '#be123c', {indoor:1}); // Lounge 3-seat sofa
+          m.box(4.95, yF, 19.65, 5.95, yF+0.40, 20.30, 'wood', '#b45309', {indoor:1}); // Coffee table
+          m.box(8.85, yF, 20.55, 10.35, yF+0.75, 21.55, 'wood', '#7c2d12', {indoor:1}); // Dining table
+          // Mid-East Kitchen L-units + sink + cooker
+          m.box(10.68, yF, 16.00, 11.28, yF+0.88, 19.35, 'solid', '#f5f0e6', {indoor:1});
+          m.box(8.15, yF, 15.95, 10.68, yF+0.88, 16.55, 'solid', '#f5f0e6', {indoor:1});
         }
       } else {
-        // 1ST FLOOR DOLLHOUSE (Unchanged upper shell + shows separate vaulted roof extending out South!)
-        m.box(3.6,0,12.2,11.4,2.72,22.4,'pebbledash','#f1f5f9');
-        const yF=2.72, yW=4.18;
-        m.poly([[3.7,12.3],[7.2,12.3],[7.2,16.2],[3.7,16.2]], yF, 'carpet', '#c7d2fe', [1.2,1.2], 1, 0, 1);
-        m.poly([[3.7,16.2],[7.2,16.2],[7.2,18.6],[3.7,18.6]], yF, 'carpet', '#dfd6c7', [1.2,1.2], 1, 0, 1);
-        m.poly([[3.7,18.6],[7.2,18.6],[7.2,22.3],[3.7,22.3]], yF, 'carpet', '#bae6fd', [1.2,1.2], 1, 0, 1);
-        m.poly([[7.2,12.3],[11.2,12.3],[11.2,16.2],[7.2,16.2]], yF, 'carpet', '#dfd6c7', [1.2,1.2], 1, 0, 1);
-        m.poly([[7.2,16.2],[11.2,16.2],[11.2,18.6],[7.2,18.6]], yF, 'paving', '#cbd5e1', [0.9,0.9], 1, 0, 1);
-        m.poly([[7.2,18.6],[11.2,18.6],[11.2,22.3],[7.2,22.3]], yF, 'oakFloor', '#fff', [0.7,0.7], 1, 0, 1);
-        m.box(3.6,yF,12.2,11.3,3.72,12.35,'pebbledash','#fff');
-        m.box(3.6,yF,22.25,11.3,3.72,22.4,'pebbledash','#fff');
-        m.box(3.6,yF,12.2,3.75,3.72,22.4,'darkTile','#fff');
-        m.box(11.15,yF,12.2,11.3,3.55,22.4,'pebbledash','#fff');
-        m.box(7.15,yF,12.35,7.27,yW,22.25,'solid','#f5efe6',{indoor:1});
-        m.box(3.75,yF,16.15,11.15,yW,16.27,'solid','#f5efe6',{indoor:1});
-        m.box(3.75,yF,18.55,11.15,yW,18.67,'solid','#f5efe6',{indoor:1});
-        m.bed(9.6,yF,14.2,1.58,2.05,'E','#4a1d0f','#e5c17b');
-        m.bed(9.6,yF,20.4,1.45,2.00,'E','#d97706','#f1f5f9');
-        m.bed(5.0,yF,13.6,1.25,1.95,'W','#1e293b','#f472b6');
-        m.bed(5.2,yF,20.6,1.38,1.98,'W','#334155','#38bdf8');
-        m.box(9.4,yF,17.85,11.05,yF+0.55,18.5,'solid','#ffffff',{indoor:1});
+        // 3D FIRST FLOOR DOLLHOUSE — TRUE FULL-DORMER UPSTAIRS (#14 Rosewood Close) w/ real doorways, beds, stairs void & bath!
+        const yF=2.72, yW=4.15, cream='#f3efe8';
+        m.box(3.60, 0.0, 12.20, 11.40, 2.70, 22.40, 'pebbledash', '#f0ebe1');
+        // Realistic floor zones (leaving stairwell opening X=4.75..7.40, Z=15.60..16.50 open!)
+        m.poly([[3.68,12.28],[7.15,12.28],[7.15,16.10],[3.68,16.10]], yF, 'carpet', '#c7d2fe', [1.1,1.1], 1, 0, 1); // Bed 3 (W Dormer N)
+        m.poly([[3.68,16.10],[7.15,16.10],[7.15,18.60],[3.68,18.60]], yF, 'carpet', '#dfd6c7', [1.1,1.1], 1, 0, 1); // Landing
+        m.poly([[3.68,18.60],[7.15,18.60],[7.15,22.32],[3.68,22.32]], yF, 'carpet', '#bae6fd', [1.1,1.1], 1, 0, 1); // Bed 4 (W Dormer S)
+        m.poly([[7.15,12.28],[11.30,12.28],[11.30,16.10],[7.15,16.10]], yF, 'carpet', '#e6ded2', [1.1,1.1], 1, 0, 1); // Bed 1 (N Gable)
+        m.poly([[7.15,16.10],[11.30,16.10],[11.30,18.60],[7.15,18.60]], yF, 'paving', '#cbd5e1', [0.8,0.8], 1, 0, 1); // Central E Dormer Bath
+        m.poly([[7.15,18.60],[11.30,18.60],[11.30,22.32],[7.15,22.32]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Bed 2 (S Gable)
+        // Cutaway exterior walls w/ real dormer window gaps!
+        m.wallGap('Z', 12.25, 0.16, 3.60, 11.40, yF, 3.75, [[6.45,8.75]], 'pebbledash', '#f0ebe1', 0);
+        m.wallGap('Z', 22.35, 0.16, 3.60, 11.40, yF, 3.75, [[6.45,8.75]], 'pebbledash', '#f0ebe1', 0);
+        m.wallGap('X', 3.66, 0.16, 12.25, 22.35, yF, 3.85, [[13.4,15.5],[16.6,17.8],[18.7,20.9]], 'darkTile', '#ffffff', 0);
+        m.wallGap('X', 11.32, 0.16, 12.25, 22.35, yF, 3.62, [[16.6,18.0]], 'pebbledash', '#f0ebe1', 0);
+        // Internal cream walls WITH doorways into all 4 bedrooms & central bathroom!
+        m.wallGap('X', 7.15, 0.12, 12.35, 22.25, yF, yW, [[14.95,15.70],[16.95,17.70],[18.95,19.70]], 'solid', cream);
+        m.wallGap('Z', 16.10, 0.12, 3.75, 11.22, yF, yW, [[4.65,5.40]], 'solid', cream); // Bed 3 door
+        m.wallGap('Z', 18.60, 0.12, 3.75, 11.22, yF, yW, [[4.65,5.40]], 'solid', cream); // Bed 4 door
+        // Realistic beds + full bathroom suite
+        m.bed(9.65, yF, 14.20, 1.58, 2.05, 'E', '#4a1d0f', '#e5c17b'); // Bed 1 King
+        m.bed(9.65, yF, 20.45, 1.45, 2.00, 'E', '#d97706', '#f1f5f9'); // Bed 2 Double
+        m.bed(4.95, yF, 13.75, 1.15, 1.92, 'W', '#1e293b', '#f472b6'); // Bed 3 Dormer
+        m.bed(5.05, yF, 20.55, 1.35, 1.96, 'W', '#334155', '#38bdf8'); // Bed 4 Dormer
+        m.box(9.35, yF, 17.85, 11.08, yF+0.55, 18.48, 'solid', '#ffffff', {indoor:1}); // Bath tub
+        m.box(8.15, yF, 16.24, 8.65, yF+0.44, 16.72, 'solid', '#ffffff', {indoor:1});  // WC
+        m.box(9.10, yF, 16.24, 9.65, yF+0.82, 16.65, 'solid', '#ffffff', {indoor:1});  // Basin
         if (hasVault) buildVaultedExtensionShell(m, pal, rf);
       }
 
