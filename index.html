@@ -228,7 +228,8 @@
         </div>
         <div class="ctrl-group">
           <span class="ctrl-label">Design:</span>
-          <button id="sc-vault" class="active" onclick="setScenario('vault')">Vaulted + Blended Garage</button>
+          <button id="sc-vault" class="active" onclick="setScenario('vault')">Vaulted Gable + Garage</button>
+          <button id="sc-flat" onclick="setScenario('flat')">Flat Roof + Skylights</button>
           <button id="sc-nogar" onclick="setScenario('nogar')">Vaulted + No Garage</button>
           <button id="sc-now" onclick="setScenario('now')">As-Is (Current)</button>
           <button id="btn-dims" class="active" onclick="toggleDims()">Labels</button>
@@ -329,28 +330,28 @@
       </div>
     </div>
 
-    <!-- TAB 3: £100K SMART DIY + PRO PLAN & £200K FULL SPEC COMPARISON -->
+    <!-- TAB 3: VAULTED VS FLAT-ROOF SKYLIGHT BUDGET & WHOLE-HOUSE RENO COMPARISON -->
     <div id="panel-stats" class="panel hidden">
       <div class="stat-row" style="margin-top:0; margin-bottom:12px;">
         <div class="stat acc-green">
-          <div class="k">£100k Target Build</div>
-          <div class="v green">~£88k – £94k</div>
-          <div class="s">Vaulted ext. shell + DIY fit-out</div>
+          <div class="k">Flat Roof + 2× Skylights</div>
+          <div class="v green">~£65k – £80k</div>
+          <div class="s">Saves £18k–£25k vs Vaulted · DIY fit-out</div>
         </div>
         <div class="stat acc-blue">
-          <div class="k">DIY Labour Saved</div>
-          <div class="v green">~£18k – £24k</div>
-          <div class="s">Demo, kitchen fit, floors, paint, cedar clad</div>
+          <div class="k">Vaulted Gable (39.6°)</div>
+          <div class="v">~£86k – £102k</div>
+          <div class="s">5.73m peak + apex glass · DIY fit-out</div>
         </div>
         <div class="stat acc-amber">
-          <div class="k">Contingency Kept</div>
-          <div class="v amber">~£6k – £12k</div>
-          <div class="s">Untouched safety net inside £100k</div>
+          <div class="k">Whole-House Gut Only</div>
+          <div class="v amber">~£45k – £62k</div>
+          <div class="s">Artex, insul., rewire, boiler, baths (DIY mix)</div>
         </div>
         <div class="stat acc-oak">
-          <div class="k">Phase 2 Later (Defer)</div>
-          <div class="v">~£55k – £65k</div>
-          <div class="s">Render, roof, solar/battery, garden rm</div>
+          <div class="k">Full Gut + Flat Ext.</div>
+          <div class="v">~£105k – £128k</div>
+          <div class="s">~£98k–£108k if ext. shrunk 4.0m → 3.2m</div>
         </div>
       </div>
 
@@ -359,88 +360,102 @@
           <thead>
             <tr>
               <th>Item (2026 South Wales Est.)</th>
-              <th>Who Does It?</th>
-              <th>What To Spend On / Smart Savings</th>
-              <th>Est. Cost</th>
+              <th>Who?</th>
+              <th>What Changes With True N/S Plan &amp; Roof Choice</th>
+              <th>Flat Roof + Skylights</th>
+              <th>Vaulted Gable</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>1. Strip-Out &amp; Demolition</strong></td>
               <td><span class="tag tag-diy">DIY</span></td>
-              <td>Skips only — rip out old kitchen, tiles, flooring &amp; stud partitions before builder starts (saves £2k–£3.5k)</td>
+              <td>Skips only — strip rear GF Bed 3/4, old Kitchen units &amp; carpets (Front Lounge stays untouched!)</td>
+              <td><strong>£600 – £900</strong></td>
               <td><strong>£600 – £900</strong></td>
             </tr>
             <tr>
-              <td><strong>2. Plans, Structural Eng &amp; Bldg Control</strong></td>
+              <td><strong>2. Plans, Planning &amp; Bldg Control</strong></td>
               <td><span class="tag tag-pro">PRO</span></td>
-              <td>Architectural drawings, steel calcs, Building Regs &amp; Bed 2 South window solution</td>
-              <td><strong>£3,500 – £5,000</strong></td>
+              <td>Flat roof (≤3.1m ht, ≤4m deep) usually Welsh <strong>Permitted Dev.</strong>; Vaulted (5.73m) needs <strong>Full Planning</strong> + Bed 2 window redesign</td>
+              <td><strong class="green">£2,800 – £3,800</strong></td>
+              <td><strong>£4,000 – £5,800</strong></td>
             </tr>
             <tr>
-              <td><strong>3. Vaulted Ext. Watertight Shell</strong></td>
+              <td><strong>3. 7.8×4.0m Watertight Shell &amp; Roof</strong></td>
               <td><span class="tag tag-pro">PRO</span></td>
-              <td>7.8×3.4m–3.8m matching 39.6° pitch, slab, cavity walls, oak-ready roof + 2–4× Velux (shrinking depth from 4.0m→3.4m saves ~£6k!)</td>
-              <td><strong>£36,000 – £42,000</strong></td>
+              <td><strong>Flat:</strong> C24 joists + 150mm PIR warm-deck EPDM + anthracite coping (matches garage!). <strong>Vaulted:</strong> ridge steel, oak trusses, 6m scaffold, slates/zinc + box gutter</td>
+              <td><strong class="green">£25,000 – £30,000</strong></td>
+              <td><strong>£36,000 – £43,000</strong></td>
             </tr>
             <tr>
-              <td><strong>4. Steels &amp; Rear Wall Knock-Through</strong></td>
+              <td><strong>4. Steels &amp; Rear Knock-Through</strong></td>
               <td><span class="tag tag-pro">PRO</span></td>
-              <td>Open up L-shaped Lounge/Dining/Kitchen rear wall into one big open-plan vaulted hub</td>
-              <td><strong>£5,500 – £7,500</strong></td>
+              <td>Knock out rear South walls of GF Bed 3 &amp; Bed 4 + spine pier into ~58 m² hub; stairs &amp; Front Lounge stay 100% untouched!</td>
+              <td><strong>£5,000 – £6,800</strong></td>
+              <td><strong>£5,800 – £7,800</strong></td>
             </tr>
             <tr>
-              <td><strong>5. 7.3m Bi-Folds + Apex Triangle Glass</strong></td>
+              <td><strong>5. Bi-Folds + Roof Glazing</strong></td>
               <td><span class="tag tag-pro">PRO</span></td>
-              <td>Anthracite aluminium full-width bi-fold doors + matching triangular apex glazing (FENSA/warranty fitted)</td>
-              <td><strong>£11,000 – £14,000</strong></td>
+              <td><strong>Flat:</strong> 7.3m bi-folds (£6.5–8.5k) + 2× 2.5×2.1m aluminium roof lanterns (£2.6–3.8k). <strong>Vaulted:</strong> bi-folds + custom triangular apex glass + 4× Velux</td>
+              <td><strong class="green">£9,100 – £12,300</strong></td>
+              <td><strong>£13,500 – £17,500</strong></td>
             </tr>
             <tr>
-              <td><strong>6. First-Fix Electrics, Plumbing &amp; Gas</strong></td>
+              <td><strong>6. Bed 2 Upstairs Window Fix</strong></td>
               <td><span class="tag tag-pro">PRO</span></td>
-              <td>Certified Part P &amp; Gas Safe (run Cat6/empty ducts yourself first; lay £150 spare duct for future solar &amp; garden room!)</td>
-              <td><strong>£5,000 – £6,500</strong></td>
+              <td><strong>Flat roof clears Bed 2 sill by 0.5m (£0!)</strong>. Vaulted 5.73m ridge clashes with Bed 2 South gable window — must relocate East or add Velux</td>
+              <td><strong class="green">£0 (No Clash!)</strong></td>
+              <td><strong class="amber">£2,500 – £4,000</strong></td>
             </tr>
             <tr>
-              <td><strong>7. Plastering (Vaulted Ceiling Skim)</strong></td>
+              <td><strong>7. First-Fix Electrics &amp; Plumbing</strong></td>
               <td><span class="tag tag-pro">PRO</span></td>
-              <td>5.7m high overhead ceiling — worth paying a plasterer for crisp straight lines</td>
-              <td><strong>£2,200 – £3,000</strong></td>
+              <td><strong>Plumbing win:</strong> Utility &amp; WC reuse exact mid-East Kitchen/WC stack; new Kitchen backs straight onto it (saves £1.5–3k drainage!)</td>
+              <td><strong>£4,200 – £5,500</strong></td>
+              <td><strong>£4,500 – £6,000</strong></td>
             </tr>
             <tr>
-              <td><strong>8. Kitchen + 2.55m Island + Quartz</strong></td>
+              <td><strong>8. Plastering (Extension Hub)</strong></td>
+              <td><span class="tag tag-pro">PRO</span></td>
+              <td><strong>Flat:</strong> straightforward 2.7m ceiling + 2 skylight wells. <strong>Vaulted:</strong> 5.7m high scaffolded sloping ceiling</td>
+              <td><strong class="green">£1,500 – £2,100</strong></td>
+              <td><strong>£2,400 – £3,200</strong></td>
+            </tr>
+            <tr>
+              <td><strong>9. Kitchen + 2.5m Island + Utility</strong></td>
               <td><span class="tag tag-hyb">HYBRID</span></td>
-              <td><strong>DIY</strong> fit flat-pack units (DIY Kitchens/Howdens) + <strong>PRO</strong> measure &amp; fit quartz worktops (saves £3k–£5k)</td>
-              <td><strong>£9,500 – £13,500</strong></td>
+              <td><strong>DIY</strong> fit flat-pack units (DIY Kitchens/Howdens) + <strong>PRO</strong> quartz worktops (same high-spec interior in both options!)</td>
+              <td><strong>£10,000 – £14,000</strong></td>
+              <td><strong>£10,000 – £14,000</strong></td>
             </tr>
             <tr>
-              <td><strong>9. Flooring (63 m² Open-Plan)</strong></td>
+              <td><strong>10. Flooring, Media Wall &amp; Paint</strong></td>
               <td><span class="tag tag-diy">DIY</span></td>
-              <td>Click LVT or engineered oak floating floor across whole rear hub (saves £1.8k–£2.5k)</td>
-              <td><strong>£2,400 – £3,400</strong></td>
+              <td>~58 m² engineered oak / click LVT, skirting, fluted-oak TV/fire wall &amp; full decorating</td>
+              <td><strong>£3,600 – £5,200</strong></td>
+              <td><strong>£3,800 – £5,500</strong></td>
             </tr>
             <tr>
-              <td><strong>10. Skirting, Decorating &amp; Media Wall</strong></td>
+              <td><strong>11. Garage Blend + Flush Patio</strong></td>
               <td><span class="tag tag-diy">DIY</span></td>
-              <td>Prime, paint, skirting, architraves &amp; fluted-oak TV feature wall (saves £3k–£4.5k)</td>
-              <td><strong>£1,500 – £2,200</strong></td>
+              <td>DIY cedar/composite cladding on existing flat garage + dark fascia + porcelain patio apron outside bi-folds</td>
+              <td><strong>£4,800 – £7,500</strong></td>
+              <td><strong>£4,800 – £7,500</strong></td>
+            </tr>
+            <tr style="background: var(--surface-2);">
+              <td><strong>EXTENSION SUBTOTAL (DIY Fit-Out)</strong></td>
+              <td><span class="tag tag-hyb">TOTAL</span></td>
+              <td><strong>Flat Roof + 2× Skylights saves ~£18,000 – £25,000</strong> for the exact same 58 m² floor space &amp; blends seamlessly with the flat garage!</td>
+              <td><strong class="green">~£66k – £81k</strong></td>
+              <td><strong>~£88k – £106k</strong></td>
             </tr>
             <tr>
-              <td><strong>11. Garage Blend Exterior Facelift</strong></td>
-              <td><span class="tag tag-diy">DIY</span></td>
-              <td>Keep garage shell &amp; flat roof; DIY batten + cedar/composite slats + dark fascia paint (add £1.8k pro roller door if funds left)</td>
-              <td><strong>£2,800 – £4,500</strong></td>
-            </tr>
-            <tr>
-              <td><strong>12. Flush Patio Outside Bi-Folds</strong></td>
-              <td><span class="tag tag-diy">DIY</span></td>
-              <td>Porcelain patio or composite deck apron directly outside bi-folds (saves £4k–£5k labour)</td>
-              <td><strong>£2,200 – £3,500</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Phase 2 (DEFER to Stay ≤ £100k)</strong></td>
+              <td><strong>Phase 2 Later (Defer)</strong></td>
               <td><span class="tag tag-later">LATER</span></td>
-              <td>Full-house K-Rend (£15–18k), new dark slate roof (£14–19k), 8.8 kWp solar + 13.5 kWh battery (£11–14k, 0% VAT), 3.6×2.8m cedar garden room (£14–18k)</td>
+              <td>Full-house K-Rend (£15–18k), new dark slate main roof (£14–19k), 8.8 kWp solar + 13.5 kWh battery (£11–14k, 0% VAT), 3.6×2.8m cedar garden room (£14–18k)</td>
+              <td><em>£0 now</em></td>
               <td><em>£0 now</em></td>
             </tr>
           </tbody>
@@ -448,17 +463,19 @@
       </div>
 
       <div class="note-box">
-        <strong>Full-House Gut Reality Check (Artex + Insulation + Woodwork + Rewire + Heating):</strong><br>
-        If the <strong>entire ~136 m² house</strong> also needs gutting, <strong>you cannot realistically do BOTH a full gut reno AND the 7.8×4.0m vaulted extension all-pro inside £100k</strong>. Here are the true 2026 South Wales whole-house baseline costs <em>before</em> adding an extension:<br>
-        • <strong>Artex Ceilings (STOP before sanding/scraping!):</strong> Pre-1999 UK Artex commonly contains white asbestos. Test samples first (<strong>~£250–£400</strong>). Standard safe UK fix = <strong>over-board w/ 12.5mm plasterboard + skim flat</strong> (<strong>~£3,800–£5,500</strong> for ~105 m² of ceilings) + replaster tired walls = <strong>~£9k–£14k total</strong>.<br>
-        • <strong>Full Insulation Upgrade (Sloped Rafters, Loft &amp; Cold Walls):</strong> 300mm loft wool + PIR rigid boards on sloped dormer cheeks/eaves + insulated plasterboard on cold gables = <strong>~£6k–£10k pro</strong> (or <strong>~£3k–£5k DIY</strong>!).<br>
-        • <strong>All Internal Woodwork:</strong> 10–12 new oak/white doors, skirting, architraves, window sills &amp; staircase refurb = <strong>~£6k–£10k pro</strong> (materials only <strong>~£3.5k–£5k DIY</strong>).<br>
-        • <strong>Full Rewire + Consumer Unit (Part P PRO):</strong> <strong>£6.5k–£9.5k</strong> · <strong>New Boiler + Rads/Pipes (Gas Safe PRO):</strong> <strong>£7k–£10k</strong> · <strong>2× Bathrooms (Family + GF WC):</strong> <strong>£6k–£9.5k</strong> (DIY rip-out saves ~£2.5k).<br><br>
-        <strong>Smartest £100k Strategy When the Whole House Needs Work:</strong><br>
-        • <strong>Option 1 — "Gut Whole House First, Ext. Phase 2" (~£65k–£80k now):</strong> Make the whole existing 136 m² house warm, Artex-free, insulated, rewired, oak-doored, new kitchen inside the existing shell (opening up the L-shaped Lounge/Dining/Kitchen!) — keep <strong>£20k–£35k banked</strong> toward the vaulted extension next.<br>
-        • <strong>Option 2 — "Shrink Vaulted Ext. to 3.0m + Heavy DIY Everything" (~£95k–£105k, tight!):</strong> 3.0m deep vaulted shell + bi-folds/apex (~£48k–£52k) + heavy-DIY house gut (~£45k–£50k) — leaves very thin contingency.<br>
-        • <strong>True All-In Cost (Full Gut + Full 4.0m Vaulted Ext. + Windows + Garage Blend):</strong> <strong>~£135k–£165k</strong> (heavy DIY) or <strong>~£165k–£200k</strong> (all-pro + solar/garden room).<br><br>
-        <strong>£450 "Do Now" Future-Proofing Trick:</strong> While floors/trenches are open, drop a spare <strong>armoured SWA duct</strong> to the SW garden corner (garden room) and an empty <strong>loft → garage NW wall conduit</strong> (future solar + 13.5 kWh battery)!
+        <strong>How the True Floor Plan + Flat Roof Unlocks a Full-House Renovation Inside Your Budget:</strong><br>
+        Because the <strong>Front Lounge (3.58×4.77m)</strong> and <strong>Front Dining/Study (3.37×2.64m)</strong> are at the North street front, and the <strong>Kitchen/WC stack</strong> sits mid-East right behind the proposed rear extension, you avoid expensive front alterations &amp; underground drainage rerouting.<br><br>
+        <strong>Whole-House Gut Baseline (Existing ~136 m² Shell — Artex + Insulation + Woodwork + Rewire + Heating + Bathrooms):</strong><br>
+        • <strong>Artex Ceilings (Test first for pre-1999 asbestos ~£300):</strong> Safe over-board 12.5mm plasterboard + skim flat + tired walls = <strong>£9k – £14k PRO</strong>.<br>
+        • <strong>Full Insulation (Loft 300mm + Sloped East Eaves PIR + Dormer Cheeks):</strong> <strong>£3k – £5k DIY</strong> (or £6k–£10k PRO).<br>
+        • <strong>All Internal Woodwork (10–12 oak doors, skirting, architraves, stairs):</strong> <strong>£3.5k – £5k DIY</strong> (or £6k–£10k PRO).<br>
+        • <strong>Full Rewire + Board (PRO):</strong> <strong>£6.5k – £9.5k</strong> · <strong>New Boiler + Rads/Pipes (PRO):</strong> <strong>£7k – £10k</strong> · <strong>Upstairs Bath Dormer + GF WC:</strong> <strong>£6k – £9.5k</strong>.<br>
+        <em>Whole-House Gut Total: <strong>~£45k – £62k</strong> (DIY insulation/woodwork/demo/tiling) or <strong>~£58k – £78k</strong> (mostly PRO).</em><br><br>
+        <strong>3 Clear Budget Paths Compared:</strong><br>
+        • <strong>Path 1 — Strictly ≤ £100k ("Whole-House Gut + Compact 3.2m Flat-Roof Skylight Ext."):</strong> Shrink flat extension from 4.0m → <strong>3.2m deep</strong> (saves ~£5k), defer garage blend &amp; patio to next summer, heavy DIY on fit-out/insulation/woodwork → <strong>~£95k – £108k</strong> (gets you a fully gutted, warm, Artex-free house AND the sunlit open-plan skylight hub!).<br>
+        • <strong>Path 2 — Sweet Spot £120k – £135k ("Full Gut + Full 4.0m Flat-Roof Skylight Ext. + Garage Blend + Patio"):</strong> Zero compromises on the whole-house gut OR the full 7.8×4.0m flat extension + twin lanterns, still <strong>~£20k–£25k cheaper</strong> than the Vaulted Gable.<br>
+        • <strong>Path 3 — £155k – £200k ("Grand Designs All-In"):</strong> Full house gut + either <strong>Vaulted Gable (39.6°)</strong> or <strong>Flat Skylight Ext.</strong> + full K-Rend + dark slate roof + 8.8 kWp solar/battery + cedar garden room!<br><br>
+        <strong>£450 "Do Now" Future-Proofing Trick:</strong> While trenches/floors are open, drop a spare <strong>armoured SWA duct</strong> to the SW garden corner (garden room) and an empty <strong>loft → garage NW wall conduit</strong> (future solar + 13.5 kWh battery)!
       </div>
     </div>
   </div>
@@ -588,29 +605,39 @@
 
     function setScenario(sc) {
       scenario = sc;
-      ['vault','nogar','now'].forEach(id => document.getElementById('sc-'+id).classList.toggle('active', id===sc));
+      ['vault','flat','nogar','now'].forEach(id => document.getElementById('sc-'+id).classList.toggle('active', id===sc));
       const h = document.getElementById('st-hub'), hs = document.getElementById('st-hub-sub');
       const g = document.getElementById('st-garden'), gs = document.getElementById('st-garden-sub');
       const gr = document.getElementById('st-gar'), grs = document.getElementById('st-gar-sub');
       const n = document.getElementById('st-note'), ns = document.getElementById('st-note-sub');
       if (sc === 'vault') {
-        h.textContent = '~63 m² (7.8×8.1m)'; hs.textContent = '+31 m² vaulted ext. · 5.73m peak';
+        h.textContent = '~58 m² (7.8×7.4m)'; hs.textContent = '+31 m² vaulted ext. · 5.73m peak + Front Lounge';
         g.textContent = '~99 m² (1,065 sq ft)'; gs.textContent = 'After ext. + 10 m² cedar garden rm';
         gr.textContent = 'Blended Garage + 3.6×2.8m'; grs.textContent = 'Cedar clad, anthracite trim & patio doors';
-        n.textContent = 'Bed 2 Window Check'; ns.textContent = 'Ridge meets Bed 2 S gable window';
+        n.textContent = 'Bed 2 Window Check'; ns.textContent = 'Ridge meets Bed 2 S gable window (+£2.5–4k)';
+        n.className = 'v amber';
+      } else if (sc === 'flat') {
+        h.textContent = '~58 m² (7.8×7.4m)'; hs.textContent = '+31 m² flat roof · 2× pyramid skylights';
+        g.textContent = '~99 m² (1,065 sq ft)'; gs.textContent = 'After ext. + 10 m² cedar garden rm';
+        gr.textContent = 'Seamless Flat Roofline'; grs.textContent = 'Ties straight into blended flat garage!';
+        n.textContent = 'Saves ~£18k–£25k!'; ns.textContent = 'Clears Bed 2 S window + Welsh PD eligible';
+        n.className = 'v green';
       } else if (sc === 'nogar') {
-        h.textContent = '~63 m² (7.8×8.1m)'; hs.textContent = '+31 m² vaulted ext. · 5.73m peak';
+        h.textContent = '~58 m² (7.8×7.4m)'; hs.textContent = '+31 m² vaulted ext. · 5.73m peak + Front Lounge';
         g.textContent = '~117 m² (1,259 sq ft)'; gs.textContent = 'Full West side opened + evening sun!';
         gr.textContent = 'Removed + 4.2×3.0m Rm'; grs.textContent = 'Larger garden rm tucked on West boundary';
         n.textContent = 'Bed 2 Window Check'; ns.textContent = 'Ridge meets Bed 2 S gable window';
+        n.className = 'v amber';
       } else {
-        h.textContent = '~30 m² (Split Rooms)'; hs.textContent = 'Separate Lounge & Kitchen';
+        h.textContent = 'Front Lounge + Mid Kit.'; hs.textContent = '3.58×4.77m Lounge · 3.36×3.65m U-Kitchen';
         g.textContent = '~141 m² (1,515 sq ft)'; gs.textContent = '29 m² patio + 112 m² square lawn';
         gr.textContent = '20.3 m² Existing Garage'; grs.textContent = 'Flat felt roof & white up-and-over door';
-        n.textContent = 'Exterior Verified'; ns.textContent = 'Interior est. from #15 & #17 Rosewood';
+        n.textContent = 'Verified vs #4/#15/#17'; ns.textContent = 'N Front Lounge · S Rear GF Bed 3 & 4';
+        n.className = 'v amber';
       }
       if (sc === 'now') setFpMode('orig');
       else if (fpMode === 'orig') setFpMode('open');
+      else renderFP();
       if (cutawayMode === 3 && sc === 'now') {
         cutawayMode = 0; updateChrome();
       }
@@ -629,7 +656,9 @@
       cutawayMode = 3;
       fpCam = { x: sp.x, y: sp.y, z: sp.z, yaw: sp.yaw, pitch: sp.pitch, spot: spotKey };
       document.getElementById('wb-title').textContent = sp.title;
-      document.getElementById('wb-desc').textContent = sp.desc;
+      document.getElementById('wb-desc').textContent = (scenario === 'flat')
+        ? '2.72m flat warm-deck ceiling with twin 2.55×2.10m pyramid glass skylight lanterns, recessed LED coves, 7.3m bi-folds & zero Bed 2 window clash.'
+        : sp.desc;
       updateChrome(); draw3D();
     }
 
@@ -1029,7 +1058,7 @@
       return { get, tri, quad, box, wallGap, poly, gableZ, win, shrub, tree, sconce, shadow, sofaL, bed, doorLeaf, stairFlight, compile };
     }
 
-    function buildOpenPlanInterior(m, isFullHeight) {
+    function buildOpenPlanInterior(m, isFullHeight, isFlat=false) {
       const yF = 0.12;
       // Seamless wide-plank warm oak flooring spanning the knocked-through South Rear (Z=19.20..26.52 + Kitchen N recess Z=18.82..19.20)!
       m.poly([[3.66,19.20],[11.34,19.20],[11.34,26.52],[3.66,26.52]], yF, 'oakFloor', '#ffffff', [0.65,0.65], 1, 0, 1);
@@ -1105,34 +1134,129 @@
         m.box(3.91, yF + 0.36, 23.70, 3.94, yF + 0.50, 24.90, 'solid', '#f97316', { unlit:0.95, indoor:1 }); // Glowing amber flames!
         m.box(3.92, yF + 0.35, 23.78, 3.95, yF + 0.41, 24.82, 'solid', '#fde047', { unlit:0.95, indoor:1 }); // Bright fire core
       }
-      // Subtle steel/oak goalpost beam header visually separating original house (Z=22.4) from vaulted ceiling!
+      // Ceiling structure inside the Rear Extension (Z=22.54..26.56): Vaulted 39.6° Cathedral OR Flat 2.72m w/ 2× Recessed Skylight Light-Wells!
       if (isFullHeight) {
-        m.box(3.66, 2.38, 22.28, 11.34, 2.58, 22.58, 'solid', '#f8fafc', { indoor:1 });
-        // Cream plaster side walls + oak fascia inside the vaulted extension (Z=22.58..26.54)
-        m.box(3.62, yF, 22.54, 3.74, 2.50, 26.54, 'solid', '#f5f2ec', { indoor:1 });
-        m.box(11.26, yF, 22.54, 11.38, 2.50, 26.54, 'solid', '#f5f2ec', { indoor:1 });
-        // Smooth inner vaulted ceiling planes (slopes from eaves Y=2.48 at X=3.68/11.32 up to ridge Y=5.62 at X=7.50!)
+        m.box(3.66, 2.40, 22.28, 11.34, 2.60, 22.58, 'solid', '#f8fafc', { indoor:1 });
+        m.box(3.62, yF, 22.54, 3.74, isFlat ? 2.74 : 2.50, 26.54, 'solid', '#f5f2ec', { indoor:1 });
+        m.box(11.26, yF, 22.54, 11.38, isFlat ? 2.74 : 2.50, 26.54, 'solid', '#f5f2ec', { indoor:1 });
         const bc = m.get('solid', [1,1], '#f8fafc', 1, 0, 0, 1);
-        m.quad(bc, [3.68,2.48,22.54], [3.68,2.48,26.56], [7.50,5.62,26.56], [7.50,5.62,22.54], 1, 1);
-        m.quad(bc, [7.50,5.62,22.54], [7.50,5.62,26.56], [11.32,2.48,26.56], [11.32,2.48,22.54], 1, 1);
-        // Back triangular wall closing the North end of the separate vaulted ceiling (Z=22.56, Y=2.50..5.65)
-        m.tri(bc, [3.68,2.48,22.56], [11.32,2.48,22.56], [7.50,5.62,22.56], [0,0],[1,0],[0.5,1]);
-        // Dramatic Exposed Oak Collar-Beam Trusses & Ridge Beam across the Vault!
-        m.box(7.42, 5.44, 22.56, 7.58, 5.62, 26.56, 'wood', '#b45309', { indoor:1 }); // Oak ridge beam
-        for (const tz of [23.35, 24.55, 25.75]) {
-          // Tie/collar beam spanning between sloped rafters at Y=3.65m (X=5.10..9.90) + king post up to ridge!
-          m.box(5.05, 3.55, tz-0.07, 9.95, 3.72, tz+0.07, 'wood', '#b45309', { indoor:1 });
-          m.box(7.43, 3.72, tz-0.06, 7.57, 5.52, tz+0.06, 'wood', '#b45309', { indoor:1 });
-          // Steel tie plates at truss joints (architectural detail!)
-          m.box(7.38, 3.52, tz-0.085, 7.62, 3.78, tz+0.085, 'solid', '#1e293b', { indoor:1 });
-        }
-        // Bright skylight/Velux glass panels inset on both slopes!
-        const vel = m.get('solid', [1,1], '#bae6fd', 0.92, 0.85, 0.45, 1);
-        for (const vz of [23.72, 24.92]) {
-          m.quad(vel, [4.95,3.56,vz], [4.95,3.56,vz+0.78], [6.05,4.46,vz+0.78], [6.05,4.46,vz], 1, 1);
-          m.quad(vel, [8.95,4.46,vz], [8.95,4.46,vz+0.78], [10.05,3.56,vz+0.78], [10.05,3.56,vz], 1, 1);
+        if (isFlat) {
+          // Flat 2.72m plastered ceiling WITH TWO REAL OPEN SKYLIGHT WELL CUTOUTS!
+          // Lantern 1 (West over Sofa): X=4.35..6.80, Z=23.40..25.40 | Lantern 2 (East over Dining): X=8.20..10.65, Z=23.40..25.40
+          const yC = 2.72, yTop = 3.22;
+          // North strip (22.54..23.40), South strip (25.40..26.56), West/Center/East bridges around the 2 open wells!
+          m.quad(bc, [3.68,yC,22.54],[3.68,yC,23.40],[11.32,yC,23.40],[11.32,yC,22.54], 1, 1);
+          m.quad(bc, [3.68,yC,25.40],[3.68,yC,26.56],[11.32,yC,26.56],[11.32,yC,25.40], 1, 1);
+          m.quad(bc, [3.68,yC,23.40],[3.68,yC,25.40],[4.35,yC,25.40],[4.35,yC,23.40], 1, 1);
+          m.quad(bc, [6.80,yC,23.40],[6.80,yC,25.40],[8.20,yC,25.40],[8.20,yC,23.40], 1, 1);
+          m.quad(bc, [10.65,yC,23.40],[10.65,yC,25.40],[11.32,yC,25.40],[11.32,yC,23.40], 1, 1);
+          // Crisp plastered vertical light-well reveals + warm LED cove lighting tucked inside BOTH skylight openings!
+          for (const [lx0, lx1] of [[4.35, 6.80], [8.20, 10.65]]) {
+            m.box(lx0-0.04, yC, 23.36, lx1+0.04, yTop, 23.42, 'solid', '#f8fafc', { indoor:1 });
+            m.box(lx0-0.04, yC, 25.38, lx1+0.04, yTop, 25.44, 'solid', '#f8fafc', { indoor:1 });
+            m.box(lx0-0.04, yC, 23.40, lx0+0.02, yTop, 25.40, 'solid', '#f8fafc', { indoor:1 });
+            m.box(lx1-0.02, yC, 23.40, lx1+0.04, yTop, 25.40, 'solid', '#f8fafc', { indoor:1 });
+            // Subtle warm architectural cove LED strip along inside rim of each skylight well
+            const ledOn = (moodMode !== 'day') ? 0.95 : 0.35;
+            m.box(lx0+0.02, yC+0.04, 23.42, lx1-0.02, yC+0.075, 23.45, 'solid', '#fef08a', { unlit:ledOn, indoor:1 });
+            m.box(lx0+0.02, yC+0.04, 25.35, lx1-0.02, yC+0.075, 25.38, 'solid', '#fef08a', { unlit:ledOn, indoor:1 });
+          }
+          // Recessed ceiling downlights grid
+          for (const dx of [4.2, 7.5, 10.8]) {
+            for (const dz of [23.0, 25.9]) {
+              m.box(dx-0.06, yC-0.015, dz-0.06, dx+0.06, yC+0.01, dz+0.06, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
+            }
+          }
+        } else {
+          // Smooth inner vaulted ceiling planes (slopes from eaves Y=2.48 up to ridge Y=5.62 at X=7.50!)
+          m.quad(bc, [3.68,2.48,22.54], [3.68,2.48,26.56], [7.50,5.62,26.56], [7.50,5.62,22.54], 1, 1);
+          m.quad(bc, [7.50,5.62,22.54], [7.50,5.62,26.56], [11.32,2.48,26.56], [11.32,2.48,22.54], 1, 1);
+          m.tri(bc, [3.68,2.48,22.56], [11.32,2.48,22.56], [7.50,5.62,22.56], [0,0],[1,0],[0.5,1]);
+          // Dramatic Exposed Oak Collar-Beam Trusses & Ridge Beam across the Vault!
+          m.box(7.42, 5.44, 22.56, 7.58, 5.62, 26.56, 'wood', '#b45309', { indoor:1 });
+          for (const tz of [23.35, 24.55, 25.75]) {
+            m.box(5.05, 3.55, tz-0.07, 9.95, 3.72, tz+0.07, 'wood', '#b45309', { indoor:1 });
+            m.box(7.43, 3.72, tz-0.06, 7.57, 5.52, tz+0.06, 'wood', '#b45309', { indoor:1 });
+            m.box(7.38, 3.52, tz-0.085, 7.62, 3.78, tz+0.085, 'solid', '#1e293b', { indoor:1 });
+          }
+          // Bright skylight/Velux glass panels inset on both slopes!
+          const vel = m.get('solid', [1,1], '#bae6fd', 0.92, 0.85, 0.45, 1);
+          for (const vz of [23.72, 24.92]) {
+            m.quad(vel, [4.95,3.56,vz], [4.95,3.56,vz+0.78], [6.05,4.46,vz+0.78], [6.05,4.46,vz], 1, 1);
+            m.quad(vel, [8.95,4.46,vz], [8.95,4.46,vz+0.78], [10.05,3.56,vz+0.78], [10.05,3.56,vz], 1, 1);
+          }
         }
       }
+    }
+
+    function buildFlatExtensionShell(m, pal, rf) {
+      // MODERN FLAT-ROOF REAR EXTENSION (7.8 x 4.0m, 3.08m parapet — clears Bed 2 S window by 0.48m + blends w/ flat garage!)
+      // Features TWO large architectural 3D pyramid glass roof lanterns / skylight domes (2.55 x 2.10m each)!
+      const anth = pal.trim;
+      // Exterior side walls matching chosen cladding palette
+      m.box(3.52, 0.0, 22.40, 3.66, 2.86, 26.58, pal.cladTex, pal.cladCol, { ts:[0.75,0.75], noTop:true });
+      m.box(11.34, 0.0, 22.40, 11.48, 2.86, 26.58, pal.cladTex, pal.cladCol, { ts:[0.75,0.75], noTop:true });
+      // Crisp projecting anthracite parapet fascia / canopy ring (Y = 2.74..3.12, 0.22m rear canopy overhang!)
+      m.box(3.46, 2.74, 22.38, 11.54, 3.12, 22.62, 'solid', anth); // North trim against house
+      m.box(3.46, 2.74, 26.46, 11.54, 3.12, 26.82, 'solid', anth); // South projecting canopy fascia!
+      m.box(3.46, 2.74, 22.40, 3.66, 3.12, 26.82, 'solid', anth);  // West parapet edge
+      m.box(11.34, 2.74, 22.40, 11.54, 3.12, 26.82, 'solid', anth); // East parapet edge
+      // Recessed warm LED soffit strip under the projecting 0.22m rear bi-fold canopy!
+      m.box(3.85, 2.71, 26.64, 11.15, 2.745, 26.71, 'solid', '#fef08a', { unlit: moodMode==='day' ? 0.0 : 0.95 });
+
+      // Warm-deck flat roof EPDM membrane (Y = 3.02) WITH TWO REAL CUTOUTS around the skylight kerbs!
+      const rfF = rf.flat;
+      m.poly([[3.60,22.45],[11.40,22.45],[11.40,23.38],[3.60,23.38]], 3.02, 'felt', rfF, [0.5,0.5]);
+      m.poly([[3.60,25.42],[11.40,25.42],[11.40,26.68],[3.60,26.68]], 3.02, 'felt', rfF, [0.5,0.5]);
+      m.poly([[3.60,23.38],[4.32,23.38],[4.32,25.42],[3.60,25.42]], 3.02, 'felt', rfF, [0.5,0.5]);
+      m.poly([[6.83,23.38],[8.17,23.38],[8.17,25.42],[6.83,25.42]], 3.02, 'felt', rfF, [0.5,0.5]);
+      m.poly([[10.68,23.38],[11.40,23.38],[11.40,25.42],[10.68,25.42]], 3.02, 'felt', rfF, [0.5,0.5]);
+
+      // TWO ARCHITECTURAL PYRAMID GLASS ROOF LANTERNS / SKYLIGHT DOMES (2.55 x 2.10m each!)
+      const lGlassCol = moodMode === 'twilight' ? '#fde68a' : (moodMode === 'golden' ? '#fed7aa' : '#93c5fd');
+      const lGlass = m.get('solid', [1,1], lGlassCol, moodMode==='twilight' ? 0.42 : 0.36, 0.94, moodMode==='twilight' ? 0.55 : 0.0);
+      const lBar = m.get('solid', [1,1], anth, 1, 0.35, 0);
+      for (const [x0, x1] of [[4.30, 6.85], [8.15, 10.70]]) {
+        const z0 = 23.35, z1 = 25.45, yK = 3.22, yApex = 3.74;
+        const rx0 = x0 + 0.72, rx1 = x1 - 0.72, zm = (z0 + z1) * 0.5;
+        // Raised anthracite aluminium kerb upstand (hollow 4 sides so you see straight through into the room!)
+        m.box(x0, 3.00, z0, x1, yK, z0+0.08, 'solid', anth);
+        m.box(x0, 3.00, z1-0.08, x1, yK, z1, 'solid', anth);
+        m.box(x0, 3.00, z0, x0+0.08, yK, z1, 'solid', anth);
+        m.box(x1-0.08, 3.00, z0, x1, yK, z1, 'solid', anth);
+        // 4 sloped glass faces forming the sleek hipped roof lantern!
+        m.quad(lGlass, [x0+0.04,yK,z0+0.04],[x1-0.04,yK,z0+0.04],[rx1,yApex,zm],[rx0,yApex,zm], 1, 1); // North slope
+        m.quad(lGlass, [x1-0.04,yK,z1-0.04],[x0+0.04,yK,z1-0.04],[rx0,yApex,zm],[rx1,yApex,zm], 1, 1); // South slope
+        m.tri(lGlass,  [x0+0.04,yK,z1-0.04],[x0+0.04,yK,z0+0.04],[rx0,yApex,zm], [0,0],[1,0],[0.5,1]); // West hip
+        m.tri(lGlass,  [x1-0.04,yK,z0+0.04],[x1-0.04,yK,z1-0.04],[rx1,yApex,zm], [0,0],[1,0],[0.5,1]); // East hip
+        // Crisp anthracite ridge bar + 4 corner hip mullions + center glazing bar!
+        m.box(rx0-0.03, yApex-0.03, zm-0.035, rx1+0.03, yApex+0.04, zm+0.035, 'solid', anth);
+        const rib = (p0, p1) => {
+          const w = 0.035;
+          m.quad(lBar, [p0[0]-w,p0[1]+0.01,p0[2]], [p0[0]+w,p0[1]+0.01,p0[2]], [p1[0]+w,p1[1]+0.02,p1[2]], [p1[0]-w,p1[1]+0.02,p1[2]], 1, 1);
+        };
+        rib([x0+0.04,yK,z0+0.04], [rx0,yApex,zm]);
+        rib([x0+0.04,yK,z1-0.04], [rx0,yApex,zm]);
+        rib([x1-0.04,yK,z0+0.04], [rx1,yApex,zm]);
+        rib([x1-0.04,yK,z1-0.04], [rx1,yApex,zm]);
+        rib([(x0+x1)*0.5, yK, z0+0.04], [(x0+x1)*0.5, yApex, zm]);
+        rib([(x0+x1)*0.5, yK, z1-0.04], [(x0+x1)*0.5, yApex, zm]);
+      }
+
+      // Rear Downpipes + Full-Width 7.3m Anthracite Bi-Fold Doors + Flanking Up/Down Architectural Sconces
+      m.box(3.45, 0.04, 26.50, 3.53, 2.78, 26.58, 'solid', anth);
+      m.box(11.47, 0.04, 26.50, 11.55, 2.78, 26.58, 'solid', anth);
+      m.box(3.54, 2.42, 26.46, 11.46, 2.76, 26.64, 'solid', anth);
+      m.box(3.54, 0.0, 26.46, 3.78, 2.46, 26.64, 'solid', anth);
+      m.box(11.22, 0.0, 26.46, 11.46, 2.46, 26.64, 'solid', anth);
+      m.box(3.78, 0.0, 26.48, 11.22, 0.13, 26.64, 'solid', anth);
+      m.sconce(3.66, 1.72, 26.64, 'S');
+      m.sconce(11.34, 1.72, 26.64, 'S');
+      const biGlass = moodMode === 'twilight' ? '#fde68a' : '#bae6fd';
+      m.box(3.78, 0.13, 26.42, 4.78, 2.42, 26.49, 'solid', anth);
+      m.box(3.84, 0.21, 26.41, 4.72, 2.34, 26.50, 'solid', biGlass, { alpha: moodMode==='twilight'?0.28:0.34, shiny:0.88 });
+      m.box(10.22, 0.13, 26.42, 11.22, 2.42, 26.49, 'solid', anth);
+      m.box(10.28, 0.21, 26.41, 11.16, 2.34, 26.50, 'solid', biGlass, { alpha: moodMode==='twilight'?0.28:0.34, shiny:0.88 });
     }
 
     function buildVaultedExtensionShell(m, pal, rf) {
@@ -1230,8 +1354,10 @@
       const pal = FINISHES[finishMode];
       const rf = ROOFS[roofMode];
       const hasVault = (scenario !== 'now');
+      const isFlatExt = (scenario === 'flat');
+      const hasPitchedVault = (scenario === 'vault' || scenario === 'nogar');
       const showGar = (scenario !== 'nogar');
-      const blendGar = (scenario === 'vault');
+      const blendGar = (scenario === 'vault' || scenario === 'flat');
       const showGardenRm = (scenario !== 'now');
 
       // 1. ROSEWOOD CLOSE CUL-DE-SAC ROAD & PAVEMENT (NORTH)
@@ -1367,7 +1493,8 @@
         m.box(11.44, 0.04, 12.16, 11.52, 2.70, 12.24, 'solid', pal.trim);
 
         m.win('N', 12.00, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
-        if (!hasVault) m.win('S', 22.60, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
+        // Bed 2 South gable window stays 100% open & unobstructed in As-Is AND Flat-Roof Skylight modes!
+        if (!hasPitchedVault) m.win('S', 22.60, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
 
         // Full-width West box dormer + central East bathroom dormer
         m.box(3.75, 3.10, 12.60, 7.15, 5.22, 21.95, pal.dormTex, pal.dormCol, { ts:[0.62,0.62], noTop:true });
@@ -1382,11 +1509,12 @@
         m.poly([[8.82,16.06],[11.25,16.06],[11.25,18.64],[8.82,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
         m.win('E', 11.20, 16.65, 17.95, 3.92, 4.82, 2, null, pal.frame);
 
-        if (solarOn) addSolarAndBattery(m, hasVault, showGar);
+        if (solarOn) addSolarAndBattery(m, hasPitchedVault, showGar);
 
         if (hasVault) {
-          buildVaultedExtensionShell(m, pal, rf);
-          buildOpenPlanInterior(m, true);
+          if (isFlatExt) buildFlatExtensionShell(m, pal, rf);
+          else buildVaultedExtensionShell(m, pal, rf);
+          buildOpenPlanInterior(m, true, isFlatExt);
         }
       } else if (cutawayMode === 2) {
         // 3D GROUND FLOOR DOLLHOUSE — 100% MATCHED TO VERIFIED #4 / #15 / #17 ROSEWOOD CLOSE ORIENTATION & ROOMS!
@@ -1576,7 +1704,10 @@
         m.box(10.50, yF, 17.42, 11.08, yF+0.42, 17.90, 'solid', '#ffffff', { indoor:1 }); // WC bowl under East dormer win
         m.box(10.82, yF+0.42, 17.42, 11.12, yF+0.84, 17.90, 'solid', '#ffffff', { indoor:1 }); // WC cistern
         m.box(9.42, yF, 18.08, 10.02, yF+0.82, 18.48, 'solid', '#ffffff', { shiny:0.4, indoor:1 }); // Vanity Wash Basin
-        if (hasVault) buildVaultedExtensionShell(m, pal, rf);
+        if (hasVault) {
+          if (isFlatExt) buildFlatExtensionShell(m, pal, rf);
+          else buildVaultedExtensionShell(m, pal, rf);
+        }
       }
 
       return m.compile();
@@ -1653,6 +1784,13 @@
           lbl([2.1,2.9,22.8],'Blended Garage','Cedar clad + patio doors','#f59e0b');
           lbl([2.5,2.7,32.9],'Cedar Garden Rm','3.6×2.8m (10 m²)','#22c55e');
           lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','Still bigger than Furzeland!','#22c55e');
+        } else if (scenario==='flat') {
+          lbl([7.5,4.1,24.4],'Twin Pyramid Skylight Lanterns','Saves ~£18k–£25k · PD eligible!','#15803d');
+          lbl([7.5,4.8,22.4],'Bed 2 Window Clear!','Flat roof clears sill by 0.5m','#0284c7');
+          lbl([7.5,1.2,27.0],'7.3m Bi-Fold Doors','Canopy LED soffit + patio','#0ea5e9');
+          lbl([2.1,2.9,22.8],'Seamless Flat Garage','Matches 3.1m parapet line','#f59e0b');
+          lbl([2.5,2.7,32.9],'Cedar Garden Rm','3.6×2.8m (10 m²)','#22c55e');
+          lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','Flat ext. + garden room','#22c55e');
         } else if (scenario==='nogar') {
           lbl([7.5,5.9,26.4],'Vaulted Triangle (5.73m peak)','Same 39.6° pitch as main roof','#a855f7');
           lbl([2.8,2.8,32.9],'Larger Garden Rm','4.2×3.0m (12.6 m²)','#22c55e');
@@ -2010,9 +2148,17 @@
           o += cadDoor('V', 6.8, 4.70, 0.76, 1, 1);  // Hall <-> Utility door
           o += cadDoor('V', 7.45, 6.08, 0.66, 1, 1); // Inner Lobby <-> WC door
           o += cadDoor('H', 7.4, 6.02, 0.78, 1, 1);  // Hall -> Open-Plan Vaulted Hub doorway!
-          // Vaulted Extension Ridge + Old Rear Wall + 7.3m Bi-Folds + Garage Doors
+          // Extension Roof Overlay (2× Skylight Lanterns if Flat-Roof mode, OR purple Vaulted Ridge line!)
           o+=`<line x1="${X(2.9)}" y1="${Y(10.6)}" x2="${X(10.7)}" y2="${Y(10.6)}" stroke="${sCol}" stroke-dasharray="4,3" stroke-width="1.3"/>`;
-          o+=`<line x1="${X(6.8)}" y1="${Y(10.6)}" x2="${X(6.8)}" y2="${Y(14.6)}" stroke="#7c3aed" stroke-dasharray="5,3" stroke-width="1.6"/>`;
+          if (scenario==='flat') {
+            for (const [sx0, sx1] of [[3.60, 6.15], [7.45, 10.00]]) {
+              o+=`<rect x="${X(sx0)}" y="${Y(11.55)}" width="${S(sx1-sx0)}" height="${S(2.10)}" fill="none" stroke="#0284c7" stroke-dasharray="4,3" stroke-width="1.3"/>`;
+              o+=`<line x1="${X(sx0)}" y1="${Y(11.55)}" x2="${X(sx1)}" y2="${Y(13.65)}" stroke="#0284c7" stroke-opacity="0.45" stroke-width="0.9"/>`;
+              o+=`<line x1="${X(sx1)}" y1="${Y(11.55)}" x2="${X(sx0)}" y2="${Y(13.65)}" stroke="#0284c7" stroke-opacity="0.45" stroke-width="0.9"/>`;
+            }
+          } else {
+            o+=`<line x1="${X(6.8)}" y1="${Y(10.6)}" x2="${X(6.8)}" y2="${Y(14.6)}" stroke="#7c3aed" stroke-dasharray="5,3" stroke-width="1.6"/>`;
+          }
           o+=`<line x1="${X(3.15)}" y1="${Y(14.6)}" x2="${X(10.45)}" y2="${Y(14.6)}" stroke="${win}" stroke-width="4.4"/>`;
           o+=`<line x1="${X(0.55)}" y1="${Y(14.2)}" x2="${X(2.40)}" y2="${Y(14.2)}" stroke="${win}" stroke-width="3.6"/>`;
           o+=`<text x="${X(6.8)}" y="${Y(15.12)}" text-anchor="middle" fill="${win}" font-size="9.8" font-weight="700">↓ 7.3m Bi-Fold Doors → South Lawn (~99 m²)</text>`;
@@ -2057,7 +2203,7 @@
       const useShort = (fpView==='both' || window.innerWidth < 540);
       for (const r of getFpRooms().filter(x=>x.floor===floor)) {
         const dim = fpMetric ? r.dimM : r.dimFt;
-        o+=`<text x="${X(r.lx)}" y="${parseFloat(Y(r.ly))-4.5}" text-anchor="middle" fill="${tM}" font-size="10.5" font-weight="700" pointer-events="none">${(r.id==='hub'&&useShort)?'Vaulted Kitchen/Living':(useShort?r.short:r.name)}</text>`;
+        o+=`<text x="${X(r.lx)}" y="${parseFloat(Y(r.ly))-4.5}" text-anchor="middle" fill="${tM}" font-size="10.5" font-weight="700" pointer-events="none">${(r.id==='hub'&&useShort)?(scenario==='flat'?'Skylight Kitchen/Living':'Vaulted Kitchen/Living'):(useShort?r.short:r.name)}</text>`;
         o+=`<text x="${X(r.lx)}" y="${parseFloat(Y(r.ly))+8.5}" text-anchor="middle" fill="${tD}" font-size="9.6" pointer-events="none">${dim}</text>`;
       }
       return o+'</g>';
