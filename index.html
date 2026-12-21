@@ -1139,15 +1139,29 @@
       const bed = (cx,y,cz,w,l,dir,fCol,dCol) => {
         const ax=(dir==='E'||dir==='W'), sx=ax?l:w, sz=ax?w:l;
         const x0=cx-sx*0.5, x1=cx+sx*0.5, z0=cz-sz*0.5, z1=cz+sz*0.5;
-        box(x0,y,z0,x1,y+0.32,z1,'wood',fCol,{indoor:1});
-        box(x0+0.04,y+0.32,z0+0.04,x1-0.04,y+0.50,z1-0.04,'fabric','#f8fafc',{ts:[1.8,1.8], indoor:1});
-        box(x0+0.03,y+0.36,z0+0.03,x1-0.03,y+0.55,z1-0.03,'fabric',dCol,{ts:[1.8,1.8], indoor:1});
-        if(dir==='E') { box(x1-0.07,y,z0,x1,y+0.96,z1,'wood',fCol,{indoor:1}); box(x1-0.44,y+0.54,z0+0.16,x1-0.12,y+0.67,z1-0.16,'fabric','#ffffff',{indoor:1}); }
-        if(dir==='W') { box(x0,y,z0,x0+0.07,y+0.96,z1,'wood',fCol,{indoor:1}); box(x0+0.12,y+0.54,z0+0.16,x0+0.44,y+0.67,z1-0.16,'fabric','#ffffff',{indoor:1}); }
+        // Recessed dark plinth legs + sculpted timber/upholstered frame
+        box(x0+0.06,y,z0+0.06,x1-0.06,y+0.06,z1-0.06,'solid','#1e2530',{indoor:1});
+        box(x0,y+0.06,z0,x1,y+0.30,z1,'wood',fCol,{indoor:1});
+        // Crisp white mattress + plump layered duvet + textured end throw
+        box(x0+0.04,y+0.30,z0+0.04,x1-0.04,y+0.48,z1-0.04,'fabric','#f8fafc',{ts:[1.8,1.8], indoor:1});
+        if (dir==='E') {
+          box(x0+0.02,y+0.34,z0+0.02,x1-0.42,y+0.53,z1-0.02,'fabric',dCol,{ts:[1.6,1.6], indoor:1});
+          box(x0+0.01,y+0.36,z0+0.01,x0+0.46,y+0.55,z1-0.01,'fabric','#64748b',{ts:[2,2], indoor:1});
+          box(x1-0.08,y+0.06,z0-0.02,x1,y+1.04,z1+0.02,'wood',fCol,{indoor:1});
+          const mw = (z1-z0)*0.5;
+          box(x1-0.42,y+0.48,z0+0.10,x1-0.11,y+0.64,z0+mw-0.04,'fabric','#ffffff',{ts:[2,2], indoor:1});
+          if (w > 1.1) box(x1-0.42,y+0.48,z0+mw+0.04,x1-0.11,y+0.64,z1-0.10,'fabric','#ffffff',{ts:[2,2], indoor:1});
+        } else if (dir==='W') {
+          box(x0+0.42,y+0.34,z0+0.02,x1-0.02,y+0.53,z1-0.02,'fabric',dCol,{ts:[1.6,1.6], indoor:1});
+          box(x1-0.46,y+0.36,z0+0.01,x1-0.01,y+0.55,z1-0.01,'fabric','#64748b',{ts:[2,2], indoor:1});
+          box(x0,y+0.06,z0-0.02,x0+0.08,y+1.04,z1+0.02,'wood',fCol,{indoor:1});
+          const mw = (z1-z0)*0.5;
+          box(x0+0.11,y+0.48,z0+0.10,x0+0.42,y+0.64,z0+mw-0.04,'fabric','#ffffff',{ts:[2,2], indoor:1});
+          if (w > 1.1) box(x0+0.11,y+0.48,z0+mw+0.04,x0+0.42,y+0.64,z1-0.10,'fabric','#ffffff',{ts:[2,2], indoor:1});
+        }
       };
       const doorLeaf = (axis, fixed, aHinge, y0, len=0.74, yH=1.45, side=1, col='#d8c5a8') => {
-        // Real open interior/exterior door leaf in 3D cutaway views so every doorway reads unmistakably!
-        const th = 0.04;
+        const th = 0.042;
         if (axis==='X') {
           const xA = side>0 ? fixed : fixed - len, xB = side>0 ? fixed + len : fixed;
           box(xA, y0, aHinge-th*0.5, xB, yH, aHinge+th*0.5, 'wood', col, { indoor:1 });
@@ -1156,17 +1170,32 @@
           box(aHinge-th*0.5, y0, zA, aHinge+th*0.5, yH, zB, 'wood', col, { indoor:1 });
         }
       };
-      const stairFlight = (x0, z0, z1, y0, y1, steps=13) => {
+      const stairFlight = (x0, z0, z1, y0, y1, steps=13, withRail=false) => {
         // Real open-tread oak staircase climbing West (x0) -> East (x0 + 2.55m) aligning 1:1 between Ground Floor & 1st Floor!
         const run = 2.55, tw = run / steps, rise = (y1 - y0) / steps;
         for (let i = 0; i < steps; i++) {
           const sx0 = x0 + i * tw, sy = y0 + (i + 0.5) * rise;
-          box(sx0, sy, z0 + 0.04, sx0 + tw + 0.03, sy + 0.05, z1 - 0.04, 'wood', '#b87436', { indoor:1 });
+          box(sx0, sy, z0 + 0.04, sx0 + tw + 0.035, sy + 0.052, z1 - 0.04, 'wood', '#b87436', { indoor:1 });
+          if (withRail && i % 2 === 0) {
+            const spX = sx0 + tw * 0.5;
+            box(spX-0.014, sy+0.05, z0+0.045, spX+0.014, sy+0.92, z0+0.075, 'solid', '#1e2530', { indoor:1 });
+          }
         }
-        // Angled oak stringers on North & South sides
+        // Angled oak stringers on North & South sides (+ sloped oak handrail & wall handrail when full-height!)
         const bStr = get('wood', [0.8, 0.8], '#7c4820', 1, 0, 0, 1);
         for (const sz of [z0 + 0.03, z1 - 0.03]) {
-          quad(bStr, [x0,y0,sz], [x0+run,y1-0.08,sz], [x0+run,y1+0.12,sz], [x0,y0+0.20,sz], 2.6, 0.25);
+          quad(bStr, [x0,y0,sz], [x0+run,y1-0.08,sz], [x0+run,y1+0.10,sz], [x0,y0+0.18,sz], 2.6, 0.25);
+        }
+        if (withRail) {
+          // Bottom & top oak newel posts + angled North handrail + wall-mounted South handrail
+          box(x0-0.03, y0, z0+0.02, x0+0.05, y0+1.02, z0+0.10, 'wood', '#7c4820', { indoor:1 });
+          box(x0+run-0.04, y1-0.18, z0+0.02, x0+run+0.04, y1+0.96, z0+0.10, 'wood', '#7c4820', { indoor:1 });
+          for (const rz of [z0 + 0.04, z0 + 0.08]) {
+            quad(bStr, [x0,y0+0.92,rz], [x0+run,y1+0.88,rz], [x0+run,y1+0.94,rz], [x0,y0+0.98,rz], 2.6, 0.08);
+          }
+          box(x0, y0+0.92, z0+0.04, x0+0.04, y0+0.98, z0+0.08, 'wood', '#7c4820', { indoor:1 });
+          // South wall-mounted handrail
+          quad(bStr, [x0+0.10,y0+0.90,z1-0.05], [x0+run,y1+0.86,z1-0.05], [x0+run,y1+0.91,z1-0.05], [x0+0.10,y0+0.95,z1-0.05], 2.5, 0.06);
         }
       };
       const compile = () => {
@@ -1196,10 +1225,15 @@
       m.box(7.55, yF, 18.86, 11.28, yF + 0.88, 19.48, 'solid', cab, { indoor:1 });
       m.box(7.53, yF + 0.88, 18.84, 11.30, yF + 0.93, 19.50, 'solid', '#f8fafc', { shiny:0.42, indoor:1 }); // Quartz worktop
       m.box(9.26, yF + 0.93, 18.84, 11.28, yF + 1.50, 18.88, 'solid', '#f1f5f9', { shiny:0.35, indoor:1 }); // Quartz splashback N
-      // Tall integrated fridge/larder/double-oven towers on North-West corner of kitchen
-      m.box(7.55, yF, 18.86, 9.25, yF + 2.22, 19.50, 'solid', '#2b3444', { indoor:1 });
+      // Tall integrated fridge/larder/double-oven towers on North-West corner of kitchen (X=7.62..9.25 clears Hall door casing!)
+      m.box(7.62, yF, 18.86, 9.25, isFullHeight ? 2.52 : (yF + 2.22), 19.50, 'solid', '#2b3444', { indoor:1 });
       m.box(8.12, yF + 0.78, 19.48, 8.68, yF + 1.48, 19.53, 'solid', '#0f172a', { shiny:0.85, indoor:1 }); // Black double ovens
       for (const hx of [7.88, 8.95]) m.box(hx, yF + 0.98, 19.50, hx + 0.022, yF + 1.42, 19.53, 'solid', '#d4a147', { shiny:0.85, indoor:1 });
+      if (isFullHeight) {
+        // Upper wall cabinets & under-cabinet warm LED strip along North back run (X=9.26..11.28)
+        m.box(9.26, yF + 1.50, 18.86, 11.28, 2.52, 19.24, 'solid', '#e8e4dc', { indoor:1 });
+        m.box(9.30, yF + 1.48, 18.92, 11.20, yF + 1.50, 19.20, 'solid', '#fef08a', { unlit:0.9, indoor:1 });
+      }
       // East wall base cabinets + worktop + quartz splashback
       m.box(10.68, yF, 19.48, 11.28, yF + 0.88, 22.40, 'solid', cab, { indoor:1 });
       m.box(10.66, yF + 0.88, 19.48, 11.30, yF + 0.93, 22.42, 'solid', '#f8fafc', { shiny:0.42, indoor:1 });
@@ -1207,8 +1241,9 @@
       // Induction hob + stainless extractor above East run
       m.box(10.76, yF + 0.93, 20.60, 11.22, yF + 0.95, 21.40, 'solid', '#0f172a', { shiny:0.88, indoor:1 });
       if (isFullHeight) {
-        m.box(10.68, yF + 1.50, 19.48, 11.28, yF + 2.16, 20.38, 'solid', '#e8e4dc', { indoor:1 }); // Sleek upper units
+        m.box(10.68, yF + 1.50, 19.24, 11.28, 2.52, 20.38, 'solid', '#e8e4dc', { indoor:1 }); // Sleek upper units to ceiling
         m.box(10.76, yF + 1.58, 20.55, 11.28, yF + 1.68, 21.45, 'solid', '#cbd5e1', { shiny:0.55, indoor:1 }); // Extractor canopy
+        m.box(10.96, yF + 1.68, 20.84, 11.28, 2.52, 21.16, 'solid', '#cbd5e1', { shiny:0.45, indoor:1 }); // Extractor flue to ceiling
         m.box(10.78, yF + 1.48, 19.54, 11.24, yF + 1.50, 20.34, 'solid', '#fef08a', { unlit:0.9, indoor:1 });
       }
 
@@ -1261,27 +1296,42 @@
         m.box(3.91, yF + 0.36, 23.70, 3.94, yF + 0.50, 24.90, 'solid', '#f97316', { unlit:0.95, indoor:1 }); // Glowing amber flames!
         m.box(3.92, yF + 0.35, 23.78, 3.95, yF + 0.41, 24.82, 'solid', '#fde047', { unlit:0.95, indoor:1 }); // Bright fire core
       }
-      // Ceiling structure inside the Rear Extension (Z=22.54..26.56):
+      // Ceiling & Seamless Interior Side Walls inside the Rear Extension (Z=22.38..26.56):
       //   'vault' = 5.62m Cathedral Vaulted | 'flat' = 2.72m Flat w/ 2× Open Skylight Light-Wells | 'two' = 2.52m Flat Plastered Ceiling under Vaulted Master Suite!
       if (isFullHeight) {
-        m.box(3.66, 2.40, 22.28, 11.34, 2.60, 22.58, 'solid', '#f8fafc', { indoor:1 });
-        m.box(3.62, yF, 22.54, 3.74, isFlat ? 2.74 : 2.52, 26.54, 'solid', '#f5f2ec', { indoor:1 });
-        m.box(11.26, yF, 22.54, 11.38, isFlat ? 2.74 : 2.52, 26.54, 'solid', '#f5f2ec', { indoor:1 });
+        // Plastered structural RSJ knock-through beam + pier nibs at Z=22.34..22.56 + continuous side plaster & white skirting!
+        m.box(3.66, 2.38, 22.34, 11.34, 2.54, 22.56, 'solid', '#f8fafc', { indoor:1 });
+        m.box(3.66, yF, 22.34, 3.75, 2.40, 22.56, 'solid', '#f5f2eb', { indoor:1 });
+        m.box(11.25, yF, 22.34, 11.34, 2.40, 22.56, 'solid', '#f5f2eb', { indoor:1 });
+        // Continuous smooth interior plaster + crisp 10cm white skirting board from Z=19.20 all the way to Z=26.48!
+        m.box(3.62, yF, 19.20, 3.72, 2.52, 22.38, 'solid', '#f5f2eb', { indoor:1 });
+        m.box(11.28, yF, 18.84, 11.38, 2.52, 22.38, 'solid', '#f5f2eb', { indoor:1 });
+        m.box(3.62, yF, 22.52, 3.72, isFlat ? 2.74 : 2.52, 26.48, 'solid', '#f5f2eb', { indoor:1 });
+        m.box(11.28, yF, 22.52, 11.38, isFlat ? 2.74 : 2.52, 26.48, 'solid', '#f5f2eb', { indoor:1 });
+        m.box(3.71, yF, 19.24, 3.735, yF+0.10, 26.46, 'solid', '#ffffff', { indoor:1 });   // West skirting
+        m.box(11.265, yF, 22.40, 11.29, yF+0.10, 26.46, 'solid', '#ffffff', { indoor:1 }); // East dining skirting
+        // Realistic concertina-folded anthracite bi-fold door leaves parked cleanly at X=4.78 & X=10.22!
+        for (const [fx, dir] of [[4.82, 1], [10.18, -1]]) {
+          for (let p = 0; p < 3; p++) {
+            const px = fx + dir * (p * 0.065);
+            m.box(px-0.025, 0.13, 26.46, px+0.025, 2.38, 27.18, 'solid', '#1e2530');
+            m.box(px-0.015, 0.22, 26.53, px+0.015, 2.29, 27.11, 'solid', '#bae6fd', { alpha:0.28, shiny:0.88 });
+          }
+        }
         const bc = m.get('solid', [1,1], '#f8fafc', 1, 0, 0, 1);
         if (isTwo) {
-          // Crisp 2.52m plastered ceiling supporting the 1st-floor Vaulted Master Bedroom directly overhead!
+          // Crisp 2.52m plastered ceiling supporting the 1st-floor Vaulted Master Bedroom directly overhead (zero gap at Z=22.40..26.56)!
           const yC = 2.52;
-          m.quad(bc, [3.68,yC,22.54],[3.68,yC,26.56],[11.32,yC,26.56],[11.32,yC,22.54], 1, 1);
+          m.quad(bc, [3.68,yC,22.40],[3.68,yC,26.56],[11.32,yC,26.56],[11.32,yC,22.40], 1, 1);
           for (const dx of [4.65, 7.50, 10.35]) {
-            for (const dz of [23.35, 25.25]) {
+            for (const dz of [21.0, 23.35, 25.25]) {
               m.box(dx-0.06, yC-0.015, dz-0.06, dx+0.06, yC+0.01, dz+0.06, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
             }
           }
-          // Recessed warm LED architectural curtain pelmet strip running full-width along the 7.3m bi-fold head!
           m.box(3.92, yC-0.03, 26.24, 11.08, yC-0.005, 26.32, 'solid', '#fef08a', { unlit: moodMode==='day' ? 0.35 : 0.96, indoor:1 });
         } else if (isFlat) {
-          // Flat 2.72m plastered ceiling WITH TWO REAL OPEN SKYLIGHT WELL CUTOUTS!
-          // Lantern 1 (West over Sofa): X=4.35..6.80, Z=23.40..25.40 | Lantern 2 (East over Dining): X=8.20..10.65, Z=23.40..25.40
+          // Plastered vertical coffer riser sealing the step from main ceiling (2.52m) up to flat skylight ceiling (2.72m)!
+          m.box(3.66, 2.50, 22.48, 11.34, 2.74, 22.58, 'solid', '#f8fafc', { indoor:1 });
           const yC = 2.72, yTop = 3.22;
           // North strip (22.54..23.40), South strip (25.40..26.56), West/Center/East bridges around the 2 open wells!
           m.quad(bc, [3.68,yC,22.54],[3.68,yC,23.40],[11.32,yC,23.40],[11.32,yC,22.54], 1, 1);
@@ -1401,10 +1451,10 @@
     function buildVaultedExtensionShell(m, pal, rf) {
       // Separate full-width triangular vaulted extension matching the main house's exact 39.6° pitch!
       const anth = pal.trim;
-      // Hollow shadow-gap perimeter collar ring (left pier, right pier, top header — 100% OPEN walkway inside!)
-      m.box(3.52, 0.0, 22.38, 3.68, 2.54, 22.62, 'solid', anth);
-      m.box(11.32, 0.0, 22.38, 11.48, 2.54, 22.62, 'solid', anth);
-      m.box(3.52, 2.38, 22.38, 11.48, 2.56, 22.62, 'solid', anth);
+      // Hollow shadow-gap perimeter collar ring (strictly outside inner plaster portal so zero dark bar cuts across white ceiling!)
+      m.box(3.50, 0.0, 22.38, 3.64, 2.58, 22.62, 'solid', anth);
+      m.box(11.36, 0.0, 22.38, 11.50, 2.58, 22.62, 'solid', anth);
+      m.box(3.50, 2.54, 22.38, 11.50, 2.66, 22.62, 'solid', anth);
       // Separate pitched gable roof with skipSouth=true so the entire South triangular apex is pure glass!
       m.gableZ(3.50, 22.54, 11.50, 26.66, 2.50, 5.73, rf.extTex, rf.ext, pal.wallTex, pal.wallCol, anth, true);
       // Anthracite eaves gutters & rear downpipes on vaulted extension
@@ -1457,39 +1507,43 @@
     }
 
     function buildTwoStoreyMasterInterior(m, isFullHeight) {
-      // SOARING VAULTED MASTER SUITE ABOVE THE REAR EXTENSION (X=3.68..11.32, Z=22.40..26.56, floor Y=2.76, peak Y=5.77!)
-      const yF = 2.76;
-      const yIn = x => 2.76 + 0.784 * (3.84 - Math.abs(x - 7.50)); // Exact inner vaulted roof plane matching 39.6° pitch!
-      // Wide-plank European oak floor + plush woven oatmeal bouclé area rug under the King bed
-      m.poly([[3.66,22.40],[11.34,22.40],[11.34,26.54],[3.66,26.54]], yF, 'oakFloor', '#ffffff', [0.65,0.65], 1, 0, 1);
+      // SOARING VAULTED MASTER SUITE ABOVE THE REAR EXTENSION (X=3.68..11.32, Z=22.40..26.56, FLUSH floor Y=2.725 matching 1st Floor!)
+      const yF = 2.725;
+      // Structural floor deck (Y=2.52..2.725) + seamless wide-plank European oak floor + plush woven bouclé area rug
+      m.box(3.64, 2.52, 22.38, 11.36, yF - 0.003, 26.54, 'solid', '#f8fafc', { indoor:1 });
+      m.poly([[3.66,22.38],[11.34,22.38],[11.34,26.54],[3.66,26.54]], yF, 'oakFloor', '#ffffff', [0.65,0.65], 1, 0, 1);
       m.poly([[5.35,22.80],[8.45,22.80],[8.45,25.25],[5.35,25.25]], yF + 0.012, 'fabric', '#e2dbd0', [1.4,1.4], 1, 0, 1);
 
-      // Sleek minimalist low eaves bench / storage skirting tucked along the extreme low edges (stops cleanly at glass!)
-      m.box(3.68, yF, 22.45, 4.38, yF + 0.42, 26.38, 'solid', '#ede9e0', { indoor:1 });
-      m.box(3.68, yF + 0.42, 22.45, 4.42, yF + 0.46, 26.40, 'wood', '#c28a52', { indoor:1 });
-      m.box(10.62, yF, 22.45, 11.32, yF + 0.42, 26.38, 'solid', '#ede9e0', { indoor:1 });
-      m.box(10.58, yF + 0.42, 22.45, 11.32, yF + 0.46, 26.40, 'wood', '#c28a52', { indoor:1 });
+      // Sleek minimalist low eaves built-in storage drawers & oak bench tops tucked along the extreme low edges
+      m.box(3.68, yF, 22.45, 4.38, yF + 0.44, 26.42, 'solid', '#ede9e0', { indoor:1 });
+      m.box(3.68, yF + 0.44, 22.45, 4.42, yF + 0.48, 26.44, 'wood', '#c28a52', { indoor:1 });
+      m.box(10.62, yF, 22.45, 11.32, yF + 0.44, 26.42, 'solid', '#ede9e0', { indoor:1 });
+      m.box(10.58, yF + 0.44, 22.45, 11.32, yF + 0.48, 26.44, 'wood', '#c28a52', { indoor:1 });
+      for (const dz of [23.1, 24.3, 25.5]) {
+        m.box(4.38, yF+0.06, dz-0.42, 4.40, yF+0.40, dz+0.42, 'solid', '#f8fafc', { indoor:1 });
+        m.box(10.60, yF+0.06, dz-0.42, 10.62, yF+0.40, dz+0.42, 'solid', '#f8fafc', { indoor:1 });
+      }
 
       // Statement Upholstered King-Size Bed (X=6.05..7.65, Z=22.64..24.68) facing STRAIGHT SOUTH out the triangular windows!
       const bx0 = 6.05, bx1 = 7.65, bz0 = 22.64, bz1 = 24.68;
       if (isFullHeight) {
-        // Warm vertical oak fluted acoustic feature panel behind headboard
-        m.box(5.45, yF, 22.48, 8.12, yF + 1.92, 22.56, 'cedar', '#ffffff', { ts:[1.2,1.2], indoor:1 });
+        m.box(5.45, yF, 22.48, 8.08, yF + 1.98, 22.55, 'cedar', '#ffffff', { ts:[1.2,1.2], indoor:1 });
+        m.box(3.68, yF, 22.47, 5.45, yF + 0.10, 22.50, 'solid', '#ffffff', { indoor:1 });
+        m.box(8.98, yF, 22.47, 10.62, yF + 0.10, 22.50, 'solid', '#ffffff', { indoor:1 });
       }
-      m.box(bx0, yF, bz0, bx1, yF + 0.30, bz1, 'fabric', '#525b68', { ts:[1.8,1.8], indoor:1 }); // Upholstered bed base
-      m.box(bx0 - 0.08, yF, bz0 - 0.08, bx1 + 0.08, yF + 1.08, bz0 + 0.08, 'fabric', '#d8d1c5', { ts:[1.6,1.6], indoor:1 }); // Soft oatmeal headboard
-      m.box(bx0 + 0.04, yF + 0.30, bz0 + 0.08, bx1 - 0.04, yF + 0.50, bz1 - 0.04, 'fabric', '#f8fafc', { ts:[1.8,1.8], indoor:1 }); // Crisp white mattress
-      m.box(bx0 + 0.02, yF + 0.36, bz0 + 0.46, bx1 - 0.02, yF + 0.56, bz1 - 0.02, 'fabric', '#ece7de', { ts:[1.8,1.8], indoor:1 }); // Plush cream duvet
-      m.box(bx0 + 0.01, yF + 0.39, bz1 - 0.58, bx1 - 0.01, yF + 0.58, bz1 - 0.06, 'fabric', '#b56e4d', { ts:[1.8,1.8], indoor:1 }); // Folded terracotta throw
-      // Crisp layered pillows + accent cushions
+      m.box(bx0, yF, bz0, bx1, yF + 0.30, bz1, 'fabric', '#525b68', { ts:[1.8,1.8], indoor:1 });
+      m.box(bx0 - 0.08, yF, bz0 - 0.08, bx1 + 0.08, yF + 1.08, bz0 + 0.08, 'fabric', '#d8d1c5', { ts:[1.6,1.6], indoor:1 });
+      m.box(bx0 + 0.04, yF + 0.30, bz0 + 0.08, bx1 - 0.04, yF + 0.50, bz1 - 0.04, 'fabric', '#f8fafc', { ts:[1.8,1.8], indoor:1 });
+      m.box(bx0 + 0.02, yF + 0.36, bz0 + 0.46, bx1 - 0.02, yF + 0.56, bz1 - 0.02, 'fabric', '#ece7de', { ts:[1.8,1.8], indoor:1 });
+      m.box(bx0 + 0.01, yF + 0.39, bz1 - 0.58, bx1 - 0.01, yF + 0.58, bz1 - 0.06, 'fabric', '#b56e4d', { ts:[1.8,1.8], indoor:1 });
       m.box(bx0 + 0.14, yF + 0.50, bz0 + 0.12, bx0 + 0.76, yF + 0.70, bz0 + 0.48, 'fabric', '#ffffff', { ts:[2,2], indoor:1 });
       m.box(bx0 + 0.84, yF + 0.50, bz0 + 0.12, bx1 - 0.14, yF + 0.70, bz0 + 0.48, 'fabric', '#ffffff', { ts:[2,2], indoor:1 });
       m.box(bx0 + 0.32, yF + 0.52, bz0 + 0.44, bx0 + 0.72, yF + 0.72, bz0 + 0.62, 'fabric', '#748a7e', { ts:[2,2], indoor:1 });
       m.box(bx0 + 0.88, yF + 0.52, bz0 + 0.44, bx1 - 0.32, yF + 0.72, bz0 + 0.62, 'fabric', '#c27852', { ts:[2,2], indoor:1 });
 
-      // Twin Floating Walnut Bedside Tables + Glowing Warm Amber Globe Lamps (shine out through triangular glass at Twilight!)
+      // Twin Floating Walnut Bedside Tables + Glowing Warm Amber Globe Lamps
       const lampUnlit = (moodMode === 'day') ? 0.50 : 0.98;
-      for (const [nx0, nx1] of [[5.48, 5.96], [7.72, 8.12]]) {
+      for (const [nx0, nx1] of [[5.48, 5.96], [7.72, 8.08]]) {
         m.box(nx0, yF + 0.24, 22.58, nx1, yF + 0.48, 22.98, 'wood', '#8c5a32', { shiny:0.2, indoor:1 });
         const lx = (nx0 + nx1) * 0.5;
         m.box(lx - 0.04, yF + 0.48, 22.74, lx + 0.04, yF + 0.56, 22.82, 'solid', '#d4a147', { shiny:0.8, indoor:1 });
@@ -1497,30 +1551,43 @@
       }
 
       // Sunny SE Corner Bouclé Reading Chair & Round Oak Side Table overlooking the garden!
-      m.box(9.05, yF, 24.95, 9.75, yF + 0.42, 25.65, 'fabric', '#ede7dd', { ts:[1.6,1.6], indoor:1 });
-      m.box(9.55, yF + 0.42, 24.95, 9.78, yF + 0.82, 25.65, 'fabric', '#e2dbd0', { ts:[1.6,1.6], indoor:1 });
-      m.box(9.18, yF + 0.42, 25.15, 9.52, yF + 0.68, 25.45, 'fabric', '#748a7e', { ts:[2,2], indoor:1 });
+      m.box(9.05, yF, 24.95, 9.78, yF + 0.42, 25.68, 'fabric', '#ede7dd', { ts:[1.6,1.6], indoor:1 });
+      m.box(9.58, yF + 0.42, 24.95, 9.80, yF + 0.82, 25.68, 'fabric', '#e2dbd0', { ts:[1.6,1.6], indoor:1 });
+      m.box(9.05, yF + 0.42, 24.95, 9.78, yF + 0.60, 25.12, 'fabric', '#e2dbd0', { ts:[1.6,1.6], indoor:1 });
+      m.box(9.05, yF + 0.42, 25.51, 9.78, yF + 0.60, 25.68, 'fabric', '#e2dbd0', { ts:[1.6,1.6], indoor:1 });
+      m.box(9.22, yF + 0.42, 25.16, 9.54, yF + 0.68, 25.46, 'fabric', '#748a7e', { ts:[2,2], indoor:1 });
       m.box(9.15, yF, 24.36, 9.58, yF + 0.52, 24.78, 'wood', '#ba7e42', { shiny:0.25, indoor:1 });
 
       if (isFullHeight) {
-        // North Bedroom Wall (Z=22.40..22.48) with full-height open doorway at X=8.15..8.92 back into Master Dressing!
-        m.wallGap('Z', 22.44, 0.10, 3.68, 11.32, yF, 4.82, [[8.15, 8.92]], 'solid', '#f5f2ec', 1);
-        const bw = m.get('solid', [1,1], '#f5f2ec', 1, 0, 0, 1);
-        m.tri(bw, [6.28, 4.82, 22.46], [8.72, 4.82, 22.46], [7.50, 5.77, 22.46], [0,0],[1,0],[0.5,1]);
+        // EXACT 100% SEAMLESS North Gable Partition Wall (Z=22.42) matching the 39.6° vaulted ceiling slopes to the millimetre (ZERO triangular gaps!)
+        const yV = x => 2.725 + 0.793 * (3.84 - Math.abs(x - 7.50));
+        const bw = m.get('solid', [1,1], '#f5f2eb', 1, 0, 0, 1);
+        const zN = 22.45;
+        // Left of doorway (X=3.66..7.50 -> peak -> X=8.15), Header above doorway (X=8.15..8.92, Y=4.84..yV), Right of doorway (X=8.92..11.34)!
+        m.tri(bw, [3.66,yF,zN],[7.50,yF,zN],[7.50,yV(7.50),zN], [0,0],[1,0],[1,1]);
+        m.quad(bw, [7.50,yF,zN],[8.15,yF,zN],[8.15,yV(8.15),zN],[7.50,yV(7.50),zN], 1, 1);
+        m.quad(bw, [8.15,4.84,zN],[8.92,4.84,zN],[8.92,yV(8.92),zN],[8.15,yV(8.15),zN], 1, 1);
+        m.tri(bw, [8.92,yF,zN],[11.34,yF,zN],[8.92,yV(8.92),zN], [0,0],[1,0],[0,1]);
+        // Crisp white architrave doorframe + open shaker door leaf on Master Suite entrance (X=8.15..8.92)!
+        m.box(8.11, yF, 22.34, 8.16, 4.86, 22.49, 'solid', '#ffffff', { indoor:1 });
+        m.box(8.91, yF, 22.34, 8.96, 4.86, 22.49, 'solid', '#ffffff', { indoor:1 });
+        m.box(8.11, 4.81, 22.34, 8.96, 4.87, 22.49, 'solid', '#ffffff', { indoor:1 });
+        m.box(8.88, yF+0.01, 22.48, 8.93, 4.80, 23.20, 'solid', '#f8fafc', { indoor:1 }); // Open Master door leaf
+        m.box(8.85, yF+1.00, 23.08, 8.96, yF+1.04, 23.14, 'solid', '#d4a147', { shiny:0.85, indoor:1 }); // Brass lever handle!
+
         // Smooth crisp white vaulted cathedral bedroom ceiling slopes matching the exact 39.6° pitched roof!
         const bc = m.get('solid', [1,1], '#f8fafc', 1, 0, 0, 1);
-        m.quad(bc, [3.66,2.76,22.42], [3.66,2.76,26.56], [7.50,5.77,26.56], [7.50,5.77,22.42], 1, 1);
-        m.quad(bc, [7.50,5.77,22.42], [7.50,5.77,26.56], [11.34,2.76,26.56], [11.34,2.76,22.42], 1, 1);
-        // Dramatic Exposed Warm-Oak Ridge Beam & 2 Architectural Collar-Beam Trusses (slim structural oak ties high in apex!)
-        m.box(7.43, 5.62, 22.44, 7.57, 5.77, 26.56, 'wood', '#b45309', { indoor:1 });
+        m.quad(bc, [3.66,yF,22.40], [3.66,yF,26.56], [7.50,5.77,26.56], [7.50,5.77,22.40], 1, 1);
+        m.quad(bc, [7.50,5.77,22.40], [7.50,5.77,26.56], [11.34,yF,26.56], [11.34,yF,22.40], 1, 1);
+        // Dramatic Exposed Warm-Oak Ridge Beam & 2 Architectural Collar-Beam Trusses (starts cleanly inside Z=22.52!)
+        m.box(7.43, 5.62, 22.52, 7.57, 5.77, 26.56, 'wood', '#b45309', { indoor:1 });
         for (const tz of [23.95, 25.45]) {
           m.box(6.42, 4.94, tz - 0.055, 8.58, 5.05, tz + 0.055, 'wood', '#b45309', { indoor:1 });
           m.box(7.44, 5.05, tz - 0.045, 7.56, 5.64, tz + 0.045, 'wood', '#b45309', { indoor:1 });
           m.box(7.41, 4.92, tz - 0.068, 7.59, 5.08, tz + 0.068, 'solid', '#1e293b', { indoor:1 });
-          // Soft architectural uplight LED strip along the top of each oak collar beam!
           m.box(6.55, 5.05, tz - 0.02, 8.45, 5.075, tz + 0.02, 'solid', '#fef08a', { unlit: moodMode==='day' ? 0.25 : 0.95, indoor:1 });
         }
-        // Flush interior Velux windows inset on both W & E pitched roof slopes
+        // Flush interior Velux windows w/ crisp white plastered reveals on both W & E pitched roof slopes
         const vel = m.get('solid', [1,1], moodMode==='twilight' ? '#3b5280' : '#bae6fd', 0.92, 0.85, moodMode==='twilight' ? 0.2 : 0.45, 1);
         m.quad(vel, [4.95,3.78,23.95], [4.95,3.78,24.85], [6.05,4.64,24.85], [6.05,4.64,23.95], 1, 1);
         m.quad(vel, [8.95,4.64,23.95], [8.95,4.64,24.85], [10.05,3.78,24.85], [10.05,3.78,23.95], 1, 1);
@@ -1634,213 +1701,531 @@
     }
 
     function buildWalkableMainHouse(m, pal, rf, hasVault, isTwoStorey, hasPitchedVault) {
-      // FULL WALKABLE WHOLE-HOUSE 3D INTERIOR (Minecraft FPS Mode — cutawayMode === 3):
-      // Hollow exterior walls with real see-through windows & walk-through doors, 13-tread climbable oak stairs,
-      // open stairwell cutout in 1st-floor deck, hollow West & East dormers, and every room furnished at full ceiling height!
-      const yF = 0.12, yC1 = 2.52, yF2 = 2.72, yC2 = 5.04, cream = '#f4efe7';
+      // SEAMLESS ARCHITECTURAL WHOLE-HOUSE INTERIOR (Minecraft FPS Mode — cutawayMode === 3):
+      // True double-skin cavity exterior walls (exterior cladding outside, smooth warm plaster / bathroom porcelain tile + white skirting inside),
+      // deep white window sills & reveals, architrave door casings + hinged shaker doors w/ brass handles, sloped ceiling-hugging partitions (zero gaps!),
+      // real spindle staircase balustrade, and complete realistic furnishings in every single room!
+      const yF = 0.12, yC1 = 2.52, yF2 = 2.725, yDorm = 5.10, yBathC = 4.96, cream = '#f5f2eb', tileCol = '#e6eef4';
       const glCol = moodMode === 'twilight' ? '#fde68a' : '#bae6fd';
-      const hollowWall = (axis, fixed, th, a0, a1, yb, yt, ops, tex, col, frCol, ind=0) => {
-        const hs = th * 0.5, gaps = ops.map(o => [o[0], o[1]]);
-        m.wallGap(axis, fixed, th, a0, a1, yb, yt, gaps, tex, col, ind);
-        for (const [o0, o1, oy0, oy1, isDoor] of ops) {
+
+      // Continuous Ground-Floor structural sub-slab so zero floor cracks can ever appear under doorways!
+      m.box(3.58, 0.05, 12.20, 11.42, yF - 0.003, hasVault ? 26.56 : 22.42, 'solid', '#e5e0d5', { indoor:1 });
+
+      // Double-skin cavity exterior wall helper (outDir = -1 for North/West, +1 for South/East)
+      const cavityWall = (axis, fixed, outDir, a0, a1, yb, yt, ops, extTex, extCol, inTex='solid', inCol=cream, skirt=true) => {
+        const gaps = ops.map(o => [o[0], o[1]]);
+        const extMid = fixed + outDir * 0.045, inMid = fixed - outDir * 0.045;
+        m.wallGap(axis, extMid, 0.09, a0, a1, yb, yt, gaps, extTex, extCol, 0);
+        m.wallGap(axis, inMid,  0.09, a0, a1, yb, yt, gaps, inTex,  inCol,  1);
+        if (skirt) {
+          const skPos = fixed - outDir * 0.096;
+          m.wallGap(axis, skPos, 0.016, a0+0.06, a1-0.06, Math.max(yb, yF), Math.max(yb, yF)+0.10, gaps, 'solid', '#ffffff', 1);
+        }
+        const fA = Math.min(fixed - outDir*0.092, fixed + outDir*0.092), fB = Math.max(fixed - outDir*0.092, fixed + outDir*0.092);
+        for (const [o0, o1, oy0, oy1, isDoor, panes=2] of ops) {
           if (!isDoor && oy0 > yb + 0.02) {
-            if (axis === 'X') m.box(fixed-hs, yb, o0, fixed+hs, oy0, o1, tex, col, { indoor:ind });
-            else m.box(o0, yb, fixed-hs, o1, oy0, fixed+hs, tex, col, { indoor:ind });
+            if (axis==='X') {
+              m.box(extMid-0.045, yb, o0, extMid+0.045, oy0, o1, extTex, extCol);
+              m.box(inMid-0.045,  yb, o0, inMid+0.045,  oy0, o1, inTex,  inCol, { indoor:1 });
+              if (skirt) m.box(fixed-outDir*0.104, Math.max(yb,yF), o0, fixed-outDir*0.088, Math.max(yb,yF)+0.10, o1, 'solid', '#ffffff', { indoor:1 });
+            } else {
+              m.box(o0, yb, extMid-0.045, o1, oy0, extMid+0.045, extTex, extCol);
+              m.box(o0, yb, inMid-0.045,  o1, oy0, inMid+0.045,  inTex,  inCol, { indoor:1 });
+              if (skirt) m.box(o0, Math.max(yb,yF), fixed-outDir*0.104, o1, Math.max(yb,yF)+0.10, fixed-outDir*0.088, 'solid', '#ffffff', { indoor:1 });
+            }
           }
           if (oy1 < yt - 0.02) {
-            if (axis === 'X') m.box(fixed-hs, oy1, o0, fixed+hs, yt, o1, tex, col, { indoor:ind });
-            else m.box(o0, oy1, fixed-hs, o1, yt, fixed+hs, tex, col, { indoor:ind });
+            if (axis==='X') {
+              m.box(extMid-0.045, oy1, o0, extMid+0.045, yt, o1, extTex, extCol);
+              m.box(inMid-0.045,  oy1, o0, inMid+0.045,  yt, o1, inTex,  inCol, { indoor:1 });
+            } else {
+              m.box(o0, oy1, extMid-0.045, o1, yt, extMid+0.045, extTex, extCol);
+              m.box(o0, oy1, inMid-0.045,  o1, yt, inMid+0.045,  inTex,  inCol, { indoor:1 });
+            }
           }
-          // Crisp frame perimeter + see-through window glass (doorways stay 100% open to walk right through!)
-          if (axis === 'X') {
-            m.box(fixed-hs-0.02, oy0, o0, fixed+hs+0.02, oy1, o0+0.05, 'solid', frCol);
-            m.box(fixed-hs-0.02, oy0, o1-0.05, fixed+hs+0.02, oy1, o1, 'solid', frCol);
-            m.box(fixed-hs-0.02, oy1-0.05, o0, fixed+hs+0.02, oy1, o1, 'solid', frCol);
+          // Plastered white window/door reveals + projecting internal white sill + multi-pane casement mullions!
+          const fr = isDoor ? '#ffffff' : pal.frame;
+          if (axis==='X') {
+            m.box(fA, oy0, o0, fB, oy1, o0+0.04, 'solid', '#ffffff', { indoor:1 });
+            m.box(fA, oy0, o1-0.04, fB, oy1, o1, 'solid', '#ffffff', { indoor:1 });
+            m.box(fA, oy1-0.04, o0, fB, oy1, o1, 'solid', '#ffffff', { indoor:1 });
             if (!isDoor) {
-              m.box(fixed-hs-0.02, oy0, o0, fixed+hs+0.02, oy0+0.05, o1, 'solid', frCol);
-              m.box(fixed-0.015, oy0+0.05, o0+0.05, fixed+0.015, oy1-0.05, o1-0.05, 'solid', glCol, { alpha:0.28, shiny:0.88 });
+              const sA = outDir < 0 ? fA : fA - 0.035, sB = outDir < 0 ? fB + 0.035 : fB;
+              m.box(sA, oy0-0.02, o0-0.03, sB, oy0+0.025, o1+0.03, 'solid', '#ffffff', { indoor:1 });
+              const st = (o1 - o0) / panes;
+              for (let i=0; i<=panes; i++) m.box(fixed-0.03, oy0+0.02, o0+i*st-0.022, fixed+0.03, oy1-0.02, o0+i*st+0.022, 'solid', fr);
+              m.box(fixed-0.03, oy0+0.02, o0, fixed+0.03, oy0+0.055, o1, 'solid', fr);
+              m.box(fixed-0.03, oy1-0.055, o0, fixed+0.03, oy1-0.02, o1, 'solid', fr);
+              m.box(fixed-0.012, oy0+0.04, o0+0.03, fixed+0.012, oy1-0.04, o1-0.03, 'solid', glCol, { alpha:0.24, shiny:0.90 });
             }
           } else {
-            m.box(o0, oy0, fixed-hs-0.02, o0+0.05, oy1, fixed+hs+0.02, 'solid', frCol);
-            m.box(o1-0.05, oy0, fixed-hs-0.02, o1, oy1, fixed+hs+0.02, 'solid', frCol);
-            m.box(o0, oy1-0.05, fixed-hs-0.02, o1, oy1, fixed+hs+0.02, 'solid', frCol);
+            m.box(o0, oy0, fA, o0+0.04, oy1, fB, 'solid', '#ffffff', { indoor:1 });
+            m.box(o1-0.04, oy0, fA, o1, oy1, fB, 'solid', '#ffffff', { indoor:1 });
+            m.box(o0, oy1-0.04, fA, o1, oy1, fB, 'solid', '#ffffff', { indoor:1 });
             if (!isDoor) {
-              m.box(o0, oy0, fixed-hs-0.02, o1, oy0+0.05, fixed+hs+0.02, 'solid', frCol);
-              m.box(o0+0.05, oy0+0.05, fixed-0.015, o1-0.05, oy1-0.05, fixed+0.015, 'solid', glCol, { alpha:0.28, shiny:0.88 });
+              const sA = outDir < 0 ? fA : fA - 0.035, sB = outDir < 0 ? fB + 0.035 : fB;
+              m.box(o0-0.03, oy0-0.02, sA, o1+0.03, oy0+0.025, sB, 'solid', '#ffffff', { indoor:1 });
+              const st = (o1 - o0) / panes;
+              for (let i=0; i<=panes; i++) m.box(o0+i*st-0.022, oy0+0.02, fixed-0.03, o0+i*st+0.022, oy1-0.02, fixed+0.03, 'solid', fr);
+              m.box(o0, oy0+0.02, fixed-0.03, o1, oy0+0.055, fixed+0.03, 'solid', fr);
+              m.box(o0, oy1-0.055, fixed-0.03, o1, oy1-0.02, fixed+0.03, 'solid', fr);
+              m.box(o0+0.03, oy0+0.04, fixed-0.012, o1-0.03, oy1-0.04, fixed+0.012, 'solid', glCol, { alpha:0.24, shiny:0.90 });
             }
           }
         }
       };
-      const partWall = (axis, fixed, th, a0, a1, yb, yt, gaps, col=cream, dH=2.12) => {
+
+      // Internal Partition Wall with crisp white skirting on BOTH faces, moulded architrave door casings, threshold strips & open shaker doors!
+      const partWall = (axis, fixed, th, a0, a1, yb, yt, doors=[], col=cream, dH=2.10, skirt=true) => {
+        const gaps = doors.map(d => [d[0], d[1]]);
         m.wallGap(axis, fixed, th, a0, a1, yb, yt, gaps, 'solid', col, 1);
         const hs = th * 0.5, ly = Math.min(yt, yb + dH);
-        if (yt > ly + 0.02) {
-          for (const [g0, g1] of gaps) {
-            if (axis === 'X') m.box(fixed-hs, ly, g0, fixed+hs, yt, g1, 'solid', col, { indoor:1 });
+        if (skirt) {
+          m.wallGap(axis, fixed - hs - 0.008, 0.016, a0+0.02, a1-0.02, yb, yb+0.095, gaps, 'solid', '#ffffff', 1);
+          m.wallGap(axis, fixed + hs + 0.008, 0.016, a0+0.02, a1-0.02, yb, yb+0.095, gaps, 'solid', '#ffffff', 1);
+        }
+        for (const [g0, g1, hingeEnd=0, swingDir=1, leafCol='#f8fafc'] of doors) {
+          if (yt > ly + 0.01) {
+            if (axis==='X') m.box(fixed-hs, ly, g0, fixed+hs, yt, g1, 'solid', col, { indoor:1 });
             else m.box(g0, ly, fixed-hs, g1, yt, fixed+hs, 'solid', col, { indoor:1 });
+          }
+          if (swingDir === 0) {
+            // Cased open archway (no door leaf, crisp white architrave lining!)
+            if (axis==='X') {
+              m.box(fixed-hs-0.018, yb, g0-0.04, fixed+hs+0.018, ly, g0+0.02, 'solid', '#ffffff', { indoor:1 });
+              m.box(fixed-hs-0.018, yb, g1-0.02, fixed+hs+0.018, ly, g1+0.04, 'solid', '#ffffff', { indoor:1 });
+              m.box(fixed-hs-0.018, ly-0.03, g0-0.04, fixed+hs+0.018, ly+0.04, g1+0.04, 'solid', '#ffffff', { indoor:1 });
+            } else {
+              m.box(g0-0.04, yb, fixed-hs-0.018, g0+0.02, ly, fixed+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+              m.box(g1-0.02, yb, fixed-hs-0.018, g1+0.04, ly, fixed+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+              m.box(g0-0.04, ly-0.03, fixed-hs-0.018, g1+0.04, ly+0.04, fixed+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            }
+            continue;
+          }
+          // Moulded white architrave casing + oak floor threshold + open shaker door leaf w/ brass lever handle!
+          const len = Math.min(0.74, (g1 - g0) - 0.04);
+          const hPos = hingeEnd ? (g1 - 0.03) : (g0 + 0.03);
+          if (axis==='X') {
+            m.box(fixed-hs-0.018, yb, g0-0.045, fixed+hs+0.018, ly+0.04, g0+0.02, 'solid', '#ffffff', { indoor:1 });
+            m.box(fixed-hs-0.018, yb, g1-0.02, fixed+hs+0.018, ly+0.04, g1+0.045, 'solid', '#ffffff', { indoor:1 });
+            m.box(fixed-hs-0.018, ly-0.02, g0-0.045, fixed+hs+0.018, ly+0.045, g1+0.045, 'solid', '#ffffff', { indoor:1 });
+            m.box(fixed-hs, yb, g0, fixed+hs, yb+0.014, g1, 'wood', '#b8824c', { indoor:1 });
+            const xA = swingDir > 0 ? fixed + hs : fixed - hs - len, xB = swingDir > 0 ? fixed + hs + len : fixed - hs;
+            m.box(xA, yb+0.015, hPos-0.022, xB, ly-0.02, hPos+0.022, 'solid', leafCol, { indoor:1 });
+            const hx = swingDir > 0 ? xB - 0.09 : xA + 0.06;
+            m.box(hx, yb+0.98, hPos-0.045, hx+0.03, yb+1.02, hPos+0.045, 'solid', '#d4a147', { shiny:0.85, indoor:1 });
+          } else {
+            m.box(g0-0.045, yb, fixed-hs-0.018, g0+0.02, ly+0.04, fixed+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            m.box(g1-0.02, yb, fixed-hs-0.018, g1+0.045, ly+0.04, fixed+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            m.box(g0-0.045, ly-0.02, fixed-hs-0.018, g1+0.045, ly+0.045, fixed+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            m.box(g0, yb, fixed-hs, g1, yb+0.014, fixed+hs, 'wood', '#b8824c', { indoor:1 });
+            const zA = swingDir > 0 ? fixed + hs : fixed - hs - len, zB = swingDir > 0 ? fixed + hs + len : fixed - hs;
+            m.box(hPos-0.022, yb+0.015, zA, hPos+0.022, ly-0.02, zB, 'solid', leafCol, { indoor:1 });
+            const hz = swingDir > 0 ? zB - 0.09 : zA + 0.06;
+            m.box(hPos-0.045, yb+0.98, hz, hPos+0.045, yb+1.02, hz+0.03, 'solid', '#d4a147', { shiny:0.85, indoor:1 });
           }
         }
       };
 
-      // --- A. GROUND FLOOR HOLLOW EXTERIOR SHELL (Z=12.20..22.40) ---
-      hollowWall('Z', 12.22, 0.16, 3.52, 11.48, 0.0, 2.72, [[4.25,6.85,0.88,2.08,false],[8.25,10.45,0.92,2.08,false]], pal.wallTex, pal.wallCol, pal.frame, 0);
-      hollowWall('X', 3.60, 0.16, 12.20, 22.40, 0.0, 2.72, [[17.20,18.14,0.12,2.20,true]], pal.wallTex, pal.wallCol, pal.frame, 0);
-      const eOps = [[15.36,16.24,0.12,2.18,true],[16.65,18.25,0.98,2.04,false]];
-      if (!hasVault) eOps.push([19.05,19.70,1.35,2.04,false]);
-      hollowWall('X', 11.40, 0.16, 12.20, 22.40, 0.0, 2.72, eOps, pal.wallTex, pal.wallCol, pal.frame, 0);
-      if (!hasVault) {
-        hollowWall('Z', 22.40, 0.16, 3.52, 11.48, 0.0, 2.72, [[4.45,6.65,0.92,2.08,false],[8.25,10.35,0.92,2.08,false]], pal.wallTex, pal.wallCol, pal.frame, 0);
-      }
+      // Radiator helper under windows
+      const rad = (axis, pos, a0, a1, y0) => {
+        if (axis==='Z') m.box(a0, y0+0.08, pos-0.035, a1, y0+0.68, pos+0.035, 'solid', '#f8fafc', { shiny:0.3, indoor:1 });
+        else m.box(pos-0.035, y0+0.08, a0, pos+0.035, y0+0.68, a1, 'solid', '#f8fafc', { shiny:0.3, indoor:1 });
+      };
 
-      // --- B. GROUND FLOOR ROOMS, STAIRS & FURNISHINGS (Y=0.12..2.52) ---
-      m.poly([[3.66,12.28],[7.50,12.28],[7.50,17.00],[3.66,17.00]], yF, 'carpet', '#e6dfd3', [1.1,1.1], 1, 0, 1); // Front Lounge
-      m.poly([[7.50,12.28],[11.34,12.28],[11.34,15.20],[7.50,15.20]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Front Dining / Study
-      m.poly([[3.66,17.00],[7.50,17.00],[7.50,19.20],[3.66,19.20]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Entrance Hall
-      m.poly([[7.50,18.80],[8.15,18.80],[8.15,19.95],[7.50,19.95]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Inner Lobby
-      // Front Lounge nib wall, glazed Hall screen, chimney breast, oak fireplace & sofas
-      partWall('X', 7.50, 0.12, 12.28, 15.20, yF, yC1, [[13.45,15.05]], cream, 2.22);
-      partWall('Z', 17.00, 0.10, 3.68, 7.50, yF, yC1, [[3.95,4.78]], cream, 2.12);
-      m.box(4.82, yF+0.55, 16.95, 7.38, yF+2.10, 17.05, 'solid', '#bae6fd', { alpha:0.30, shiny:0.85, indoor:1 });
-      m.box(3.68, yF, 14.00, 4.04, yC1, 15.35, 'solid', '#e8e2d8', { indoor:1 });
-      m.box(4.02, yF+0.08, 14.32, 4.10, yF+0.78, 15.02, 'wood', '#7c3f1d', { indoor:1 });
-      m.box(4.06, yF+0.14, 14.48, 4.12, yF+0.58, 14.86, 'solid', '#1e2530', { indoor:1 });
-      // Sculpted Front Lounge Sofas (3-seater facing fire + 2-seater under North window) + oak coffee table
-      m.box(5.78, yF, 13.85, 6.62, yF+0.40, 15.85, 'fabric', '#9c6255', { ts:[1.6,1.6], indoor:1 }); // 3-seat base
-      m.box(6.42, yF+0.40, 13.85, 6.65, yF+0.82, 15.85, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 }); // 3-seat backrest
-      m.box(5.78, yF+0.40, 13.85, 6.62, yF+0.62, 14.04, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 }); // Arm N
-      m.box(5.78, yF+0.40, 15.66, 6.62, yF+0.62, 15.85, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 }); // Arm S
-      m.box(6.22, yF+0.40, 14.22, 6.42, yF+0.68, 14.62, 'fabric', '#e8dfd2', { ts:[2,2], indoor:1 }); // Scatter cushion
-      m.box(6.22, yF+0.40, 15.12, 6.42, yF+0.68, 15.52, 'fabric', '#d4a373', { ts:[2,2], indoor:1 }); // Scatter cushion
-      m.box(4.55, yF, 12.55, 6.25, yF+0.40, 13.38, 'fabric', '#9c6255', { ts:[1.6,1.6], indoor:1 }); // 2-seat base
-      m.box(4.55, yF+0.40, 12.55, 6.25, yF+0.82, 12.76, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 }); // 2-seat backrest
-      m.box(4.55, yF+0.40, 12.55, 4.74, yF+0.62, 13.38, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 }); // Arm W
-      m.box(6.06, yF+0.40, 12.55, 6.25, yF+0.62, 13.38, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 }); // Arm E
-      m.box(4.78, yF, 14.25, 5.45, yF+0.38, 15.15, 'wood', '#a66d38', { indoor:1 });
-      // REAL WALKABLE 13-TREAD OPEN-TREAD OAK STAIRCASE climbing W -> E from Ground Floor (0.12) straight up to 1st Floor (2.72)!
-      m.stairFlight(4.05, 18.25, 19.15, yF, yF2, 13);
+      // --- A. GROUND FLOOR DOUBLE-SKIN EXTERIOR SHELL (Z=12.22..22.40) ---
+      cavityWall('Z', 12.22, -1, 3.52, 11.48, 0.0, 2.72, [[4.25,6.85,0.88,2.08,false,3],[8.25,10.45,0.92,2.08,false,2]], pal.wallTex, pal.wallCol);
+      cavityWall('X', 3.60,  -1, 12.22, 22.40, 0.0, 2.72, [[17.22,18.12,0.12,2.18,true,1]], pal.wallTex, pal.wallCol);
+      // Open half-glazed composite Front Door swung neatly against Lounge corner (Z=17.24) + coir welcome mat!
+      m.box(3.70, yF+0.015, 17.22, 4.46, 2.15, 17.265, 'solid', '#263040', { indoor:1 });
+      m.box(3.82, yF+0.92, 17.21, 4.34, 1.98, 17.275, 'solid', glCol, { alpha:0.35, shiny:0.88, indoor:1 });
+      m.poly([[3.72,17.28],[4.35,17.28],[4.35,18.08],[3.72,18.08]], yF+0.008, 'carpet', '#8c6d4f', [2,2], 1, 0, 1);
 
       if (hasVault) {
-        m.box(8.85, yF, 12.55, 10.45, yF+0.74, 13.25, 'wood', '#a66d38', { indoor:1 });
-        m.poly([[7.50,15.20],[11.34,15.20],[11.34,17.65],[7.50,17.65]], yF, 'porcelain', '#e2e8f0', [0.8,0.8], 1, 0, 1);
-        m.poly([[8.15,17.65],[11.34,17.65],[11.34,18.80],[8.15,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1);
-        partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, [[7.75,8.55]]);
-        partWall('X', 7.50, 0.12, 15.20, 18.80, yF, yC1, [[16.40,17.25],[17.85,18.62]]);
-        partWall('Z', 17.65, 0.12, 7.50, 11.32, yF, yC1, []);
-        partWall('X', 8.15, 0.10, 17.65, 18.80, yF, yC1, [[17.88,18.58]]);
-        partWall('Z', 18.80, 0.12, 7.50, 11.32, yF, yC1, []);
-        partWall('Z', 19.20, 0.12, 3.68, 7.50, yF, yC1, [[6.62,7.48]]); // Wide Hall -> Open-Plan Hub walk-through doorway!
-        m.box(10.68, yF, 16.35, 11.28, yF+0.88, 17.55, 'solid', '#475569', { indoor:1 });
-        m.box(10.72, yF, 17.92, 11.28, yF+0.42, 18.38, 'solid', '#ffffff', { indoor:1 });
-        m.box(11.00, yF+0.42, 17.92, 11.30, yF+0.82, 18.38, 'solid', '#ffffff', { indoor:1 });
-        m.box(9.65, yF, 17.75, 10.18, yF+0.80, 18.12, 'solid', '#f8fafc', { indoor:1 });
+        // Proposed East Wall: Utility Back Door (15.38..16.22), Utility Sink Win (16.46..17.46), Cloakroom WC Frosted Win (17.90..18.56) — zero partition overlap!
+        cavityWall('X', 11.40, 1, 12.22, 18.84, 0.0, 2.72, [[15.38,16.22,0.12,2.16,true,1],[16.46,17.46,1.00,2.04,false,2],[17.90,18.56,1.32,2.04,false,1]], pal.wallTex, pal.wallCol);
+        m.box(11.38, 0.0, 18.84, 11.49, 2.72, 22.40, pal.wallTex, pal.wallCol);
       } else {
-        m.poly([[7.50,15.20],[11.34,15.20],[11.34,18.80],[7.50,18.80]], yF, 'porcelain', '#e4e7ec', [0.85,0.85], 1, 0, 1);
-        m.poly([[8.15,18.80],[11.34,18.80],[11.34,19.95],[8.15,19.95]], yF, 'porcelain', '#cbd5e1', [0.85,0.85], 1, 0, 1);
-        m.poly([[3.66,19.20],[7.50,19.20],[7.50,22.34],[3.66,22.34]], yF, 'carpet', '#e2d9c8', [1.1,1.1], 1, 0, 1);
-        m.poly([[7.50,19.95],[11.34,19.95],[11.34,22.34],[7.50,22.34]], yF, 'carpet', '#d8e2dc', [1.1,1.1], 1, 0, 1);
-        partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, [[7.76,8.56]]);
-        partWall('X', 7.50, 0.12, 15.20, 18.80, yF, yC1, [[17.28,18.10]]);
-        partWall('Z', 18.80, 0.12, 7.50, 11.32, yF, yC1, [[7.50,8.14]]);
-        partWall('X', 8.15, 0.10, 18.80, 19.95, yF, yC1, [[19.04,19.74]]);
-        partWall('Z', 19.20, 0.12, 3.68, 7.50, yF, yC1, []);
-        partWall('X', 7.50, 0.12, 19.20, 22.32, yF, yC1, [[19.24,19.96]]);
-        partWall('Z', 19.95, 0.12, 7.50, 11.32, yF, yC1, [[7.54,8.28]]);
-        m.box(8.85, yF+0.72, 13.05, 10.35, yF+0.77, 14.15, 'wood', '#8c4c24', { indoor:1 });
+        // As-Is East Wall: Kitchen Back Door (15.38..16.22), Kitchen Sink Win (16.65..18.25), Compact WC Win (19.05..19.70)
+        cavityWall('X', 11.40, 1, 12.22, 22.40, 0.0, 2.72, [[15.38,16.22,0.12,2.16,true,1],[16.65,18.25,0.98,2.04,false,2],[19.05,19.70,1.32,2.04,false,1]], pal.wallTex, pal.wallCol);
+        cavityWall('Z', 22.40, 1, 3.52, 11.48, 0.0, 2.72, [[4.45,6.65,0.92,2.08,false,2],[8.25,10.35,0.92,2.08,false,2]], pal.wallTex, pal.wallCol);
+        rad('Z', 22.26, 4.75, 6.35, yF);
+        rad('Z', 22.26, 8.55, 10.05, yF);
+      }
+      rad('Z', 12.36, 4.65, 6.45, yF);
+      rad('Z', 12.36, 8.65, 10.05, yF);
+
+      // --- B. GROUND FLOOR ROOMS, STAIRS & COMPLETE FURNISHINGS (Y=0.12..2.52) ---
+      m.poly([[3.68,12.30],[7.50,12.30],[7.50,17.00],[3.68,17.00]], yF, 'carpet', '#e6dfd3', [1.1,1.1], 1, 0, 1); // Front Lounge
+      m.poly([[7.50,12.30],[11.32,12.30],[11.32,15.20],[7.50,15.20]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Front Dining / Study
+      m.poly([[3.68,17.00],[7.50,17.00],[7.50,19.16],[3.68,19.16]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Entrance Hall
+      m.poly([[7.50,18.80],[8.15,18.80],[8.15,19.95],[7.50,19.95]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Inner Lobby
+
+      // Front Lounge: Partial dividing nib wall + cased archway, Glazed Timber Hall Screen w/ mullions, Chimney Breast + Log Burner + Mirror + Rug + Sofas!
+      partWall('X', 7.50, 0.12, 12.30, 15.20, yF, yC1, [[13.45,15.05,0,0]], cream, 2.24);
+      partWall('Z', 17.00, 0.10, 3.68, 7.50, yF, yC1, [[3.95,4.78,0,-1,'#c89b6e']], cream, 2.10);
+      // Glazed timber partition screen between Hall & Lounge (oak frame + 3 vertical mullions + glass!)
+      m.box(4.84, yF+0.56, 16.94, 7.36, yF+0.62, 17.06, 'wood', '#9c6634', { indoor:1 });
+      m.box(4.84, yF+2.06, 16.94, 7.36, yF+2.12, 17.06, 'wood', '#9c6634', { indoor:1 });
+      for (const mx of [4.86, 5.48, 6.10, 6.72, 7.34]) m.box(mx-0.022, yF+0.58, 16.945, mx+0.022, yF+2.10, 17.055, 'wood', '#9c6634', { indoor:1 });
+      m.box(4.88, yF+0.62, 16.985, 7.32, yF+2.06, 17.015, 'solid', '#bae6fd', { alpha:0.26, shiny:0.88, indoor:1 });
+
+      // Plastered Chimney Breast + Recessed Slate Hearth + Wood-Burning Stove + Flue + Log Stack + Oak Mantel + Mirror!
+      m.box(3.68, yF, 13.95, 4.10, yC1, 15.40, 'solid', '#ebe5db', { indoor:1 });
+      m.box(4.08, yF, 14.22, 4.24, yF+0.06, 15.14, 'solid', '#262f3d', { shiny:0.35, indoor:1 });
+      m.box(3.92, yF+0.06, 14.34, 4.11, yF+0.80, 15.02, 'solid', '#1e2530', { indoor:1 });
+      m.box(3.98, yF+0.12, 14.48, 4.14, yF+0.54, 14.88, 'solid', '#111827', { indoor:1 });
+      m.box(4.04, yF+0.54, 14.63, 4.10, yF+0.80, 14.73, 'solid', '#111827', { indoor:1 }); // Stove flue pipe
+      m.box(4.12, yF+0.20, 14.55, 4.15, yF+0.42, 14.81, 'solid', '#f97316', { unlit:0.9, indoor:1 });
+      m.box(4.12, yF+0.19, 14.60, 4.155, yF+0.24, 14.76, 'wood', '#5c3418', { indoor:1 }); // Burning log base
+      m.box(4.06, yF+0.88, 14.14, 4.20, yF+0.96, 15.22, 'wood', '#7c431e', { indoor:1 });
+      m.box(4.10, yF+1.16, 14.30, 4.13, yF+1.82, 15.06, 'wood', '#8c5a32', { indoor:1 });
+      m.box(4.12, yF+1.21, 14.35, 4.14, yF+1.77, 15.01, 'solid', '#dbeafe', { shiny:0.95, indoor:1 });
+      // Subtle oak log alcove basket beside hearth
+      m.box(3.74, yF, 15.46, 4.02, yF+0.34, 15.80, 'solid', '#262f3d', { indoor:1 });
+      for (const lz of [15.53, 15.63, 15.73]) m.box(3.76, yF+0.34, lz-0.035, 3.98, yF+0.41, lz+0.035, 'wood', '#8c5a32', { indoor:1 });
+
+      // Lounge Rug, Sculpted Sofas, Oak Coffee Table & Corner Warm Floor Lamp
+      m.poly([[4.30,13.45],[6.45,13.45],[6.45,15.95],[4.30,15.95]], yF+0.01, 'fabric', '#dcd4c6', [1.4,1.4], 1, 0, 1);
+      m.box(5.78, yF, 13.85, 6.62, yF+0.40, 15.85, 'fabric', '#9c6255', { ts:[1.6,1.6], indoor:1 });
+      m.box(6.42, yF+0.40, 13.85, 6.65, yF+0.82, 15.85, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 });
+      m.box(5.78, yF+0.40, 13.85, 6.62, yF+0.62, 14.04, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 });
+      m.box(5.78, yF+0.40, 15.66, 6.62, yF+0.62, 15.85, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 });
+      m.box(6.22, yF+0.40, 14.22, 6.42, yF+0.68, 14.62, 'fabric', '#e8dfd2', { ts:[2,2], indoor:1 });
+      m.box(6.22, yF+0.40, 15.12, 6.42, yF+0.68, 15.52, 'fabric', '#d4a373', { ts:[2,2], indoor:1 });
+      m.box(4.55, yF, 12.55, 6.25, yF+0.40, 13.38, 'fabric', '#9c6255', { ts:[1.6,1.6], indoor:1 });
+      m.box(4.55, yF+0.40, 12.55, 6.25, yF+0.82, 12.76, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 });
+      m.box(4.55, yF+0.40, 12.55, 4.74, yF+0.62, 13.38, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 });
+      m.box(6.06, yF+0.40, 12.55, 6.25, yF+0.62, 13.38, 'fabric', '#875145', { ts:[1.6,1.6], indoor:1 });
+      m.box(4.78, yF, 14.25, 5.45, yF+0.38, 15.15, 'wood', '#a66d38', { shiny:0.2, indoor:1 });
+      m.box(3.92, yF, 12.62, 3.96, yF+1.38, 12.66, 'solid', '#1e2530', { indoor:1 }); // Floor lamp stem
+      m.box(3.80, yF+1.36, 12.50, 4.08, yF+1.62, 12.78, 'solid', '#fef3c7', { unlit:0.92, indoor:1 }); // Glowing lampshade
+
+      // Entrance Hall Console Table + Mirror tucked cleanly on solid West wall stub (clear of glazed screen!) + REAL WALKABLE 13-TREAD OAK STAIRCASE!
+      m.box(3.70, yF, 18.28, 3.98, yF+0.76, 19.00, 'wood', '#9c6634', { indoor:1 });
+      m.box(3.69, yF+1.02, 18.38, 3.72, yF+1.68, 18.90, 'wood', '#7c4e24', { indoor:1 });
+      m.box(3.71, yF+1.06, 18.42, 3.73, yF+1.64, 18.86, 'solid', '#dbeafe', { shiny:0.94, indoor:1 });
+      m.stairFlight(4.05, 18.26, 19.06, yF, yF2, 13, true);
+      // Continuous Full-Height Plastered Stairwell South Spine Wall (X=3.68..6.62, Z=19.14..19.24 — zero bleed-through!)
+      m.box(3.68, yF, 19.14, 6.62, yDorm, 19.24, 'solid', cream, { indoor:1 });
+
+      if (hasVault) {
+        // Front Study / Home Office: Desk, Monitor, Chair & Built-In East Bookcase
+        m.poly([[8.15,12.65],[10.65,12.65],[10.65,14.55],[8.15,14.55]], yF+0.01, 'fabric', '#e2ddd3', [1.4,1.4], 1, 0, 1);
+        m.box(8.55, yF+0.71, 12.48, 10.35, yF+0.76, 13.18, 'wood', '#a66d38', { shiny:0.2, indoor:1 });
+        m.box(8.60, yF, 12.52, 8.95, yF+0.71, 13.12, 'solid', '#334155', { indoor:1 });
+        m.box(10.22, yF, 12.52, 10.30, yF+0.71, 13.12, 'solid', '#334155', { indoor:1 });
+        m.box(9.18, yF+0.84, 12.66, 9.82, yF+1.22, 12.71, 'solid', '#0f172a', { shiny:0.85, indoor:1 }); // Ultrawide monitor
+        m.box(9.28, yF, 13.38, 9.72, yF+0.46, 13.78, 'fabric', '#475569', { indoor:1 }); // Office chair
+        m.box(9.28, yF+0.46, 13.72, 9.72, yF+0.92, 13.80, 'fabric', '#334155', { indoor:1 });
+        // Built-in East Oak Bookcase with recessed shelves & architectural books/boxes!
+        m.box(10.92, yF, 12.55, 11.31, yF+2.16, 14.75, 'wood', '#5c3b20', { indoor:1 }); // Recessed dark back
+        m.box(10.88, yF, 12.52, 11.31, yF+2.18, 12.60, 'wood', '#9c6838', { indoor:1 }); // Left upright
+        m.box(10.88, yF, 13.61, 11.31, yF+2.18, 13.68, 'wood', '#9c6838', { indoor:1 }); // Mid upright
+        m.box(10.88, yF, 14.70, 11.31, yF+2.18, 14.78, 'wood', '#9c6838', { indoor:1 }); // Right upright
+        for (const sy of [0.06, 0.56, 1.00, 1.44, 1.88, 2.15]) {
+          m.box(10.86, yF+sy, 12.52, 11.31, yF+sy+0.04, 14.78, 'wood', '#a8723e', { indoor:1 });
+        }
+        // Subtle styled book groups & neutral ceramics on shelves
+        const bk = [[12.68,0.60,'#3b4758',0.24],[12.82,1.04,'#c27852',0.22],[13.05,1.04,'#ebe5d8',0.26],[13.78,0.60,'#64748b',0.25],[14.08,1.48,'#748a7e',0.24],[13.15,1.48,'#334155',0.26],[14.22,1.04,'#d6cfc4',0.22]];
+        for (const [bz, by, bc, bh] of bk) m.box(10.90, yF+by, bz, 11.18, yF+by+bh, bz+0.26, 'solid', bc, { indoor:1 });
+
+        // Utility / Boot Room (Z=15.20..17.65) & Cloakroom WC (Z=17.65..18.80)
+        m.poly([[7.50,15.20],[11.32,15.20],[11.32,17.65],[7.50,17.65]], yF, 'porcelain', '#e2e8f0', [0.8,0.8], 1, 0, 1);
+        m.poly([[8.15,17.65],[11.32,17.65],[11.32,18.80],[8.15,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1);
+        partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, [[7.75,8.55,0,1]]);
+        partWall('X', 7.50,  0.12, 15.20, 18.80, yF, yC1, [[16.40,17.25,0,1],[17.85,18.62,0,0]]);
+        partWall('Z', 17.65, 0.12, 7.50, 11.32, yF, yC1, []);
+        partWall('X', 8.15,  0.10, 17.65, 18.80, yF, yC1, [[17.88,18.58,0,1]]);
+        partWall('Z', 18.80, 0.12, 7.50, 11.32, yF, yC1, [], cream, 2.10, false);
+        partWall('Z', 19.18, 0.12, 6.62, 7.50,  yF, yC1, [[6.64,7.48,1,1,'#c89b6e']]); // Hall -> Open-Plan Hub walk-through doorway!
+
+        // Utility Counters, Belfast Sink + Tap, Washer & Dryer w/ Portholes + Wall Cabinets!
+        m.box(10.66, yF, 16.32, 11.30, yF+0.88, 17.58, 'solid', '#475569', { indoor:1 });
+        m.box(10.64, yF+0.88, 16.30, 11.32, yF+0.93, 17.60, 'wood', '#b67d46', { indoor:1 });
+        m.box(10.74, yF+0.86, 16.72, 11.20, yF+0.95, 17.22, 'solid', '#ffffff', { shiny:0.5, indoor:1 }); // Belfast sink
+        m.box(9.20, yF, 17.00, 10.66, yF+0.88, 17.58, 'solid', '#f8fafc', { shiny:0.35, indoor:1 }); // Washer + Dryer
+        m.box(9.20, yF+0.88, 16.98, 10.68, yF+0.93, 17.60, 'wood', '#b67d46', { indoor:1 });
+        for (const wx of [9.56, 10.26]) m.box(wx-0.18, yF+0.26, 16.98, wx+0.18, yF+0.64, 17.02, 'solid', '#1e293b', { shiny:0.85, indoor:1 });
+        m.box(9.20, yF+1.45, 17.22, 10.64, yF+2.18, 17.58, 'solid', '#e8e4dc', { indoor:1 }); // Utility wall cupboards
+        // Cloakroom WC Suite + Vanity + Backlit Mirror
+        m.box(10.72, yF, 17.95, 11.28, yF+0.42, 18.40, 'solid', '#ffffff', { indoor:1 });
+        m.box(11.00, yF+0.42, 17.95, 11.30, yF+0.82, 18.40, 'solid', '#ffffff', { indoor:1 });
+        m.box(9.55, yF, 17.72, 10.15, yF+0.82, 18.10, 'wood', '#8c5a32', { indoor:1 });
+        m.box(9.58, yF+0.82, 17.75, 10.12, yF+0.88, 18.08, 'solid', '#ffffff', { shiny:0.5, indoor:1 });
+        m.box(9.62, yF+1.06, 17.71, 10.08, yF+1.66, 17.74, 'solid', '#dbeafe', { shiny:0.95, indoor:1 });
+      } else {
+        // As-Is: Front Dining Table + Mid-East U-Shaped Shaker Kitchen + Compact WC + Furnished GF Bed 3 & GF Bed 4!
+        m.box(8.65, yF+0.72, 13.00, 10.35, yF+0.78, 14.15, 'wood', '#8c4c24', { shiny:0.2, indoor:1 });
+        for (const [lx,lz] of [[8.75,13.10],[10.22,13.10],[8.75,14.02],[10.22,14.02]]) m.box(lx,yF,lz,lx+0.06,yF+0.72,lz+0.06,'wood','#5c2e14',{indoor:1});
+        m.poly([[7.50,15.20],[11.32,15.20],[11.32,18.80],[7.50,18.80]], yF, 'porcelain', '#e4e7ec', [0.85,0.85], 1, 0, 1);
+        m.poly([[8.15,18.80],[11.32,18.80],[11.32,19.95],[8.15,19.95]], yF, 'porcelain', '#cbd5e1', [0.85,0.85], 1, 0, 1);
+        m.poly([[3.68,19.20],[7.50,19.20],[7.50,22.32],[3.68,22.32]], yF, 'carpet', '#e2d9c8', [1.1,1.1], 1, 0, 1);
+        m.poly([[7.50,19.95],[11.32,19.95],[11.32,22.32],[7.50,22.32]], yF, 'carpet', '#d8e2dc', [1.1,1.1], 1, 0, 1);
+        partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, [[7.76,8.56,0,1]]);
+        partWall('X', 7.50,  0.12, 15.20, 18.80, yF, yC1, [[17.28,18.10,0,1]]);
+        partWall('Z', 18.80, 0.12, 7.50, 11.32, yF, yC1, [[7.50,8.14,0,0]]);
+        partWall('X', 8.15,  0.10, 18.80, 19.95, yF, yC1, [[19.04,19.74,0,1]]);
+        partWall('Z', 19.18, 0.12, 6.62, 7.50,  yF, yC1, []);
+        partWall('X', 7.50,  0.12, 19.20, 22.32, yF, yC1, [[19.24,19.96,1,-1]]);
+        partWall('Z', 19.95, 0.12, 7.50, 11.32, yF, yC1, [[7.54,8.28,1,1]]);
+        // U-Shaped Kitchen w/ Sink + Silver Tap, Hob, Extractor Flue, Shaker Wall Units w/ Handles & Fridge-Freezer!
         m.box(10.70, yF, 16.32, 11.30, yF+0.88, 18.72, 'solid', '#ebe5d8', { indoor:1 });
         m.box(10.68, yF+0.88, 16.30, 11.32, yF+0.92, 18.74, 'wood', '#a67646', { indoor:1 });
+        m.box(10.76, yF+0.91, 17.05, 11.20, yF+0.95, 17.92, 'solid', '#cbd5e1', { shiny:0.75, indoor:1 });
+        m.box(11.12, yF+0.95, 17.46, 11.16, yF+1.24, 17.50, 'solid', '#94a3b8', { shiny:0.88, indoor:1 }); // Sink mixer tap
+        m.box(11.00, yF+1.21, 17.46, 11.14, yF+1.24, 17.50, 'solid', '#94a3b8', { shiny:0.88, indoor:1 });
         m.box(8.35, yF, 18.14, 10.70, yF+0.88, 18.72, 'solid', '#ebe5d8', { indoor:1 });
         m.box(8.33, yF+0.88, 18.12, 10.72, yF+0.92, 18.74, 'wood', '#a67646', { indoor:1 });
+        m.box(9.10, yF+0.91, 18.18, 9.75, yF+0.94, 18.66, 'solid', '#1e2530', { shiny:0.85, indoor:1 });
+        m.box(9.08, yF+1.58, 18.22, 9.77, yF+1.68, 18.72, 'solid', '#cbd5e1', { shiny:0.55, indoor:1 });
+        m.box(9.28, yF+1.68, 18.50, 9.57, yC1, 18.72, 'solid', '#cbd5e1', { shiny:0.45, indoor:1 }); // Extractor flue to ceiling!
+        m.box(8.35, yF+1.48, 18.38, 9.02, yF+2.16, 18.72, 'solid', '#ebe5d8', { indoor:1 });
+        m.box(9.82, yF+1.48, 18.38, 10.70, yF+2.16, 18.72, 'solid', '#ebe5d8', { indoor:1 });
+        for (const cx of [8.68, 10.26]) m.box(cx-0.01, yF+1.52, 18.36, cx+0.01, yF+2.12, 18.38, 'solid', '#b9ae98', { indoor:1 }); // Cabinet door seam
+        for (const hx of [8.62, 8.74, 10.20, 10.32]) m.box(hx-0.01, yF+1.58, 18.34, hx+0.01, yF+1.72, 18.365, 'solid', '#334155', { indoor:1 });
+        for (const bx of [8.70, 9.45, 10.18]) m.box(bx-0.01, yF+0.10, 18.12, bx+0.01, yF+0.84, 18.14, 'solid', '#b9ae98', { indoor:1 });
         m.box(8.85, yF, 15.28, 10.35, yF+0.88, 15.86, 'solid', '#ebe5d8', { indoor:1 });
-        m.box(7.58, yF, 15.28, 8.20, yF+1.95, 15.92, 'solid', '#f8fafc', { shiny:0.4, indoor:1 });
+        m.box(8.83, yF+0.88, 15.26, 10.37, yF+0.92, 15.88, 'wood', '#a67646', { indoor:1 });
+        m.box(7.58, yF, 15.28, 8.20, yF+1.98, 15.92, 'solid', '#f8fafc', { shiny:0.4, indoor:1 });
         m.box(10.72, yF, 19.12, 11.28, yF+0.42, 19.58, 'solid', '#ffffff', { indoor:1 });
+        m.box(9.65, yF, 18.88, 10.18, yF+0.78, 19.24, 'solid', '#f8fafc', { indoor:1 });
         m.bed(4.78, yF, 20.85, 1.42, 1.98, 'W', '#6e361c', '#93c5fd');
+        m.box(6.75, yF, 21.65, 7.38, yF+2.05, 22.25, 'wood', '#8c5830', { indoor:1 });
         m.bed(9.95, yF, 21.15, 0.96, 1.92, 'E', '#6e361c', '#7dd3fc');
       }
 
-      // --- C. 1ST-FLOOR DECK SLAB (Y=2.52..2.72) WITH REAL OPEN STAIRWELL SHAFT (X=4.05..6.62, Z=18.25..19.15)! ---
-      m.box(3.64, yC1, 12.24, 11.36, yF2, 18.25, 'solid', '#f8fafc', { indoor:1 });
-      m.box(3.64, yC1, 19.15, 11.36, yF2, 22.40, 'solid', '#f8fafc', { indoor:1 });
-      m.box(3.64, yC1, 18.25, 4.05,  yF2, 19.15, 'solid', '#f8fafc', { indoor:1 });
-      m.box(6.62, yC1, 18.25, 11.36, yF2, 19.15, 'solid', '#f8fafc', { indoor:1 });
-      for (const [dx, dz] of [[5.5,14.6],[9.4,13.6],[5.6,17.6],[9.4,16.8]]) {
-        m.box(dx-0.07, yC1-0.015, dz-0.07, dx+0.07, yC1+0.005, dz+0.07, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
+      // --- C. 1ST-FLOOR DECK SLAB (Y=2.52..2.725) WITH OAK-TRIMMED OPEN STAIRWELL SHAFT (X=4.05..6.62, Z=18.25..19.15)! ---
+      m.box(3.64, yC1, 12.24, 11.36, yF2-0.003, 18.25, 'solid', '#f8fafc', { indoor:1 });
+      m.box(3.64, yC1, 19.15, 11.36, yF2-0.003, 22.40, 'solid', '#f8fafc', { indoor:1 });
+      m.box(3.64, yC1, 18.25, 4.05,  yF2-0.003, 19.15, 'solid', '#f8fafc', { indoor:1 });
+      m.box(6.62, yC1, 18.25, 11.36, yF2-0.003, 19.15, 'solid', '#f8fafc', { indoor:1 });
+      // Warm oak nosing trim framing the stairwell deck edge + GF ceiling downlights
+      m.box(4.03, yC1, 18.22, 6.64, yF2+0.015, 18.26, 'wood', '#8c5425', { indoor:1 });
+      m.box(6.60, yC1, 18.22, 6.65, yF2+0.015, 19.16, 'wood', '#8c5425', { indoor:1 });
+      for (const [dx, dz] of [[5.4,14.6],[9.4,13.6],[5.6,17.6],[9.4,16.4],[9.8,18.2]]) {
+        m.box(dx-0.06, yC1-0.015, dz-0.06, dx+0.06, yC1+0.005, dz+0.06, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
       }
 
-      // --- D. HOLLOW WEST BOX DORMER & HOLLOW CENTRAL EAST BATHROOM DORMER (Walkable Inside!) ---
-      hollowWall('X', 3.75, 0.14, 12.60, 21.95, 2.72, 5.22, [[13.40,15.65,3.82,4.92,false],[16.55,17.65,3.85,4.90,false],[18.65,21.05,3.82,4.92,false]], pal.dormTex, pal.dormCol, pal.frame, 0);
-      m.box(3.75, 2.72, 12.56, 7.15, 5.22, 12.70, pal.dormTex, pal.dormCol); // W Dormer North cheek
-      m.box(3.75, 2.72, 21.88, 7.15, 5.22, 22.02, pal.dormTex, pal.dormCol); // W Dormer South cheek
-      m.box(3.70, 5.14, 12.55, 7.20, 5.34, 22.00, 'solid', pal.trim, { noTop:true }); // W Dormer roof deck
-      m.poly([[3.70,12.55],[7.20,12.55],[7.20,22.00],[3.70,22.00]], 5.34, 'felt', rf.flat, [0.45,0.45]);
-      m.poly([[3.80,12.66],[7.15,12.66],[7.15,21.90],[3.80,21.90]], 5.10, 'solid', '#f8fafc', [1,1], 1, 0, 1); // Crisp W Dormer white ceiling!
+      // --- D. DOUBLE-SKIN WEST BOX DORMER, EAST BATH DORMER, GABLE WALLS & SEAMLESS SLOPED CEILINGS ---
+      // West Box Dormer (X=3.75, Z=12.62..21.92): Cedar/cladding outside, smooth warm cream plaster + white skirting inside!
+      // Roof deck stops cleanly at X=6.74 where flat roof Y=5.34 meets the main 39.6° pitched roof (ZERO overhang poking into Bed 1/Landing/Bed 2!)
+      cavityWall('X', 3.75, -1, 12.60, 21.94, 2.72, 5.22, [[13.40,15.65,3.78,4.90,false,2],[16.55,17.65,3.82,4.88,false,1],[19.45,21.25,3.78,4.90,false,2]], pal.dormTex, pal.dormCol, 'solid', cream);
+      cavityWall('Z', 12.62, -1, 3.70, 6.68, 2.72, 5.22, [], pal.dormTex, pal.dormCol, 'solid', cream);
+      cavityWall('Z', 21.90,  1, 3.70, 6.68, 2.72, 5.22, [], pal.dormTex, pal.dormCol, 'solid', cream);
+      m.box(3.70, 5.22, 12.55, 6.72, 5.34, 22.00, 'solid', pal.trim, { noTop:true });
+      m.poly([[3.70,12.55],[6.72,12.55],[6.72,22.00],[3.70,22.00]], 5.34, 'felt', rf.flat, [0.45,0.45]);
+      m.poly([[3.80,12.64],[6.66,12.64],[6.66,21.88],[3.80,21.88]], yDorm, 'solid', '#f8fafc', [1,1], 1, 0, 1);
 
-      hollowWall('X', 11.20, 0.14, 16.10, 18.60, 2.72, 5.08, [[16.65,17.95,3.92,4.82,false]], pal.dormTex, pal.dormCol, pal.frame, 0);
-      m.box(8.85, 2.72, 16.06, 11.20, 5.08, 16.20, pal.dormTex, pal.dormCol);
-      m.box(8.85, 2.72, 18.50, 11.20, 5.08, 18.64, pal.dormTex, pal.dormCol);
-      m.box(8.82, 5.00, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
-      m.poly([[8.82,16.06],[11.25,16.06],[11.25,18.64],[8.82,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
-      m.poly([[8.75,16.20],[11.14,16.20],[11.14,18.52],[8.75,18.52]], 4.96, 'solid', '#f8fafc', [1,1], 1, 0, 1); // Bath white ceiling!
+      // Central East Bathroom Dormer (X=11.20, Z=16.16..18.55): flat roof meets East pitched roof at X=8.46!
+      cavityWall('X', 11.20, 1, 16.12, 18.58, 2.72, 5.08, [[16.65,17.95,3.88,4.80,false,2]], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
+      cavityWall('Z', 16.18, -1, 9.98, 11.22, 2.72, 5.08, [], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
+      cavityWall('Z', 18.54,  1, 9.98, 11.22, 2.72, 5.08, [], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
+      m.box(8.46, 5.02, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
+      m.poly([[8.46,16.06],[11.25,16.06],[11.25,18.64],[8.46,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
+      m.poly([[8.55,16.20],[11.14,16.20],[11.14,18.52],[8.55,18.52]], yBathC, 'solid', '#f8fafc', [1,1], 1, 0, 1);
 
-      // White sloped interior ceiling along the East pitched roof (X=7.15..10.05) so upstairs rooms stay bright & clean!
+      // Exact 1st-Floor Interior Ceiling Profile yCeil1F(x, inBathZone):
+      //   X <= 6.65: 5.10m | X = 7.50 (ridge): 5.76m | X > 7.50: slopes at 39.6° down to 3.82m at X=10.05 (or flat 4.96m for X >= 8.55 in Bath!)
+      const yCeil = (x, bath=false) => {
+        if (x <= 6.65) return yDorm;
+        if (x <= 7.50) return yDorm + (5.76 - yDorm) * ((x - 6.65) / (7.50 - 6.65));
+        const ys = 5.76 - (5.76 - 3.82) * ((x - 7.50) / (10.05 - 7.50));
+        return (bath && x >= 8.55) ? yBathC : ys;
+      };
       const bCeil = m.get('solid', [1,1], '#f8fafc', 1, 0, 0, 1);
-      m.quad(bCeil, [7.15,5.10,12.25],[7.15,5.10,22.38],[7.50,5.76,22.38],[7.50,5.76,12.25], 1, 1);
-      m.quad(bCeil, [7.50,5.76,12.25],[7.50,5.76,16.20],[10.08,3.82,16.20],[10.08,3.82,12.25], 1, 1);
-      m.quad(bCeil, [7.50,5.76,18.52],[7.50,5.76,22.38],[10.08,3.82,22.38],[10.08,3.82,18.52], 1, 1);
+      m.quad(bCeil, [6.65,yDorm,12.24],[6.65,yDorm,22.40],[7.50,5.76,22.40],[7.50,5.76,12.24], 1, 1);
+      m.quad(bCeil, [7.50,5.76,12.24],[7.50,5.76,16.24],[10.06,3.82,16.24],[10.06,3.82,12.24], 1, 1);
+      m.quad(bCeil, [7.50,5.76,16.24],[7.50,5.76,18.52],[8.55,yBathC,18.52],[8.55,yBathC,16.24], 1, 1);
+      m.quad(bCeil, [7.50,5.76,18.52],[7.50,5.76,22.40],[10.06,3.82,22.40],[10.06,3.82,18.52], 1, 1);
+      // In 1-St Vaulted mode, give Bed 2 a bright East-slope Velux skylight window!
+      if (hasPitchedVault) {
+        const vel2 = m.get('solid', [1,1], '#bae6fd', 0.92, 0.85, 0.45, 1);
+        m.quad(vel2, [8.25,yCeil(8.25)-0.02,20.15],[8.25,yCeil(8.25)-0.02,21.25],[9.35,yCeil(9.35)-0.02,21.25],[9.35,yCeil(9.35)-0.02,20.15], 1, 1);
+      }
 
-      // --- E. FIRST FLOOR ROOMS, PARTITIONS & FURNISHINGS (Y=2.72..5.04) ---
-      m.poly([[3.80,12.66],[6.65,12.66],[6.65,16.30],[3.80,16.30]], yF2+0.01, 'carpet', '#c7d2fe', [1.1,1.1], 1, 0, 1); // Bed 3
-      m.poly([[6.65,12.28],[10.05,12.28],[10.05,16.30],[6.65,16.30]], yF2+0.01, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1
-      m.poly([[3.80,16.30],[8.75,16.30],[8.75,18.25],[3.80,18.25]], yF2+0.01, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing N
-      m.poly([[6.65,18.25],[8.75,18.25],[8.75,19.15],[6.65,19.15]], yF2+0.01, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E
-      m.poly([[6.65,19.15],[7.55,19.15],[7.55,19.95],[6.65,19.95]], yF2+0.01, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing Alcove
-      m.poly([[3.80,19.15],[6.65,19.15],[6.65,21.90],[3.80,21.90]], yF2+0.01, 'carpet', '#bae6fd', [1.1,1.1], 1, 0, 1); // Bed 4
-      m.poly([[8.75,16.25],[11.14,16.25],[11.14,18.55],[8.75,18.55]], yF2+0.01, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1); // Family Bath
-      if (isTwoStorey) {
-        m.poly([[7.55,19.15],[8.25,19.15],[8.25,22.40],[7.55,22.40]], yF2+0.01, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
-        m.poly([[6.65,19.95],[7.55,19.95],[7.55,22.40],[6.65,22.40]], yF2+0.01, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
-        m.poly([[8.25,21.05],[10.05,21.05],[10.05,22.40],[8.25,22.40]], yF2+0.01, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
-        m.poly([[8.25,19.15],[10.05,19.15],[10.05,21.05],[8.25,21.05]], yF2+0.01, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1);
-      } else {
-        m.poly([[7.55,19.15],[10.05,19.15],[10.05,22.35],[7.55,22.35]], yF2+0.01, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
-        m.poly([[6.65,19.95],[7.55,19.95],[7.55,22.35],[6.65,22.35]], yF2+0.01, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+      // Helper for 100% Ceiling-Hugging Sloped Transverse Walls along Z (eliminates ALL triangular gaps over upstairs walls!)
+      const slopedWallZ = (zPos, th, x0, x1, doors=[], colA=cream, colB=cream, bath=false) => {
+        // Break x0..x1 at every ceiling kink (6.65, 7.50, 8.55) AND every door/window edge so top meets yCeil(x) exactly!
+        const pts = new Set([x0, x1]);
+        for (const k of [6.65, 7.50, 8.55]) if (k > x0+0.01 && k < x1-0.01) pts.add(k);
+        for (const d of doors) { if (d[0]>x0) pts.add(d[0]); if (d[1]<x1) pts.add(d[1]); }
+        const xs = [...pts].sort((a,b)=>a-b), hs = th * 0.5;
+        const bA = m.get('solid', [1,1], colA, 1, 0, 0, 1); // North face
+        const bB = m.get('solid', [1,1], colB, 1, 0, 0, 1); // South face
+        for (let i=0; i<xs.length-1; i++) {
+          const xa = xs[i], xb = xs[i+1]; if (xb - xa < 0.005) continue;
+          const op = doors.find(d => xa >= d[0]-0.002 && xb <= d[1]+0.002);
+          const yaTop = yCeil(xa, bath), ybTop = yCeil(xb, bath);
+          const segs = op ? [[op[3], yaTop, ybTop]].filter(s => Math.min(s[1],s[2]) > s[0]+0.01) : [[yF2, yaTop, ybTop]];
+          if (op && !op[4] && op[2] > yF2 + 0.02) segs.push([yF2, op[2], op[2]]);
+          for (const [yBot, yTa, yTb] of segs) {
+            m.quad(bA, [xb,yBot,zPos-hs],[xa,yBot,zPos-hs],[xa,yTa,zPos-hs],[xb,yTb,zPos-hs], 1, 1);
+            m.quad(bB, [xa,yBot,zPos+hs],[xb,yBot,zPos+hs],[xb,yTb,zPos+hs],[xa,yTa,zPos+hs], 1, 1);
+            if (yBot <= yF2 + 0.02) {
+              m.box(xa, yF2, zPos-hs-0.014, xb, yF2+0.095, zPos-hs, 'solid', '#ffffff', { indoor:1 });
+              m.box(xa, yF2, zPos+hs, xb, yF2+0.095, zPos+hs+0.014, 'solid', '#ffffff', { indoor:1 });
+            }
+          }
+        }
+        for (const [g0, g1, oy0, oy1, isDoor, hingeEnd=0, swingDir=1] of doors) {
+          if (isDoor) {
+            m.box(g0-0.045, yF2, zPos-hs-0.018, g0+0.02, oy1+0.04, zPos+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            m.box(g1-0.02, yF2, zPos-hs-0.018, g1+0.045, oy1+0.04, zPos+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            m.box(g0-0.045, oy1-0.02, zPos-hs-0.018, g1+0.045, oy1+0.045, zPos+hs+0.018, 'solid', '#ffffff', { indoor:1 });
+            m.box(g0, yF2, zPos-hs, g1, yF2+0.014, zPos+hs, 'wood', '#b8824c', { indoor:1 });
+            if (swingDir !== 0) {
+              const len = Math.min(0.72, (g1-g0)-0.04), hPos = hingeEnd ? g1-0.03 : g0+0.03;
+              const zA = swingDir>0 ? zPos+hs : zPos-hs-len, zB = swingDir>0 ? zPos+hs+len : zPos-hs;
+              m.box(hPos-0.022, yF2+0.015, zA, hPos+0.022, oy1-0.02, zB, 'solid', '#f8fafc', { indoor:1 });
+              const hz = swingDir>0 ? zB-0.09 : zA+0.06;
+              m.box(hPos-0.045, yF2+0.98, hz, hPos+0.045, yF2+1.02, hz+0.03, 'solid', '#d4a147', { shiny:0.85, indoor:1 });
+            }
+          }
+        }
+      };
+
+      // North Gable Interior Wall (Z=12.26, X=6.65..10.05) WITH REAL SEE-THROUGH BED 1 GABLE WINDOW (X=6.85..8.55, Y=3.55..4.68)!
+      slopedWallZ(12.26, 0.12, 6.65, 10.05, [[6.85, 8.55, 3.55, 4.68, false]]);
+      // White window tunnel reveal & sill connecting interior Z=12.32 to exterior gable Z=11.98 + real glazed mullions!
+      m.box(6.81, 3.53, 11.96, 8.59, 3.58, 12.36, 'solid', '#ffffff', { indoor:1 });
+      m.box(6.81, 4.65, 11.96, 8.59, 4.70, 12.33, 'solid', '#ffffff', { indoor:1 });
+      m.box(6.81, 3.55, 11.96, 6.86, 4.68, 12.33, 'solid', '#ffffff', { indoor:1 });
+      m.box(8.54, 3.55, 11.96, 8.59, 4.68, 12.33, 'solid', '#ffffff', { indoor:1 });
+      for (const mx of [6.86, 7.70, 8.54]) m.box(mx-0.024, 3.56, 11.97, mx+0.024, 4.67, 12.04, 'solid', pal.frame);
+      m.box(6.86, 3.58, 11.99, 8.54, 4.65, 12.02, 'solid', glCol, { alpha:0.24, shiny:0.90 });
+      rad('Z', 12.36, 7.05, 8.35, yF2);
+
+      // South Gable Interior Wall (Z=22.36, X=6.65..10.05) when NOT 2-Storey (2-Storey uses buildTwoStoreyMasterInterior's Z=22.45 doorway wall!)
+      if (!isTwoStorey) {
+        if (!hasPitchedVault) {
+          // Flat + Skylights & As-Is: Real see-through Bed 2 South gable window overlooking garden!
+          slopedWallZ(22.36, 0.12, 6.65, 10.05, [[6.85, 8.55, 3.55, 4.68, false]]);
+          m.box(6.81, 3.53, 22.26, 8.59, 3.58, 22.64, 'solid', '#ffffff', { indoor:1 });
+          m.box(6.81, 4.65, 22.29, 8.59, 4.70, 22.64, 'solid', '#ffffff', { indoor:1 });
+          m.box(6.81, 3.55, 22.29, 6.86, 4.68, 22.64, 'solid', '#ffffff', { indoor:1 });
+          m.box(8.54, 3.55, 22.29, 8.59, 4.68, 22.64, 'solid', '#ffffff', { indoor:1 });
+          for (const mx of [6.86, 7.70, 8.54]) m.box(mx-0.024, 3.56, 22.56, mx+0.024, 4.67, 22.63, 'solid', pal.frame);
+          m.box(6.86, 3.58, 22.58, 8.54, 4.65, 22.61, 'solid', glCol, { alpha:0.24, shiny:0.90 });
+          rad('Z', 22.25, 7.05, 8.35, yF2);
+        } else {
+          // 1-St Vaulted: Solid plastered South wall cleanly sealing Bed 2 from the 5.73m vaulted roof peak!
+          slopedWallZ(22.36, 0.12, 6.65, 10.05, []);
+        }
       }
-      // Oak Stairwell Balustrade
-      m.box(4.05, yF2, 18.20, 6.68, yF2+0.92, 18.27, 'wood', '#7c4820', { indoor:1 });
-      m.box(4.02, yF2, 18.20, 4.09, yF2+0.92, 19.15, 'wood', '#7c4820', { indoor:1 });
-      // East knee walls + 1st-floor room partitions (with walk-through doorways!)
-      m.box(10.00, yF2, 12.28, 10.10, 3.86, 16.30, 'solid', cream, { indoor:1 });
-      m.box(10.00, yF2, 18.55, 10.10, 3.86, 22.38, 'solid', cream, { indoor:1 });
-      partWall('X', 6.65, 0.12, 12.30, 16.30, yF2, yC2, []);
-      partWall('Z', 16.30, 0.12, 3.82, 8.75, yF2, yC2, [[5.32,6.14],[7.32,8.14]]);
-      partWall('Z', 16.30, 0.12, 8.75, 10.05, yF2, 3.86, []);
-      partWall('X', 8.75, 0.12, 16.30, 18.55, yF2, 4.90, [[17.16,17.94]]);
-      partWall('Z', 18.55, 0.12, 8.75, 10.05, yF2, 3.86, []);
-      partWall('Z', 19.15, 0.12, 3.82, 8.75, yF2, yC2, [[6.65,8.25]]);
-      partWall('Z', 19.15, 0.12, 8.75, 10.05, yF2, 3.86, []);
-      partWall('X', 6.65, 0.12, 19.15, 22.38, yF2, yC2, [[19.20,19.94]]);
-      partWall('X', 7.55, 0.12, 19.15, 19.95, yF2, yC2, [[19.20,19.94]]);
-      partWall('Z', 19.95, 0.12, 6.65, 7.55, yF2, yC2, []);
-      // 1st-Floor Beds & Bathroom Suite
-      m.bed(8.92, yF2+0.01, 14.20, 1.52, 2.02, 'E', '#5c2c16', '#e2c07d');
-      m.bed(4.82, yF2+0.01, 13.85, 1.15, 1.92, 'W', '#1e293b', '#e2a3b7');
-      m.bed(4.88, yF2+0.01, 20.55, 1.32, 1.94, 'W', '#334155', '#7dd3fc');
-      m.box(9.32, yF2+0.01, 16.38, 11.08, yF2+0.57, 17.08, 'solid', '#ffffff', { shiny:0.42, indoor:1 });
-      m.box(10.22, yF2+0.57, 17.06, 11.08, yF2+1.95, 17.11, 'solid', '#e0f2fe', { alpha:0.42, shiny:0.88, indoor:1 });
-      m.box(10.50, yF2+0.01, 17.42, 11.08, yF2+0.43, 17.90, 'solid', '#ffffff', { indoor:1 });
-      m.box(10.82, yF2+0.43, 17.42, 11.12, yF2+0.85, 17.90, 'solid', '#ffffff', { indoor:1 });
-      m.box(9.42, yF2+0.01, 18.08, 10.02, yF2+0.83, 18.48, 'solid', '#ffffff', { shiny:0.4, indoor:1 });
+
+      // --- E. FIRST FLOOR ROOMS, SLOPED PARTITIONS, DOORS & COMPLETE FURNISHINGS (Y=2.725..5.76) ---
+      m.poly([[3.82,12.66],[6.65,12.66],[6.65,16.30],[3.82,16.30]], yF2, 'carpet', '#c7d2fe', [1.1,1.1], 1, 0, 1); // Bed 3
+      m.poly([[6.65,12.30],[10.05,12.30],[10.05,16.30],[6.65,16.30]], yF2, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1
+      m.poly([[3.82,16.30],[8.75,16.30],[8.75,18.25],[3.82,18.25]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing N
+      m.poly([[6.62,18.25],[8.75,18.25],[8.75,19.16],[6.62,19.16]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E
+      m.poly([[8.75,18.54],[10.05,18.54],[10.05,19.16],[8.75,19.16]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E corner nook
+      m.poly([[6.65,19.16],[7.55,19.16],[7.55,19.95],[6.65,19.95]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing Alcove
+      m.poly([[3.82,19.16],[6.65,19.16],[6.65,21.86],[3.82,21.86]], yF2, 'carpet', '#bae6fd', [1.1,1.1], 1, 0, 1); // Bed 4
+      m.poly([[8.75,16.22],[11.12,16.22],[11.12,18.50],[8.75,18.50]], yF2, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1); // Family Bath
       if (isTwoStorey) {
-        m.box(6.72, yF2+0.01, 20.05, 7.26, yF2+2.18, 22.22, 'wood', '#b6814b', { indoor:1 }); // Master Dressing Wardrobes
-        partWall('X', 8.25, 0.10, 19.15, 21.05, yF2, 4.90, []);
-        partWall('Z', 21.05, 0.10, 8.25, 10.05, yF2, 3.86, [[8.36, 9.06]], cream, 1.96);
-        m.box(8.88, yF2+0.01, 19.22, 9.98, yF2+0.10, 20.02, 'solid', '#f8fafc', { shiny:0.45, indoor:1 });
-        m.box(8.86, yF2+0.10, 19.22, 8.91, yF2+1.98, 19.95, 'solid', '#e0f2fe', { alpha:0.42, shiny:0.88, indoor:1 });
-        m.box(9.48, yF2+0.01, 20.32, 9.98, yF2+0.43, 20.76, 'solid', '#ffffff', { indoor:1 });
-        m.box(8.32, yF2+0.01, 19.32, 8.76, yF2+0.83, 19.86, 'wood', '#9c6838', { indoor:1 });
+        m.poly([[7.55,19.16],[8.25,19.16],[8.25,22.45],[7.55,22.45]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+        m.poly([[6.65,19.95],[7.55,19.95],[7.55,22.45],[6.65,22.45]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+        m.poly([[8.25,21.05],[10.05,21.05],[10.05,22.45],[8.25,22.45]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+        m.poly([[8.25,19.16],[10.05,19.16],[10.05,21.05],[8.25,21.05]], yF2, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1);
       } else {
-        m.bed(8.92, yF2+0.01, 20.85, 1.44, 1.98, 'E', '#b46927', '#f1f5f9');
+        m.poly([[7.55,19.16],[10.05,19.16],[10.05,22.34],[7.55,22.34]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+        m.poly([[6.65,19.95],[7.55,19.95],[7.55,22.34],[6.65,22.34]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
       }
-      for (const [dx, dz, dy] of [[5.2,14.5,5.08],[8.0,14.5,4.90],[6.2,17.4,5.08],[9.8,17.4,4.94],[5.2,20.5,5.08],[7.8,21.5,4.88]]) {
+
+      // Enclosed Landing Linen / Airing Cupboard at West end of Stairwell (X=3.80..4.06, Z=18.25..19.16) — zero dead pit!
+      m.box(3.80, yF2, 18.24, 4.06, yDorm, 19.16, 'solid', cream, { indoor:1 });
+      m.box(3.84, yF2+0.08, 18.225, 4.02, yF2+2.00, 18.245, 'solid', '#ffffff', { indoor:1 }); // Cupboard door
+      // Architectural 1st-Floor Landing Stairwell Balustrade (Oak shoe rail + vertical black steel spindles + oak top handrail!)
+      m.box(4.04, yF2, 18.21, 6.62, yF2+0.06, 18.27, 'wood', '#7c4820', { indoor:1 });
+      m.box(4.04, yF2+0.88, 18.20, 6.64, yF2+0.95, 18.28, 'wood', '#7c4820', { indoor:1 });
+      for (let sx = 4.20; sx < 6.52; sx += 0.16) {
+        m.box(sx-0.013, yF2+0.06, 18.225, sx+0.013, yF2+0.88, 18.255, 'solid', '#1e2530', { indoor:1 });
+      }
+
+      // East 1.10m Knee Walls w/ Eaves Storage Cupboard Doors + Skirting
+      m.box(10.00, yF2, 12.26, 10.10, 3.84, 16.30, 'solid', cream, { indoor:1 });
+      m.box(10.00, yF2, 18.54, 10.10, 3.84, isTwoStorey ? 22.45 : 22.38, 'solid', cream, { indoor:1 });
+      m.box(9.985, yF2, 12.30, 10.005, yF2+0.095, 16.25, 'solid', '#ffffff', { indoor:1 });
+      m.box(9.975, yF2+0.12, 13.05, 10.00, yF2+0.86, 13.85, 'solid', '#ffffff', { indoor:1 }); // Bed 1 eaves hatch
+      if (!isTwoStorey) m.box(9.975, yF2+0.12, 20.15, 10.00, yF2+0.86, 20.95, 'solid', '#ffffff', { indoor:1 });
+
+      // 100% Ceiling-Hugging Sloped & Longitudinal Partitions (ZERO gaps over any wall!)
+      partWall('X', 6.65, 0.12, 12.26, 16.30, yF2, yDorm + 0.08, []); // Bed 3 / Bed 1 spine sealed past sloped ceiling kink!
+      slopedWallZ(16.30, 0.12, 3.82, 8.75, [[5.32,6.14,yF2,yF2+2.06,true,0,-1],[7.32,8.14,yF2,yF2+2.06,true,1,-1]]);
+      slopedWallZ(16.24, 0.10, 8.75, 10.05, [], cream, tileCol, true); // Bed 1 <-> Bathroom inner partition (cream in Bed 1, tile in Bath!)
+      slopedWallZ(18.52, 0.10, 8.75, 10.05, [], tileCol, cream, true); // Bathroom <-> Landing E inner partition (tile in Bath, cream in Landing!)
+      partWall('X', 8.75, 0.12, 16.20, 18.54, yF2, yBathC, [[17.16,17.94,0,1,'#ffffff']], cream, 2.04);
+      slopedWallZ(19.16, 0.12, 6.62, 10.05, [[6.65,8.25,yF2,yF2+2.12,true,0,0]], cream, isTwoStorey ? tileCol : cream);
+      partWall('X', 6.65, 0.12, 19.16, isTwoStorey ? 22.45 : 22.38, yF2, yDorm + 0.08, [[19.20,19.94,1,-1]]); // Bed 4 / Alcove spine sealed past ceiling kink!
+      partWall('X', 7.55, 0.12, 19.16, 19.95, yF2, yCeil(7.55), [[19.20,19.94,1,1]]);
+      slopedWallZ(19.95, 0.12, 6.65, 7.55, []);
+
+      // Complete Bedroom Furnishings (Beds, Bedside Lamps, Wardrobes, Desks & Rugs!)
+      // Bed 1 (North Gable)
+      m.poly([[7.20,13.10],[9.65,13.10],[9.65,15.35],[7.20,15.35]], yF2+0.008, 'fabric', '#dcd4c8', [1.4,1.4], 1, 0, 1);
+      m.bed(8.94, yF2, 14.25, 1.52, 2.02, 'E', '#5c2c16', '#e2c07d');
+      for (const bz of [13.00, 15.48]) {
+        m.box(9.55, yF2, bz-0.20, 9.95, yF2+0.48, bz+0.20, 'wood', '#6e3b1e', { indoor:1 });
+        m.box(9.70, yF2+0.48, bz-0.06, 9.82, yF2+0.68, bz+0.06, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      }
+      m.box(6.72, yF2, 12.90, 7.24, yF2+2.12, 14.85, 'solid', '#ebe6dc', { indoor:1 }); // Bed 1 fitted wardrobe
+      // Bed 3 (West Dormer N)
+      m.bed(4.82, yF2, 13.85, 1.15, 1.92, 'W', '#1e293b', '#e2a3b7');
+      m.box(3.88, yF2, 14.62, 4.26, yF2+0.48, 15.02, 'wood', '#334155', { indoor:1 });
+      m.box(4.02, yF2+0.48, 14.76, 4.14, yF2+0.68, 14.88, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      m.box(5.98, yF2, 12.74, 6.56, yF2+2.08, 14.15, 'solid', '#f1eee8', { indoor:1 }); // Bed 3 wardrobe
+      // Bed 4 (West Dormer S)
+      m.bed(4.88, yF2, 20.55, 1.32, 1.94, 'W', '#334155', '#7dd3fc');
+      m.box(3.88, yF2, 19.38, 4.26, yF2+0.48, 19.76, 'wood', '#334155', { indoor:1 });
+      m.box(4.02, yF2+0.48, 19.50, 4.14, yF2+0.68, 19.62, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+
+      // Central East Dormer Family Bathroom: Tiled Walls, Panelled Bath + Dark Chrome Shower + Screen, Vanity + Mirror, WC & Towel Rail!
+      m.box(8.80, yF2, 16.24, 8.83, yBathC, 17.12, 'porcelain', tileCol, { indoor:1 });
+      m.box(9.32, yF2, 16.30, 11.08, yF2+0.56, 17.04, 'solid', '#ffffff', { shiny:0.42, indoor:1 });
+      m.box(9.42, yF2+0.48, 16.38, 10.98, yF2+0.57, 16.96, 'solid', '#bae6fd', { indoor:1 });
+      m.box(10.98, yF2+0.56, 16.62, 11.04, yF2+1.92, 16.68, 'solid', '#64748b', { shiny:0.9, indoor:1 });
+      m.box(10.72, yF2+1.88, 16.56, 10.98, yF2+1.92, 16.74, 'solid', '#475569', { shiny:0.9, indoor:1 });
+      m.box(10.22, yF2+0.56, 17.02, 11.08, yF2+1.98, 17.055, 'solid', '#bae6fd', { alpha:0.34, shiny:0.92, indoor:1 });
+      m.box(10.22, yF2+0.56, 17.02, 10.25, yF2+1.98, 17.06, 'solid', '#64748b', { shiny:0.8, indoor:1 }); // Screen vertical trim!
+      m.box(10.50, yF2, 17.42, 11.08, yF2+0.42, 17.88, 'solid', '#ffffff', { indoor:1 });
+      m.box(10.82, yF2+0.42, 17.42, 11.10, yF2+0.84, 17.88, 'solid', '#ffffff', { indoor:1 });
+      m.box(9.35, yF2, 18.04, 10.05, yF2+0.82, 18.46, 'wood', '#8c5a32', { indoor:1 });
+      m.box(9.38, yF2+0.82, 18.06, 10.02, yF2+0.88, 18.44, 'solid', '#ffffff', { shiny:0.5, indoor:1 });
+      m.box(9.42, yF2+1.04, 18.45, 9.98, yF2+1.68, 18.48, 'solid', '#dbeafe', { shiny:0.95, indoor:1 });
+      m.box(8.82, yF2+0.75, 18.05, 8.86, yF2+1.65, 18.42, 'solid', '#64748b', { shiny:0.85, indoor:1 });
+
+      if (isTwoStorey) {
+        // Master Dressing Room (Shaker/Oak Fitted Wardrobes w/ Brass Handles + Full-Length Mirror) & Ergonomic Luxury Master En-Suite!
+        m.box(6.72, yF2, 20.02, 7.28, yDorm-0.02, 22.36, 'wood', '#b6814b', { indoor:1 });
+        for (const wz of [20.58, 21.18, 21.78]) {
+          m.box(7.28, yF2+0.06, wz-0.01, 7.30, yDorm-0.08, wz+0.01, 'solid', '#7c4e24', { indoor:1 });
+          m.box(7.29, yF2+0.95, wz-0.08, 7.32, yF2+1.25, wz-0.05, 'solid', '#d4a147', { shiny:0.85, indoor:1 });
+        }
+        m.box(9.42, yF2+0.15, 22.34, 9.95, yF2+1.05, 22.38, 'solid', '#dbeafe', { shiny:0.92, indoor:1 });
+        // En-Suite West Wall (X=8.25, meets sloped ceiling at yCeil(8.25)=5.19m!) & Sloped South Wall (Z=21.05)
+        partWall('X', 8.25, 0.10, 19.16, 21.05, yF2, yCeil(8.25), [], cream);
+        m.box(8.30, yF2, 19.20, 8.32, yCeil(8.30)-0.02, 21.00, 'porcelain', tileCol, { indoor:1 });
+        m.box(9.97, yF2, 19.20, 10.00, 3.82, 21.00, 'porcelain', tileCol, { indoor:1 });
+        slopedWallZ(21.05, 0.10, 8.25, 10.05, [[8.36, 9.06, yF2, yF2+1.98, true, 0, -1]], tileCol, cream);
+        // ERGONOMIC EN-SUITE: Walk-in Rainfall Shower on TALL NW corner (X=8.32..9.20, Z=19.22..20.04, 2.4m headroom!), bespoke sloped-top glass screen on X=9.20, Vanity NE, WC SE!
+        m.box(8.32, yF2, 19.22, 9.20, yF2+0.07, 20.04, 'solid', '#f8fafc', { shiny:0.45, indoor:1 }); // Shower tray (tall side!)
+        m.box(8.34, yF2+0.07, 19.56, 8.40, yF2+1.94, 19.62, 'solid', '#475569', { shiny:0.9, indoor:1 }); // Shower riser on tall W wall
+        m.box(8.40, yF2+1.90, 19.48, 8.70, yF2+1.94, 19.70, 'solid', '#334155', { shiny:0.9, indoor:1 }); // Rainfall drencher head
+        const sgTop = yCeil(9.20) - 0.05;
+        m.box(9.18, yF2+0.07, 19.22, 9.22, sgTop, 19.98, 'solid', '#bae6fd', { alpha:0.36, shiny:0.92, indoor:1 }); // Bespoke fitted glass screen!
+        m.box(9.18, yF2+0.07, 19.96, 9.22, sgTop, 20.00, 'solid', '#475569', { shiny:0.8, indoor:1 }); // Black/slate edge channel
+        m.box(9.32, yF2+0.18, 19.26, 9.92, yF2+0.82, 19.68, 'wood', '#9c6838', { indoor:1 }); // Floating oak vanity (NE)
+        m.box(9.36, yF2+0.82, 19.29, 9.88, yF2+0.88, 19.64, 'solid', '#ffffff', { shiny:0.5, indoor:1 }); // Vanity basin
+        m.box(9.40, yF2+1.02, 19.22, 9.84, yF2+1.52, 19.25, 'solid', '#dbeafe', { shiny:0.95, indoor:1 }); // Backlit mirror on N tile wall
+        m.box(9.48, yF2, 20.28, 9.96, yF2+0.42, 20.72, 'solid', '#ffffff', { indoor:1 }); // WC bowl (SE)
+        m.box(9.72, yF2+0.42, 20.28, 9.98, yF2+0.82, 20.72, 'solid', '#ffffff', { indoor:1 }); // WC cistern
+      } else {
+        m.bed(8.94, yF2, 20.85, 1.44, 1.98, 'E', '#b46927', '#f1f5f9');
+        m.box(9.55, yF2, 19.72, 9.95, yF2+0.48, 20.10, 'wood', '#8c5a32', { indoor:1 });
+        m.box(9.70, yF2+0.48, 19.86, 9.82, yF2+0.68, 19.98, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      }
+      for (const [dx, dz, dy] of [[5.2,14.5,yDorm],[7.8,14.5,yCeil(7.8)],[6.0,17.4,yDorm],[9.8,17.4,yBathC],[5.2,20.5,yDorm],[7.8,21.5,yCeil(7.8)]]) {
         m.box(dx-0.06, dy-0.015, dz-0.06, dx+0.06, dy+0.005, dz+0.06, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
       }
     }
@@ -2004,19 +2389,31 @@
           const bg = m.get(pal.wallTex, [0.5,0.5], pal.wallCol, 1, 0, 0);
           const bf = m.get('solid', [1,1], pal.trim, 1, 0.08, 0);
           const rY = x => 2.72 + (5.95 - 2.72) * (1 - Math.abs(x - 7.50) / (7.50 - 3.38));
-          // West slope cut cleanly around West Box Dormer (X=3.72..7.18, Z=12.58..21.98)!
+          // West slope cut cleanly around West Box Dormer (X=3.72..6.76, Z=12.58..21.98)!
           m.quad(br, [3.38,2.72,11.98],[3.38,2.72,12.60],[7.50,5.95,12.60],[7.50,5.95,11.98], 0.6, 5.2);
           m.quad(br, [3.38,2.72,21.96],[3.38,2.72,rzEnd],[7.50,5.95,rzEnd],[7.50,5.95,21.96], 0.6, 5.2);
           m.quad(br, [3.38,2.72,12.60],[3.38,2.72,21.96],[3.76,rY(3.76),21.96],[3.76,rY(3.76),12.60], 9.4, 0.6);
-          m.quad(br, [7.14,rY(7.14),12.60],[7.14,rY(7.14),21.96],[7.50,5.95,21.96],[7.50,5.95,12.60], 9.4, 0.6);
-          // East slope cut cleanly around Central East Bathroom Dormer (X=8.84..11.22, Z=16.08..18.62)!
+          m.quad(br, [6.74,rY(6.74),12.60],[6.74,rY(6.74),21.96],[7.50,5.95,21.96],[7.50,5.95,12.60], 9.4, 0.9);
+          // East slope cut cleanly around Central East Bathroom Dormer (X=8.46..11.22, Z=16.08..18.62)!
           m.quad(br, [7.50,5.95,11.98],[7.50,5.95,16.10],[11.62,2.72,16.10],[11.62,2.72,11.98], 4.1, 5.2);
           m.quad(br, [7.50,5.95,18.60],[7.50,5.95,rzEnd],[11.62,2.72,rzEnd],[11.62,2.72,18.60], 4.0, 5.2);
-          m.quad(br, [7.50,5.95,16.10],[7.50,5.95,18.60],[8.86,rY(8.86),18.60],[8.86,rY(8.86),16.10], 2.5, 1.8);
+          m.quad(br, [7.50,5.95,16.10],[7.50,5.95,18.60],[8.48,rY(8.48),18.60],[8.48,rY(8.48),16.10], 2.5, 1.4);
           m.quad(br, [11.20,rY(11.20),16.10],[11.20,rY(11.20),18.60],[11.62,2.72,18.60],[11.62,2.72,16.10], 2.5, 0.6);
-          // North gable triangle & (when !isTwoStorey) South gable triangle + Ridge tile + Bargeboards
-          m.tri(bg, [11.62,2.72,11.98],[3.38,2.72,11.98],[7.50,5.95,11.98],[8.24,0],[0,0],[4.12,3.23]);
-          if (!isTwoStorey) m.tri(bg, [3.38,2.72,rzEnd],[11.62,2.72,rzEnd],[7.50,5.95,rzEnd],[0,0],[8.24,0],[4.12,3.23]);
+          // North gable triangle & (when !isTwoStorey) South gable triangle WITH REAL WINDOW CUTOUTS so Bed 1 & Bed 2 look straight outside!
+          const extGableCut = (gz, hasWin) => {
+            if (!hasWin) {
+              m.tri(bg, [3.38,2.72,gz],[11.62,2.72,gz],[7.50,5.95,gz],[0,0],[8.24,0],[4.12,3.23]);
+              return;
+            }
+            // Split [3.38..11.62] around window [6.85..8.55, Y=3.55..4.68]
+            m.tri(bg, [3.38,2.72,gz],[6.85,2.72,gz],[6.85,rY(6.85),gz],[0,0],[3.47,0],[3.47,2.7]);
+            m.quad(bg,[6.85,2.72,gz],[8.55,2.72,gz],[8.55,3.55,gz],[6.85,3.55,gz],1.7,0.83);
+            m.quad(bg,[6.85,4.68,gz],[7.50,4.68,gz],[7.50,5.95,gz],[6.85,rY(6.85),gz],0.65,1.2);
+            m.quad(bg,[7.50,4.68,gz],[8.55,4.68,gz],[8.55,rY(8.55),gz],[7.50,5.95,gz],1.05,1.2);
+            m.tri(bg, [8.55,2.72,gz],[11.62,2.72,gz],[8.55,rY(8.55),gz],[0,0],[3.07,0],[0,2.4]);
+          };
+          extGableCut(11.98, true);
+          if (!isTwoStorey) extGableCut(rzEnd, !hasPitchedVault);
           m.box(7.41, 5.91, 11.98, 7.59, 6.03, rzEnd, 'solid', '#334155');
           const ends = isTwoStorey ? [11.95] : [11.95, rzEnd + 0.03];
           for (const gz of ends) {
@@ -2039,9 +2436,11 @@
         m.box(3.48, 0.04, 12.16, 3.56, 2.70, 12.24, 'solid', pal.trim);
         m.box(11.44, 0.04, 12.16, 11.52, 2.70, 12.24, 'solid', pal.trim);
 
-        m.win('N', 12.00, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
-        // Bed 2 South gable window stays 100% open & unobstructed in As-Is AND Flat-Roof Skylight modes!
-        if (!hasPitchedVault && !isTwoStorey) m.win('S', 22.60, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
+        if (cutawayMode === 0) {
+          m.win('N', 12.00, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
+          // Bed 2 South gable window stays 100% open & unobstructed in As-Is AND Flat-Roof Skylight modes!
+          if (!hasPitchedVault && !isTwoStorey) m.win('S', 22.60, 6.35, 8.65, 3.55, 4.68, 2, null, pal.frame);
+        }
 
         if (cutawayMode === 0) {
           // Solid West box dormer + central East bathroom dormer for crisp Exterior Orbit
@@ -2277,17 +2676,17 @@
         m.box(9.42, yF, 18.08, 10.02, yF+0.82, 18.48, 'solid', '#ffffff', { shiny:0.4, indoor:1 });
 
         if (isTwoStorey) {
-          // Master Dressing Fitted Oak Wardrobes (West spine) + Luxury Master En-Suite (Walk-In Shower, WC & Vanity right next to Bath soil stack!)
-          m.box(6.72, yF, 20.05, 7.26, yW-0.08, 22.22, 'wood', '#b6814b', { indoor:1 }); // Fitted Dressing Wardrobes
-          m.wallGap('X', 8.25, 0.10, 19.15, 21.05, yF, yW, [], 'solid', cream); // En-Suite West wall
-          m.wallGap('Z', 21.05, 0.10, 8.25, 10.05, yF, yW, [[8.38, 9.04]], 'solid', cream); // En-Suite South wall w/ door!
+          // Master Dressing Fitted Oak Wardrobes (West spine) + Ergonomic Master En-Suite (tall NW Walk-In Shower, NE Vanity, SE WC!)
+          m.box(6.72, yF, 20.05, 7.26, yW-0.08, 22.22, 'wood', '#b6814b', { indoor:1 });
+          m.wallGap('X', 8.25, 0.10, 19.15, 21.05, yF, yW, [], 'solid', cream);
+          m.wallGap('Z', 21.05, 0.10, 8.25, 10.05, yF, yW, [[8.38, 9.04]], 'solid', cream);
           m.doorLeaf('Z', 20.98, 8.42, yF, 0.64, yW, -1, '#f8fafc');
-          m.box(8.88, yF, 19.22, 9.98, yF+0.09, 20.02, 'solid', '#f8fafc', { shiny:0.45, indoor:1 }); // Walk-in rainfall shower tray
-          m.box(8.86, yF+0.09, 19.22, 8.91, yW-0.06, 19.95, 'solid', '#e0f2fe', { alpha:0.45, shiny:0.88, indoor:1 }); // Frameless shower glass!
-          m.box(9.48, yF, 20.32, 9.98, yF+0.42, 20.76, 'solid', '#ffffff', { indoor:1 }); // En-Suite WC bowl
-          m.box(9.74, yF+0.42, 20.32, 10.00, yF+0.82, 20.76, 'solid', '#ffffff', { indoor:1 }); // En-Suite WC cistern
-          m.box(8.32, yF, 19.32, 8.76, yF+0.82, 19.86, 'wood', '#9c6838', { indoor:1 }); // Floating oak vanity
-          m.box(8.36, yF+0.82, 19.38, 8.72, yF+0.88, 19.80, 'solid', '#ffffff', { shiny:0.5, indoor:1 }); // Vanity basin
+          m.box(8.32, yF, 19.22, 9.20, yF+0.09, 20.04, 'solid', '#f8fafc', { shiny:0.45, indoor:1 }); // Tall NW shower tray
+          m.box(9.18, yF+0.09, 19.22, 9.22, yW-0.06, 19.98, 'solid', '#bae6fd', { alpha:0.45, shiny:0.88, indoor:1 }); // Custom glass screen
+          m.box(9.32, yF, 19.26, 9.92, yF+0.82, 19.68, 'wood', '#9c6838', { indoor:1 }); // NE vanity
+          m.box(9.36, yF+0.82, 19.29, 9.88, yF+0.88, 19.64, 'solid', '#ffffff', { shiny:0.5, indoor:1 });
+          m.box(9.48, yF, 20.28, 9.96, yF+0.42, 20.72, 'solid', '#ffffff', { indoor:1 }); // SE WC bowl
+          m.box(9.72, yF+0.42, 20.28, 9.98, yF+0.82, 20.72, 'solid', '#ffffff', { indoor:1 }); // SE WC cistern
 
           // New Vaulted Master Suite Interior + <1.5m Amber Headroom Strips + Cutaway Sloped W/E Roof Skirts + South Glass & Juliet Balcony!
           buildTwoStoreyMasterInterior(m, false);
@@ -2469,18 +2868,18 @@
       const isTwo = (scenario === 'two');
       const inMain = (x >= 3.55 && x <= 11.45 && z >= 12.18 && z <= 22.42);
       const inExt  = hasVault && (x >= 3.55 && x <= 11.45 && z > 22.42 && z <= 26.60);
-      // Real 13-tread oak staircase ramp (X=4.00..6.65, Z=18.22..19.18) smoothly connects Ground (0.12) <-> 1st Floor (2.72)!
+      // Real 13-tread oak staircase ramp (X=4.00..6.65, Z=18.22..19.18) smoothly connects Ground (0.12) <-> 1st Floor (2.725)!
       if (x >= 3.96 && x <= 6.72 && z >= 18.20 && z <= 19.20) {
         const t = Math.max(0, Math.min(1, (x - 4.05) / 2.55));
-        const stY = 0.12 + t * (2.72 - 0.12);
+        const stY = 0.12 + t * (2.725 - 0.12);
         if (Math.abs(curFeetY - stY) < 0.85 || (curFeetY > 2.0 && x >= 6.0) || (curFeetY < 0.8 && x <= 4.7)) return stY;
       }
-      // First Floor & 2-Storey Vaulted Master Suite deck
+      // First Floor & 2-Storey Vaulted Master Suite deck (100% flush 2.725m!)
       if (curFeetY >= 1.95) {
-        if (isTwo && x >= 3.60 && x <= 11.40 && z >= 22.35 && z <= 26.58) return 2.76;
+        if (isTwo && x >= 3.60 && x <= 11.40 && z >= 22.35 && z <= 26.58) return 2.725;
         if (inMain) {
           const inStairVoid = (x > 4.05 && x < 6.60 && z > 18.25 && z < 19.15);
-          if (!inStairVoid) return 2.72;
+          if (!inStairVoid) return 2.725;
         }
       }
       // Ground Floor interior & Garden Room interior
@@ -2503,30 +2902,32 @@
       };
       if (feetY >= 1.95) {
         // 1st-Floor outer bounds & room partitions (all doorways >= 0.72m wide stay 100% open!)
-        addSegs('Z', 12.26, 0.16, 3.60, 11.40, []);
-        addSegs('X', 3.75,  0.16, 12.26, 22.38, []);
-        addSegs('X', 10.05, 0.14, 12.26, 16.30, []);
-        addSegs('X', 11.20, 0.16, 16.10, 18.60, []);
-        addSegs('X', 10.05, 0.14, 18.55, 22.38, []);
-        addSegs('X', 6.65,  0.12, 12.30, 16.30, []);
-        addSegs('Z', 16.30, 0.12, 3.75, 10.05, [[5.30,6.16],[7.30,8.16]]);
-        addSegs('X', 8.75,  0.12, 16.30, 18.55, [[17.14,17.96]]);
-        addSegs('Z', 18.55, 0.12, 8.75, 11.20, []);
-        addSegs('Z', 19.15, 0.12, 3.75, 10.05, [[6.65,8.25]]);
-        addSegs('X', 6.65,  0.12, 19.15, 22.38, [[19.18,19.96]]);
-        addSegs('X', 7.55,  0.12, 19.15, 19.95, [[19.18,19.96]]);
+        addSegs('Z', 12.26, 0.16, 6.65, 11.40, []);
+        addSegs('Z', 12.64, 0.16, 3.60, 6.65, []);
+        addSegs('X', 3.82,  0.16, 12.60, 21.90, []);
+        addSegs('Z', 21.88, 0.16, 3.60, 6.65, []);
+        addSegs('X', 10.02, 0.14, 12.26, 16.26, []);
+        addSegs('X', 11.14, 0.16, 16.16, 18.56, []);
+        addSegs('X', 10.02, 0.14, 18.52, 22.42, []);
+        addSegs('X', 6.65,  0.12, 12.26, 16.30, []);
+        addSegs('Z', 16.30, 0.12, 3.80, 10.05, [[5.30,6.16],[7.30,8.16]]);
+        addSegs('X', 8.75,  0.12, 16.24, 18.54, [[17.14,17.96]]);
+        addSegs('Z', 18.54, 0.12, 8.75, 11.18, []);
+        addSegs('Z', 19.16, 0.12, 3.80, 10.05, [[6.65,8.25]]);
+        addSegs('X', 6.65,  0.12, 19.16, 22.44, [[19.18,19.96]]);
+        addSegs('X', 7.55,  0.12, 19.16, 19.95, [[19.18,19.96]]);
         addSegs('Z', 19.95, 0.12, 6.65, 7.55, []);
-        // Stairwell balustrade (keep open at East top X=6.62 so player walks straight down!)
-        w.push([4.02,18.18,6.65,18.28], [4.00,18.20,4.10,19.16]);
+        // Stairwell balustrade & airing cupboard (keep open at East top X=6.62 so player walks straight down!)
+        w.push([4.02,18.18,6.64,18.30], [3.80,18.22,4.10,19.16]);
         if (isTwo) {
-          addSegs('X', 8.25, 0.10, 19.15, 21.05, []);
+          addSegs('X', 8.25, 0.10, 19.16, 21.05, []);
           addSegs('Z', 21.05, 0.10, 8.25, 10.05, [[8.34,9.08]]);
-          addSegs('Z', 22.40, 0.14, 3.60, 11.40, [[8.12,8.95]]);
-          addSegs('X', 4.35, 0.16, 22.40, 26.58, []);
-          addSegs('X', 10.65, 0.16, 22.40, 26.58, []);
-          addSegs('Z', 26.54, 0.16, 3.60, 11.40, []); // Triangular floor-to-ceiling glass & Juliet!
+          addSegs('Z', 22.44, 0.14, 6.65, 11.40, [[8.12,8.95]]);
+          addSegs('X', 4.38, 0.16, 22.40, 26.58, []);
+          addSegs('X', 10.62, 0.16, 22.40, 26.58, []);
+          addSegs('Z', 26.54, 0.16, 3.60, 11.40, []);
         } else {
-          addSegs('Z', 22.36, 0.16, 3.60, 11.40, []);
+          addSegs('Z', 22.36, 0.16, 6.65, 11.40, []);
         }
       } else {
         // Ground-Floor exterior walls (open at West front door, East back door & 5.44m open South Bi-Folds!)
@@ -3058,10 +3459,10 @@
             if (isTwo2D) {
               // Master Dressing fitted wardrobes + En-Suite shower/WC/vanity + Vaulted Master King Bed facing South glass + reading chair!
               o+=`<rect x="${X(6.02)}" y="${Y(8.25)}" width="${S(0.54)}" height="${S(2.22)}"/>`; // Dressing wardrobes W wall
-              o+=`<rect x="${X(8.18)}" y="${Y(7.42)}" width="${S(1.10)}" height="${S(0.80)}" rx="1" fill="${cardBg}"/>`; // Walk-in shower tray
-              o+=`<line x1="${X(8.18)}" y1="${Y(7.42)}" x2="${X(8.18)}" y2="${Y(8.18)}" stroke="${win}" stroke-width="1.8"/>`; // Shower screen
-              o+=`<ellipse cx="${X(9.02)}" cy="${Y(8.75)}" rx="${S(0.24)}" ry="${S(0.16)}"/>`; // En-Suite WC
-              o+=`<rect x="${X(7.62)}" y="${Y(7.52)}" width="${S(0.42)}" height="${S(0.55)}" rx="2"/>`; // En-Suite vanity basin
+              o+=`<rect x="${X(7.62)}" y="${Y(7.42)}" width="${S(0.88)}" height="${S(0.82)}" rx="1" fill="${cardBg}"/>`; // Tall NW Walk-in shower tray
+              o+=`<line x1="${X(8.50)}" y1="${Y(7.42)}" x2="${X(8.50)}" y2="${Y(8.18)}" stroke="${win}" stroke-width="1.8"/>`; // Shower screen
+              o+=`<rect x="${X(8.62)}" y="${Y(7.46)}" width="${S(0.60)}" height="${S(0.42)}" rx="2"/>`; // NE floating vanity basin
+              o+=`<ellipse cx="${X(9.02)}" cy="${Y(8.70)}" rx="${S(0.24)}" ry="${S(0.16)}"/>`; // SE WC
               // King Bed centered looking straight out the floor-to-ceiling triangular glass!
               o+=`<rect x="${X(5.35)}" y="${Y(10.85)}" width="${S(1.60)}" height="${S(2.02)}" rx="2"/>`;
               o+=`<rect x="${X(4.80)}" y="${Y(10.85)}" width="${S(0.46)}" height="${S(0.42)}" rx="1"/>`; // Left bedside
