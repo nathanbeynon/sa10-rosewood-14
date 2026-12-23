@@ -265,6 +265,20 @@
       padding: 2px 8px; border-radius: 999px; border: 1px solid transparent;
     }
     .tag-diy { color: var(--accent); background: rgba(21, 128, 61, 0.12); border-color: rgba(21, 128, 61, 0.28); }
+    .item-ctrl { display: inline-flex; gap: 3px; flex-wrap: nowrap; align-items: center; }
+    .item-ctrl button { font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .item-ctrl button:hover { border-color: var(--accent); color: var(--ink); }
+    .item-ctrl button.on-trade { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .item-ctrl button.on-mat { background: #0d9488; color: #fff; border-color: #0d9488; }
+    .item-ctrl button.on-off { background: #dc2626; color: #fff; border-color: #dc2626; }
+    tr.row-off td { opacity: 0.44; }
+    tr.row-off td:nth-child(2) { opacity: 1; }
+    .target-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 12px; font-size: 12.5px; }
+    .target-bar.fit { border-color: rgba(21, 128, 61, 0.45); background: rgba(21, 128, 61, 0.08); }
+    .target-bar.over { border-color: rgba(217, 119, 6, 0.45); background: rgba(217, 119, 6, 0.08); }
+    .fit-pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin: 2px 3px 2px 0; cursor: pointer; border: 1px solid transparent; }
+    .fit-pill.yes { background: rgba(21, 128, 61, 0.14); color: #15803d; border-color: rgba(21, 128, 61, 0.35); }
+    .fit-pill.no { background: rgba(100, 116, 139, 0.12); color: var(--muted); border-color: var(--border); }
     .tag-pro { color: var(--fg); background: var(--surface-2); border-color: var(--border); }
     .tag-hyb { color: var(--warn); background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.30); }
     .tag-later { color: var(--muted); background: transparent; border-color: var(--border); }
@@ -4816,7 +4830,7 @@
     // SA10 (NEATH / SWANSEA) UNIFIED COST MODEL, TIMELINE MODEL & WALK COST HUD
     // Baseline: 2025/2026 Contractor Full-Trade Turnkey Rates (incl. 20% VAT)
     // =========================================================================
-    const costState = { spec: 'mid', labour: 'trade', showHud: true, zoneSpecs: {}, hoverItem: null };
+    const costState = { spec: 'mid', labour: 'trade', showHud: true, zoneSpecs: {}, hoverItem: null, itemModes: {}, targetBudget: 130000 };
 
     const SPEC_INFO = {
       std:  { label: 'Standard', short: 'Std',  finMul: 0.84, strMul: 0.96, note: 'Builder-grade fittings, laminate worktops, standard uPVC/alu, simple porcelain' },
@@ -5009,16 +5023,70 @@
       }
     };
 
+    // matFrac: realistic Materials-Only fraction (zero labour) when the user self-builds a line item!
+    const ITEM_MAT_FRAC = {
+      strip: 0.25, fees: 1.00, shell: 0.56, steels: 0.58, glazing: 0.72, bed2fix: 0.45,
+      firstfix: 0.48, plaster_ext: 0.35, kitchen: 0.65, ensuite: 0.58, floor_ext: 0.48,
+      rewire: 0.45, heating: 0.55, artex: 0.42, ex_rooms: 0.46, bath_wc: 0.56,
+      garage_office: 0.42, playroom: 0.44, garden: 0.45, solar: 0.68
+    };
+
+    function getItemMode(id) {
+      if (costState.itemModes[id]) return costState.itemModes[id];
+      if (id === 'solar' && !solarOn) return 'off';
+      return 'auto'; // 'auto' follows global Trade / DIY Mix / Materials Only setting
+    }
+    function setItemMode(id, mode) {
+      if (mode === 'auto') delete costState.itemModes[id];
+      else costState.itemModes[id] = mode;
+      if (id === 'solar') {
+        const wantSolar = (mode !== 'off');
+        if (wantSolar !== solarOn) { solarOn = wantSolar; const b = document.getElementById('btn-solar'); if (b) { b.textContent = solarOn ? '☀ Solar + Battery: ON' : '☀ Solar + Battery: OFF'; b.classList.toggle('active', solarOn); } }
+      }
+      renderBudgetTab();
+      updateCostHud();
+      draw3D();
+    }
+    function setTargetBudget(val) {
+      costState.targetBudget = val;
+      renderBudgetTab();
+    }
+    function applyBudgetPreset(preset) {
+      if (preset === 'my130k') {
+        costState.targetBudget = 130000;
+        costState.labour = 'trade';
+        costState.itemModes = {
+          garage_office: 'mat',
+          playroom: 'mat',
+          garden: 'mat',
+          solar: 'off'
+        };
+        if (solarOn) { solarOn = false; const b = document.getElementById('btn-solar'); if (b) { b.textContent = '☀ Solar + Battery: OFF'; b.classList.remove('active'); } }
+      } else if (preset === 'reset') {
+        costState.labour = 'trade';
+        costState.itemModes = {};
+      }
+      renderBudgetTab();
+      updateCostHud();
+      draw3D();
+    }
+
     function getZoneSpec(zoneKey) { return costState.zoneSpecs[zoneKey] || costState.spec; }
     function getItemCost(item, sc, labourOverride, specOverride) {
-      if (item.solarOnly && !solarOn) return 0;
+      const iMode = getItemMode(item.id);
+      if (iMode === 'off') return 0;
+      if (item.solarOnly && !solarOn && iMode === 'auto') return 0;
       const base = item.vals[sc] || 0;
       if (!base) return 0;
       const sp = specOverride || getZoneSpec(item.zone);
       const spInfo = SPEC_INFO[sp] || SPEC_INFO.mid;
       const mul = item.type === 'fee' ? 1 : (item.type === 'fin' ? spInfo.finMul : spInfo.strMul);
       const lab = labourOverride || costState.labour;
-      const labMul = (lab === 'diy') ? (1 - (item.diySave || 0)) : 1;
+      let labMul = 1;
+      if (iMode === 'mat') labMul = ITEM_MAT_FRAC[item.id] ?? 0.50;
+      else if (iMode === 'trade') labMul = 1;
+      else if (lab === 'mat') labMul = (item.type === 'fee') ? 1 : (ITEM_MAT_FRAC[item.id] ?? 0.50);
+      else if (lab === 'diy') labMul = (1 - (item.diySave || 0));
       return Math.round((base * mul * labMul) / 50) * 50;
     }
 
@@ -5103,8 +5171,9 @@
         `<button class="${zSpec===s?'active':''}" onclick="setCostSpec('${s}','${key}')">${SPEC_INFO[s].short}</button>`
       ).join('');
       const lbPills = [
-        `<button class="${costState.labour==='trade'?'active':''}" onclick="setCostLabour('trade')">Full Trade</button>`,
-        `<button class="${costState.labour==='diy'?'active-diy':''}" onclick="setCostLabour('diy')">DIY Mix</button>`
+        `<button class="${costState.labour==='trade'?'active':''}" onclick="setCostLabour('trade')">Trade</button>`,
+        `<button class="${costState.labour==='diy'?'active-diy':''}" onclick="setCostLabour('diy')">DIY</button>`,
+        `<button class="${costState.labour==='mat'?'active-diy':''}" onclick="setCostLabour('mat')">Mat. Only</button>`
       ].join('');
       const rowsHtml = zItems.slice(0, 4).map(r => {
         const hl = costState.hoverItem === r.item.id ? ' hl' : '';
@@ -5231,9 +5300,17 @@
         `<button class="${costState.spec===s?'active':''}" onclick="setCostSpec('${s}')">${SPEC_INFO[s].label}</button>`
       ).join('') + (hasZoneOverrides ? `<button onclick="setCostSpec('${costState.spec}')" title="Reset per-room HUD spec overrides to ${spInfo.label}">↺ Reset ${overrideKeys.length} Room Spec${overrideKeys.length>1?'s':''}</button>` : '');
       const labBtns = [
-        `<button class="${costState.labour==='trade'?'active':''}" onclick="setCostLabour('trade')">Full Trade Turnkey (Default)</button>`,
-        `<button class="${costState.labour==='diy'?'active-green':''}" onclick="setCostLabour('diy')">DIY / Self-Managed Hybrid</button>`
+        `<button class="${costState.labour==='trade'?'active':''}" onclick="setCostLabour('trade')">Full Trade Turnkey</button>`,
+        `<button class="${costState.labour==='diy'?'active-green':''}" onclick="setCostLabour('diy')">DIY Hybrid</button>`,
+        `<button class="${costState.labour==='mat'?'active-green':''}" onclick="setCostLabour('mat')">Materials Only (Free Labour)</button>`
       ].join('');
+      const presetBtns = [
+        `<button class="active-green" onclick="applyBudgetPreset('my130k')" title="Sets Garden, Garage Office & Kids Playroom to Materials Only (your free labour) & defers Solar">★ My £130k Plan (DIY Garden+Garage+Playroom)</button>`,
+        `<button onclick="applyBudgetPreset('reset')">↺ Reset All Full-Trade</button>`
+      ].join('');
+      const targetBtns = [100000, 130000, 150000, 180000, 200000].map(v =>
+        `<button class="${costState.targetBudget===v?'active':''}" onclick="setTargetBudget(${v})">£${v/1000}k</button>`
+      ).join('');
 
       const scHeaders = SCENARIO_META.map(sm => {
         const mark = sm.id === scenario ? ' ★' : '';
@@ -5241,19 +5318,26 @@
       }).join('');
 
       const makeRow = (item) => {
-        const tagCls = item.mode === 'pro' ? 'tag-pro' : (item.mode === 'hyb' ? 'tag-hyb' : 'tag-diy');
-        const tagTxt = item.mode === 'pro' ? 'MANDATORY PRO' : (item.mode === 'hyb' ? 'HYBRID' : 'DIY-FEASIBLE');
+        const iMode = getItemMode(item.id);
+        const effMode = (iMode === 'auto') ? (costState.labour === 'mat' ? 'mat' : 'trade') : iMode;
+        const isOff = (iMode === 'off');
         const itemSpec = getZoneSpec(item.zone);
         const ovBadge = (item.type !== 'fee' && itemSpec !== costState.spec)
           ? ` <span class="tag tag-hyb">${SPEC_INFO[itemSpec].short} HUD</span>` : '';
+        const matBtn = (item.type === 'fee') ? '' : `<button class="${effMode==='mat'&&!isOff?'on-mat':''}" onclick="setItemMode('${item.id}','${iMode==='mat'?'auto':'mat'}')" title="Materials only (free labour: ~${Math.round((ITEM_MAT_FRAC[item.id]||0.5)*100)}%)">Mat. Only</button>`;
+        const ctrlHtml = `<div class="item-ctrl">`
+          + `<button class="${effMode==='trade'&&!isOff?'on-trade':''}" onclick="setItemMode('${item.id}','trade')" title="Full contractor trade price">Trade</button>`
+          + matBtn
+          + `<button class="${isOff?'on-off':''}" onclick="setItemMode('${item.id}','${isOff?'auto':'off'}')" title="Turn OFF / defer to Year 2 (£0)">OFF</button>`
+          + `</div>`;
         const cells = SCENARIO_META.map(sm => {
+          if (isOff) return `<td style="color:var(--muted);">OFF (£0)</td>`;
           const val = getItemCost(item, sm.id, costState.labour);
-          if (item.solarOnly && !solarOn) return `<td style="color:var(--muted);">OFF (+£9.4k)</td>`;
           if (!val) return `<td style="color:var(--muted);">—</td>`;
           const cls = sm.id === scenario ? ' style="background:rgba(2,132,199,0.06);"' : '';
           return `<td${cls}><strong>${fmtGBP(val)}</strong></td>`;
         }).join('');
-        return `<tr><td><strong>${item.name}</strong>${ovBadge}<br><span style="color:var(--muted);font-size:11.5px;">${item.desc}</span></td><td><span class="tag ${tagCls}">${tagTxt}</span></td>${cells}</tr>`;
+        return `<tr class="${isOff?'row-off':''}"><td><strong>${item.name}</strong>${ovBadge}<br><span style="color:var(--muted);font-size:11.5px;">${item.desc}</span></td><td>${ctrlHtml}</td>${cells}</tr>`;
       };
 
       const makeSubRow = (title, sub, tag, fn) => {
@@ -5290,19 +5374,41 @@
           + `</div>`;
       }).join('');
 
+      const tb = costState.targetBudget || 130000;
+      const diffTb = tb - actCur.grand;
+      const fitsTarget = diffTb >= 0;
+      const fitPills = SCENARIO_META.map(sm => {
+        const g = budgets[sm.id].grand;
+        const ok = g <= tb;
+        return `<span class="fit-pill ${ok?'yes':'no'}" onclick="setScenario('${sm.id}')" title="Click to switch active scenario">${ok?'✓':'×'} ${sm.short} (${fmtK(g)})</span>`;
+      }).join('');
+
       root.innerHTML = `
         <div class="budget-bar">
           <div class="budget-grp">
-            <span class="ctrl-label">Delivery Mode</span>
+            <span class="ctrl-label">Global Labour</span>
             ${labBtns}
           </div>
           <div class="budget-grp">
             <span class="ctrl-label">Spec Tier</span>
             ${specBtns}
           </div>
-          <div class="budget-grp" style="font-size:11.5px;color:var(--muted);">
-            Solar + Battery: <strong style="color:${solarOn?'var(--accent)':'var(--muted)'};">${solarOn?'INCLUDED (+£9.4k)':'OFF (toggle in 3D)'}</strong>
+          <div class="budget-grp">
+            <span class="ctrl-label">Quick Presets</span>
+            ${presetBtns}
           </div>
+          <div class="budget-grp">
+            <span class="ctrl-label">Target Budget</span>
+            ${targetBtns}
+          </div>
+        </div>
+
+        <div class="target-bar ${fitsTarget?'fit':'over'}">
+          <div>
+            <strong>${actMeta.name} (${fmtGBP(actCur.grand)}) vs ${fmtK(tb)} Target:</strong>
+            <strong style="color:${fitsTarget?'#15803d':'#d97706'};margin-left:6px;">${fitsTarget ? fmtGBP(diffTb)+' UNDER budget!' : fmtGBP(-diffTb)+' over — toggle items OFF or Mat. Only below'}</strong>
+          </div>
+          <div>${fitPills}</div>
         </div>
 
         <div class="stat-row" style="margin-top:0; margin-bottom:12px;">
@@ -5333,7 +5439,7 @@
             <thead>
               <tr>
                 <th>SA10 Line Item (incl. 20% VAT where applicable)<br><span style="font-weight:500;text-transform:none;">${spInfo.note}</span></th>
-                <th>Trade / DIY</th>
+                <th>Scope / Labour<br><span style="font-weight:500;text-transform:none;">Click per row</span></th>
                 ${scHeaders}
               </tr>
             </thead>
