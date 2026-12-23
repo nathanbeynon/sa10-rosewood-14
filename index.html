@@ -372,6 +372,7 @@
         <div class="ctrl-group">
           <span class="ctrl-label">Design:</span>
           <button id="sc-vault" onclick="setScenario('vault')">1-St Vaulted</button>
+          <button id="sc-dblDormer" onclick="setScenario('dblDormer')">Double Dormer (1-St)</button>
           <button id="sc-two" class="active" onclick="setScenario('two')">2-St Master (4 Beds Up)</button>
           <button id="sc-twoDormer" onclick="setScenario('twoDormer')">2-St Master + Ext. Dormer</button>
           <button id="sc-flat" onclick="setScenario('flat')">Flat + Skylights</button>
@@ -696,7 +697,7 @@
 
     function setScenario(sc) {
       scenario = sc;
-      ['vault','two','twoDormer','flat','nogar','now'].forEach(id => document.getElementById('sc-'+id).classList.toggle('active', id===sc));
+      ['vault','dblDormer','two','twoDormer','flat','nogar','now'].forEach(id => document.getElementById('sc-'+id).classList.toggle('active', id===sc));
       const h = document.getElementById('st-hub'), hs = document.getElementById('st-hub-sub');
       const g = document.getElementById('st-garden'), gs = document.getElementById('st-garden-sub');
       const gr = document.getElementById('st-gar'), grs = document.getElementById('st-gar-sub');
@@ -708,6 +709,12 @@
         gr.textContent = 'Blended Garage + 3.6×2.8m'; grs.textContent = 'Cedar clad, anthracite trim & patio doors';
         n.textContent = 'Bed 2 Window Check'; ns.textContent = 'Ridge meets Bed 2 S gable window (+£2.5–4k)';
         n.className = 'v amber';
+      } else if (sc === 'dblDormer') {
+        h.textContent = '~58 m² GF + Full E Dormer'; hs.textContent = '1-St vaulted hub + full-length W & E box dormers!';
+        g.textContent = '~99 m² (1,065 sq ft)'; gs.textContent = 'After ext. + 10 m² cedar garden rm';
+        gr.textContent = 'Blended Garage + 3.6×2.8m'; grs.textContent = 'Cedar clad, anthracite trim & patio doors';
+        n.textContent = '~176 m² · Zero Eaves Void!'; ns.textContent = '4 full-height upstairs beds + huge E Master (no 2-St ext.)';
+        n.className = 'v green';
       } else if (sc === 'two') {
         h.textContent = '~58 m² GF + ~24 m² Master'; hs.textContent = '2-storey: open hub below + vaulted Master Suite above!';
         g.textContent = '~99 m² (1,065 sq ft)'; gs.textContent = 'Same garden size + 2× extra internal floor area!';
@@ -2033,15 +2040,23 @@
       }
     }
 
-    function addSolarAndBattery(m, hasVault, showGar, isTwoStorey=false) {
-      // Sleek all-black monocrystalline solar PV arrays (~8.8–10 kWp across East slope, extension roof + tilted garage flat-roof!)
+    function addSolarAndBattery(m, hasVault, showGar, isTwoStorey=false, isDblDormer=false) {
+      // Sleek all-black monocrystalline solar PV arrays (~8.8–10 kWp across East slope/dormer, extension roof + tilted garage flat-roof!)
       const pv = m.get('solid', [1,1], '#0f172a', 1.0, 0.88, 0.0);
       const fr = m.get('solid', [1,1], '#334155', 1.0, 0.4, 0.0);
       const eY = x => 2.72 + (5.95 - 2.72) * ((11.62 - x) / (11.62 - 7.50)) + 0.09;
-      // 1) Main East roof slope — 2 rows north & south of central East bathroom dormer (~8 panels)
-      for (const [z0, z1] of [[12.6, 15.6], [19.0, 22.0]]) {
-        m.quad(fr, [8.05,eY(8.05),z0], [8.05,eY(8.05),z1], [10.65,eY(10.65),z1], [10.65,eY(10.65),z0], 1, 1);
-        m.quad(pv, [8.12,eY(8.12)+0.02,z0+0.08], [8.12,eY(8.12)+0.02,z1-0.08], [10.58,eY(10.58)+0.02,z1-0.08], [10.58,eY(10.58)+0.02,z0+0.08], 1, 1);
+      // 1) Main East roof slope (or low-profile tilted flat-roof array on East Box Dormer in Double Dormer mode!)
+      if (isDblDormer) {
+        for (const gz of [14.2, 16.0, 17.8, 19.6, 21.2]) {
+          m.box(8.55, 5.34, gz - 0.82, 10.95, 5.38, gz - 0.05, 'solid', '#334155');
+          m.quad(fr, [8.52, 5.39, gz], [10.98, 5.39, gz], [10.98, 5.74, gz - 0.84], [8.52, 5.74, gz - 0.84], 1, 1);
+          m.quad(pv, [8.56, 5.41, gz - 0.03], [10.94, 5.41, gz - 0.03], [10.94, 5.76, gz - 0.81], [8.56, 5.76, gz - 0.81], 1, 1);
+        }
+      } else {
+        for (const [z0, z1] of [[12.6, 15.6], [19.0, 22.0]]) {
+          m.quad(fr, [8.05,eY(8.05),z0], [8.05,eY(8.05),z1], [10.65,eY(10.65),z1], [10.65,eY(10.65),z0], 1, 1);
+          m.quad(pv, [8.12,eY(8.12)+0.02,z0+0.08], [8.12,eY(8.12)+0.02,z1-0.08], [10.58,eY(10.58)+0.02,z1-0.08], [10.58,eY(10.58)+0.02,z0+0.08], 1, 1);
+        }
       }
       // 2) Extension roof panels (1-storey vaulted lower strips OR 2-storey continuous East slope!)
       if (isTwoStorey) {
@@ -2079,7 +2094,7 @@
       }
     }
 
-    function buildWalkableMainHouse(m, pal, rf, hasVault, isTwoStorey, hasPitchedVault, isExtDormer=false) {
+    function buildWalkableMainHouse(m, pal, rf, hasVault, isTwoStorey, hasPitchedVault, isExtDormer=false, isDblDormer=false) {
       // SEAMLESS ARCHITECTURAL WHOLE-HOUSE INTERIOR (Minecraft FPS Mode — cutawayMode === 3):
       // True double-skin cavity exterior walls (exterior cladding outside, smooth warm plaster / bathroom porcelain tile + white skirting inside),
       // deep white window sills & reveals, architrave door casings + hinged shaker doors w/ brass handles, sloped ceiling-hugging partitions (zero gaps!),
@@ -2450,38 +2465,59 @@
       m.poly([[3.70,12.55],[6.72,12.55],[6.72,isExtDormer ? 26.64 : 22.00],[3.70,isExtDormer ? 26.64 : 22.00]], 5.34, 'felt', rf.flat, [0.45,0.45]);
       m.poly([[3.80,12.64],[6.66,12.64],[6.66,isExtDormer ? 26.56 : 21.88],[3.80,isExtDormer ? 26.56 : 21.88]], yDorm, 'solid', '#f8fafc', [1,1], 1, 0, 1);
 
-      // Central East Bathroom Dormer (X=11.20, Z=16.16..18.55): flat roof meets East pitched roof at X=8.46!
-      cavityWall('X', 11.20, 1, 16.12, 18.58, 2.72, 5.08, [[16.65,17.95,3.88,4.80,false,2]], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
-      cavityWall('Z', 16.18, -1, 9.98, 11.22, 2.72, 5.08, [], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
-      cavityWall('Z', 18.54,  1, 9.98, 11.22, 2.72, 5.08, [], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
-      m.box(8.46, 5.02, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
-      m.poly([[8.46,16.06],[11.25,16.06],[11.25,18.64],[8.46,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
-      m.poly([[8.55,16.20],[11.14,16.20],[11.14,18.52],[8.55,18.52]], yBathC, 'solid', '#f8fafc', [1,1], 1, 0, 1);
+      // East Dormer: Full-length symmetrical East Box Dormer in Double Dormer mode, OR Central East Bathroom Dormer!
+      const xEast = isDblDormer ? 11.14 : 10.05;
+      if (isDblDormer) {
+        const eDormWins = [[13.40,15.65,3.78,4.90,false,2],[16.65,17.95,3.88,4.80,false,2],[19.45,21.25,3.78,4.90,false,2]];
+        cavityWall('X', 11.20, 1, 12.60, 21.94, 2.72, 5.22, eDormWins, pal.dormTex, pal.dormCol, 'solid', cream);
+        cavityWall('Z', 12.62, -1, 8.65, 11.22, 2.72, 5.22, [], pal.dormTex, pal.dormCol, 'solid', cream);
+        cavityWall('Z', 21.90,  1, 8.35, 11.22, 2.72, 5.22, [], pal.dormTex, pal.dormCol, 'solid', cream);
+        m.box(8.28, 5.22, 12.55, 11.25, 5.34, 22.00, 'solid', pal.trim, { noTop:true });
+        m.poly([[8.28,12.55],[11.25,12.55],[11.25,22.00],[8.28,22.00]], 5.34, 'felt', rf.flat, [0.45,0.45]);
+        m.poly([[8.35,12.64],[11.16,12.64],[11.16,21.88],[8.35,21.88]], yDorm, 'solid', '#f8fafc', [1,1], 1, 0, 1);
+        // Porcelain inner wall lining inside Bathroom section of full-length East Dormer
+        m.box(11.11, yF2, 16.24, 11.14, yDorm, 18.52, 'porcelain', tileCol, { indoor:1 });
+      } else {
+        cavityWall('X', 11.20, 1, 16.12, 18.58, 2.72, 5.08, [[16.65,17.95,3.88,4.80,false,2]], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
+        cavityWall('Z', 16.18, -1, 9.98, 11.22, 2.72, 5.08, [], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
+        cavityWall('Z', 18.54,  1, 9.98, 11.22, 2.72, 5.08, [], pal.dormTex, pal.dormCol, 'porcelain', tileCol, false);
+        m.box(8.46, 5.02, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
+        m.poly([[8.46,16.06],[11.25,16.06],[11.25,18.64],[8.46,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
+        m.poly([[8.55,16.20],[11.14,16.20],[11.14,18.52],[8.55,18.52]], yBathC, 'solid', '#f8fafc', [1,1], 1, 0, 1);
+      }
 
       // Exact 1st-Floor Interior Ceiling Profile yCeil1F(x, inBathZone):
-      //   X <= 6.65: 5.10m | X = 7.50 (ridge): 5.76m | X > 7.50: slopes at 39.6° down to 3.82m at X=10.05 (or flat 4.96m for X >= 8.55 in Bath!)
+      //   X <= 6.65: 5.10m | X = 7.50 (ridge): 5.76m | X > 7.50: flat 5.10m for X >= 8.35 in Double Dormer, else slopes at 39.6° down to 3.82m at X=10.05 (or flat 4.96m in Bath!)
       const yCeil = (x, bath=false) => {
         if (x <= 6.65) return yDorm;
         if (x <= 7.50) return yDorm + (5.76 - yDorm) * ((x - 6.65) / (7.50 - 6.65));
+        if (isDblDormer) {
+          if (x >= 8.35) return yDorm;
+          return 5.76 - (5.76 - yDorm) * ((x - 7.50) / (8.35 - 7.50));
+        }
         const ys = 5.76 - (5.76 - 3.82) * ((x - 7.50) / (10.05 - 7.50));
         return (bath && x >= 8.55) ? yBathC : ys;
       };
       const bCeil = m.get('solid', [1,1], '#f8fafc', 1, 0, 0, 1);
       m.quad(bCeil, [6.65,yDorm,12.24],[6.65,yDorm,22.40],[7.50,5.76,22.40],[7.50,5.76,12.24], 1, 1);
-      m.quad(bCeil, [7.50,5.76,12.24],[7.50,5.76,16.24],[10.06,3.82,16.24],[10.06,3.82,12.24], 1, 1);
-      m.quad(bCeil, [7.50,5.76,16.24],[7.50,5.76,18.52],[8.55,yBathC,18.52],[8.55,yBathC,16.24], 1, 1);
-      m.quad(bCeil, [7.50,5.76,18.52],[7.50,5.76,22.40],[10.06,3.82,22.40],[10.06,3.82,18.52], 1, 1);
-      // In 1-St Vaulted mode, give Bed 2 a bright East-slope Velux skylight window!
-      if (hasPitchedVault) {
-        const vel2 = m.get('solid', [1,1], '#bae6fd', 0.92, 0.85, 0.45, 1);
-        m.quad(vel2, [8.25,yCeil(8.25)-0.02,20.15],[8.25,yCeil(8.25)-0.02,21.25],[9.35,yCeil(9.35)-0.02,21.25],[9.35,yCeil(9.35)-0.02,20.15], 1, 1);
+      if (isDblDormer) {
+        m.quad(bCeil, [7.50,5.76,12.24],[7.50,5.76,22.40],[8.35,yDorm,22.40],[8.35,yDorm,12.24], 1, 1);
+      } else {
+        m.quad(bCeil, [7.50,5.76,12.24],[7.50,5.76,16.24],[10.06,3.82,16.24],[10.06,3.82,12.24], 1, 1);
+        m.quad(bCeil, [7.50,5.76,16.24],[7.50,5.76,18.52],[8.55,yBathC,18.52],[8.55,yBathC,16.24], 1, 1);
+        m.quad(bCeil, [7.50,5.76,18.52],[7.50,5.76,22.40],[10.06,3.82,22.40],[10.06,3.82,18.52], 1, 1);
+        // In 1-St Vaulted mode (without East Dormer), give Bed 2 a bright East-slope Velux skylight window!
+        if (hasPitchedVault) {
+          const vel2 = m.get('solid', [1,1], '#bae6fd', 0.92, 0.85, 0.45, 1);
+          m.quad(vel2, [8.25,yCeil(8.25)-0.02,20.15],[8.25,yCeil(8.25)-0.02,21.25],[9.35,yCeil(9.35)-0.02,21.25],[9.35,yCeil(9.35)-0.02,20.15], 1, 1);
+        }
       }
 
       // Helper for 100% Ceiling-Hugging Sloped Transverse Walls along Z (eliminates ALL triangular gaps over upstairs walls!)
       const slopedWallZ = (zPos, th, x0, x1, doors=[], colA=cream, colB=cream, bath=false) => {
         // Break x0..x1 at every ceiling kink (6.65, 7.50, 8.55) AND every door/window edge so top meets yCeil(x) exactly!
         const pts = new Set([x0, x1]);
-        for (const k of [6.65, 7.50, 8.55]) if (k > x0+0.01 && k < x1-0.01) pts.add(k);
+        for (const k of [6.65, 7.50, 8.35, 8.55]) if (k > x0+0.01 && k < x1-0.01) pts.add(k);
         for (const d of doors) { if (d[0]>x0) pts.add(d[0]); if (d[1]<x1) pts.add(d[1]); }
         const xs = [...pts].sort((a,b)=>a-b), hs = th * 0.5;
         const bA = m.get('solid', [1,1], colA, 1, 0, 0, 1); // North face
@@ -2518,8 +2554,9 @@
         }
       };
 
-      // North Gable Interior Wall (Z=12.26, X=6.65..10.05) WITH REAL SEE-THROUGH BED 1 GABLE WINDOW (X=6.85..8.55, Y=3.55..4.68)!
-      slopedWallZ(12.26, 0.12, 6.65, 10.05, [[6.85, 8.55, 3.55, 4.68, false]]);
+      // North Gable Interior Wall (Z=12.26) WITH REAL SEE-THROUGH BED 1 GABLE WINDOW (X=6.85..8.55, Y=3.55..4.68)!
+      slopedWallZ(12.26, 0.12, 6.65, isDblDormer ? 8.65 : 10.05, [[6.85, 8.55, 3.55, 4.68, false]]);
+      if (isDblDormer) partWall('X', 8.65, 0.12, 12.26, 12.64, yF2, yDorm, []); // Clean recessed bay cheek into East Dormer!
       // White window tunnel reveal & sill connecting interior Z=12.34 to exterior gable Z=12.14 + real glazed mullions!
       m.box(6.81, 3.53, 12.12, 8.59, 3.58, 12.34, 'solid', '#ffffff', { indoor:1 });
       m.box(6.81, 4.65, 12.12, 8.59, 4.70, 12.34, 'solid', '#ffffff', { indoor:1 });
@@ -2532,8 +2569,12 @@
       rad('X', 3.89, hasVault ? 17.32 : 16.68, hasVault ? 18.04 : 17.52, yF2); // Landing under West Dormer window
       rad('X', 3.89, 19.80, 21.00, yF2); // Bed 4 under West Dormer window
       if (isExtDormer) rad('X', 3.89, 23.60, 25.00, yF2); // Master Suite under West Dormer window
+      if (isDblDormer) {
+        rad('X', 11.08, 13.65, 15.35, yF2); // Expanded Bed 1 under East Dormer window
+        rad('X', 11.08, 19.65, 21.05, yF2); // Expanded Bed 2 under East Dormer window
+      }
 
-      // South Gable Interior Wall (Z=22.36, X=6.65..10.05) when NOT 2-Storey (2-Storey uses buildTwoStoreyMasterInterior's Z=22.45 doorway wall!)
+      // South Gable Interior Wall (Z=22.36) when NOT 2-Storey (2-Storey uses buildTwoStoreyMasterInterior's Z=22.45 doorway wall!)
       if (!isTwoStorey) {
         if (!hasPitchedVault) {
           // Flat + Skylights & As-Is: Real see-through Bed 2 South gable window overlooking garden!
@@ -2546,18 +2587,24 @@
           m.box(6.86, 3.58, 22.58, 8.54, 4.65, 22.61, 'solid', glCol, { alpha:0.24, shiny:0.90 });
           rad('Z', 22.25, 7.05, 8.35, yF2);
         } else {
-          // 1-St Vaulted: Solid plastered South wall cleanly sealing Bed 2 from the 5.73m vaulted roof peak!
-          slopedWallZ(22.36, 0.12, 6.65, 10.05, []);
+          // 1-St Vaulted & Double Dormer: Solid plastered South wall cleanly sealing Bed 2 from the 5.73m vaulted roof peak!
+          slopedWallZ(22.36, 0.12, 6.65, isDblDormer ? 8.35 : 10.05, []);
+          if (isDblDormer) partWall('X', 8.35, 0.12, 21.90, 22.36, yF2, yDorm, []); // Clean recessed bay cheek into East Dormer!
         }
       }
 
       // --- E. FIRST FLOOR ROOMS, SLOPED PARTITIONS, DOORS & COMPLETE FURNISHINGS (Y=2.725..5.76) ---
       m.poly([[3.82,12.66],[6.65,12.66],[6.65,zLN],[3.82,zLN]], yF2, 'carpet', '#c7d2fe', [1.1,1.1], 1, 0, 1); // Bed 3
-      m.poly([[6.65,12.30],[10.05,12.30],[10.05,16.24],[6.65,16.24]], yF2, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1
+      if (isDblDormer) {
+        m.poly([[6.65,12.30],[8.65,12.30],[8.65,12.66],[6.65,12.66]], yF2, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1 N window bay
+        m.poly([[6.65,12.66],[11.14,12.66],[11.14,16.24],[6.65,16.24]], yF2, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Expanded Bed 1 (Full E Dormer!)
+      } else {
+        m.poly([[6.65,12.30],[10.05,12.30],[10.05,16.24],[6.65,16.24]], yF2, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1
+      }
       if (hasVault) m.poly([[6.65,16.24],[8.75,16.24],[8.75,17.10],[6.65,17.10]], yF2, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1 SW entry
       m.poly([[3.82,zLN],[8.75,zLN],[8.75,18.25],[3.82,18.25]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing N
       m.poly([[6.62,18.25],[8.75,18.25],[8.75,19.16],[6.62,19.16]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E
-      m.poly([[8.75,18.54],[10.05,18.54],[10.05,19.16],[8.75,19.16]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E corner nook
+      m.poly([[8.75,18.54],[xEast,18.54],[xEast,19.16],[8.75,19.16]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E corner nook
       m.poly([[6.65,19.16],[7.55,19.16],[7.55,20.04],[6.65,20.04]], yF2, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing Alcove
       m.poly([[3.82,19.16],[6.65,19.16],[6.65,isExtDormer ? 22.40 : 21.86],[3.82,isExtDormer ? 22.40 : 21.86]], yF2, 'carpet', '#bae6fd', [1.1,1.1], 1, 0, 1); // Bed 4
       m.poly([[8.75,16.22],[11.12,16.22],[11.12,18.50],[8.75,18.50]], yF2, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1); // Family Bath
@@ -2566,6 +2613,10 @@
         m.poly([[6.65,20.04],[7.55,20.04],[7.55,22.45],[6.65,22.45]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
         m.poly([[8.25,21.05],[10.05,21.05],[10.05,22.45],[8.25,22.45]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
         m.poly([[8.25,19.16],[10.05,19.16],[10.05,21.05],[8.25,21.05]], yF2, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1);
+      } else if (isDblDormer) {
+        m.poly([[7.55,19.16],[11.14,19.16],[11.14,21.88],[7.55,21.88]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Expanded Bed 2 (Full E Dormer!)
+        m.poly([[6.65,20.04],[7.55,20.04],[7.55,21.88],[6.65,21.88]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+        m.poly([[6.65,21.88],[8.35,21.88],[8.35,22.34],[6.65,22.34]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Bed 2 S bay
       } else {
         m.poly([[7.55,19.16],[10.05,19.16],[10.05,22.34],[7.55,22.34]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
         m.poly([[6.65,20.04],[7.55,20.04],[7.55,22.34],[6.65,22.34]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
@@ -2581,40 +2632,54 @@
         m.box(sx-0.013, yF2+0.06, 18.225, sx+0.013, yF2+0.88, 18.255, 'solid', '#1e2530', { indoor:1 });
       }
 
-      // East 1.10m Knee Walls w/ Eaves Storage Cupboard Doors + Skirting
-      m.box(10.00, yF2, 12.26, 10.10, 3.84, 16.30, 'solid', cream, { indoor:1 });
-      m.box(10.00, yF2, 18.54, 10.10, 3.84, isTwoStorey ? 22.45 : 22.38, 'solid', cream, { indoor:1 });
-      m.box(9.985, yF2, 12.30, 10.005, yF2+0.095, 16.25, 'solid', '#ffffff', { indoor:1 });
-      m.box(9.975, yF2+0.12, 13.05, 10.00, yF2+0.86, 13.85, 'solid', '#ffffff', { indoor:1 }); // Bed 1 eaves hatch
-      if (!isTwoStorey) m.box(9.975, yF2+0.12, 20.15, 10.00, yF2+0.86, 20.95, 'solid', '#ffffff', { indoor:1 });
+      // East 1.10m Knee Walls w/ Eaves Storage Cupboard Doors + Skirting (omitted in Double Dormer — full-height East wall!)
+      if (!isDblDormer) {
+        m.box(10.00, yF2, 12.26, 10.10, 3.84, 16.30, 'solid', cream, { indoor:1 });
+        m.box(10.00, yF2, 18.54, 10.10, 3.84, isTwoStorey ? 22.45 : 22.38, 'solid', cream, { indoor:1 });
+        m.box(9.985, yF2, 12.30, 10.005, yF2+0.095, 16.25, 'solid', '#ffffff', { indoor:1 });
+        m.box(9.975, yF2+0.12, 13.05, 10.00, yF2+0.86, 13.85, 'solid', '#ffffff', { indoor:1 }); // Bed 1 eaves hatch
+        if (!isTwoStorey) m.box(9.975, yF2+0.12, 20.15, 10.00, yF2+0.86, 20.95, 'solid', '#ffffff', { indoor:1 });
+      }
 
       // 100% Ceiling-Hugging Sloped & Longitudinal Partitions (ZERO gaps over any wall!)
       partWall('X', 6.65, 0.12, 12.26, zLN, yF2, yDorm, []); // Bed 3 / Bed 1 spine sealed flush under yDorm (5.10m)
       slopedWallZ(zLN, 0.12, 3.82, 8.75, [[5.32,6.14,yF2,yF2+2.06,true,0,-1],[7.32,8.14,yF2,yF2+2.06,true,1,-1]]);
-      slopedWallZ(16.24, 0.10, 8.75, 10.05, [], cream, tileCol, true); // Bed 1 <-> Bathroom stays at Z=16.24!
-      slopedWallZ(18.52, 0.10, 8.75, 10.05, [], tileCol, cream, true); // Bathroom <-> Landing E inner partition
+      slopedWallZ(16.24, 0.10, 8.75, xEast, [], cream, tileCol, true); // Bed 1 <-> Bathroom stays at Z=16.24!
+      slopedWallZ(18.52, 0.10, 8.75, xEast, [], tileCol, cream, true); // Bathroom <-> Landing E inner partition
       const bathDoorFPS = hasVault ? [17.34, 18.08] : [17.16, 17.94];
-      partWall('X', 8.75, 0.12, 16.20, 18.54, yF2, yBathC, [[bathDoorFPS[0],bathDoorFPS[1],0,1,'#ffffff']], cream, 2.04);
-      slopedWallZ(19.16, 0.12, 6.62, 10.05, [[6.71,7.49,yF2,yF2+2.12,false]], cream, cream);
+      partWall('X', 8.75, 0.12, 16.20, 18.54, yF2, isDblDormer ? yDorm : yBathC, [[bathDoorFPS[0],bathDoorFPS[1],0,1,'#ffffff']], cream, 2.04);
+      slopedWallZ(19.16, 0.12, 6.62, xEast, [[6.71,7.49,yF2,yF2+2.12,false]], cream, cream);
       m.box(6.71, yF2+2.10, 19.10, 7.49, yF2+2.14, 19.22, 'solid', cream, { indoor:1 });
       if (isTwoStorey) m.box(8.30, yF2, 19.215, 10.00, yCeil(9.15)-0.02, 19.23, 'porcelain', tileCol, { indoor:1 });
       partWall('X', 6.65, 0.12, 19.10, isTwoStorey ? 22.45 : 22.38, yF2, yDorm, [[19.24,19.96,1,-1]]); // Bed 4 / Alcove spine
       partWall('X', 7.55, 0.12, 19.10, 20.10, yF2, yCeil(7.55), [[19.24,19.96,0,0]]); // Open cased archway into Master Dressing / Bed 2!
       slopedWallZ(20.04, 0.12, 6.65, 7.55, []);
 
-      // Complete Single Bedroom Furnishings (UK Single Beds + Wardrobes + Chests of Drawers + Study Desks & Chairs!)
-      // Bed 1 (North Gable): Single bed + bedside + double wardrobe + chest of drawers + study desk & proper chair under N gable window!
-      m.poly([[7.30,13.35],[9.65,13.35],[9.65,15.30],[7.30,15.30]], yF2+0.008, 'fabric', '#dcd4c8', [1.4,1.4], 1, 0, 1);
-      m.bed(8.98, yF2, 14.32, 0.94, 1.94, 'E', '#5c2c16', '#e2c07d');
-      m.box(9.55, yF2, 13.36, 9.95, yF2+0.48, 13.76, 'wood', '#6e3b1e', { indoor:1 });
-      m.box(9.70, yF2+0.48, 13.50, 9.82, yF2+0.68, 13.62, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
-      m.box(6.72, yF2, 12.90, 7.24, yF2+2.12, 14.70, 'solid', '#ebe6dc', { indoor:1 });
-      m.box(9.38, yF2, 15.10, 9.95, yF2+0.84, 15.96, 'wood', '#a67242', { indoor:1 });
-      m.box(7.36, yF2+0.72, 12.40, 8.70, yF2+0.76, 12.92, 'wood', '#b67d46', { shiny:0.18, indoor:1 });
-      for (const lx of [7.42, 8.60]) m.box(lx, yF2, 12.46, lx+0.045, yF2+0.72, 12.86, 'solid', '#1e2530', { indoor:1 });
-      for (const [cx,cz] of [[7.86,13.06],[8.20,13.06],[7.86,13.40],[8.20,13.40]]) m.box(cx, yF2, cz, cx+0.035, yF2+0.42, cz+0.035, 'wood', '#8c5a32', { indoor:1 });
-      m.box(7.84, yF2+0.42, 13.04, 8.25, yF2+0.47, 13.45, 'fabric', '#475569', { indoor:1 });
-      m.box(7.84, yF2+0.47, 13.40, 8.25, yF2+0.84, 13.46, 'fabric', '#334155', { indoor:1 });
+      // Complete Bedroom Furnishings (Expanded King Master Bed 1 & Double Bed 2 in Double Dormer; Single rooms in standard modes!)
+      if (isDblDormer) {
+        // Bed 1 (Full-Height East Dormer Master Suite — 4.5m wide!): King bed + dual nightstands + full double wardrobe + drawers + N bay desk!
+        m.poly([[8.35,13.25],[10.85,13.25],[10.85,15.55],[8.35,15.55]], yF2+0.008, 'fabric', '#dcd4c8', [1.4,1.4], 1, 0, 1);
+        m.bed(9.92, yF2, 14.38, 1.56, 2.02, 'E', '#5c2c16', '#e2c07d');
+        m.box(10.55, yF2, 13.06, 11.02, yF2+0.48, 13.48, 'wood', '#6e3b1e', { indoor:1 });
+        m.box(10.72, yF2+0.48, 13.20, 10.84, yF2+0.68, 13.32, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+        m.box(10.55, yF2, 15.26, 11.02, yF2+0.48, 15.68, 'wood', '#6e3b1e', { indoor:1 });
+        m.box(6.72, yF2, 12.90, 7.28, yF2+2.16, 15.20, 'solid', '#ebe6dc', { indoor:1 });
+        m.box(8.85, yF2, 15.66, 9.75, yF2+0.84, 16.16, 'wood', '#a67242', { indoor:1 });
+        m.box(7.36, yF2+0.72, 12.40, 8.58, yF2+0.76, 12.92, 'wood', '#b67d46', { shiny:0.18, indoor:1 });
+        for (const lx of [7.42, 8.48]) m.box(lx, yF2, 12.46, lx+0.045, yF2+0.72, 12.86, 'solid', '#1e2530', { indoor:1 });
+      } else {
+        m.poly([[7.30,13.35],[9.65,13.35],[9.65,15.30],[7.30,15.30]], yF2+0.008, 'fabric', '#dcd4c8', [1.4,1.4], 1, 0, 1);
+        m.bed(8.98, yF2, 14.32, 0.94, 1.94, 'E', '#5c2c16', '#e2c07d');
+        m.box(9.55, yF2, 13.36, 9.95, yF2+0.48, 13.76, 'wood', '#6e3b1e', { indoor:1 });
+        m.box(9.70, yF2+0.48, 13.50, 9.82, yF2+0.68, 13.62, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+        m.box(6.72, yF2, 12.90, 7.24, yF2+2.12, 14.70, 'solid', '#ebe6dc', { indoor:1 });
+        m.box(9.38, yF2, 15.10, 9.95, yF2+0.84, 15.96, 'wood', '#a67242', { indoor:1 });
+        m.box(7.36, yF2+0.72, 12.40, 8.70, yF2+0.76, 12.92, 'wood', '#b67d46', { shiny:0.18, indoor:1 });
+        for (const lx of [7.42, 8.60]) m.box(lx, yF2, 12.46, lx+0.045, yF2+0.72, 12.86, 'solid', '#1e2530', { indoor:1 });
+        for (const [cx,cz] of [[7.86,13.06],[8.20,13.06],[7.86,13.40],[8.20,13.40]]) m.box(cx, yF2, cz, cx+0.035, yF2+0.42, cz+0.035, 'wood', '#8c5a32', { indoor:1 });
+        m.box(7.84, yF2+0.42, 13.04, 8.25, yF2+0.47, 13.45, 'fabric', '#475569', { indoor:1 });
+        m.box(7.84, yF2+0.47, 13.40, 8.25, yF2+0.84, 13.46, 'fabric', '#334155', { indoor:1 });
+      }
       // Bed 3 (West Dormer N): Headboard cleanly on solid North wall (100% clear of West dormer window & radiator!)
       m.bed(4.92, yF2, 13.70, 0.94, 1.92, 'N', '#1e293b', '#e2a3b7');
       m.box(3.92, yF2, 12.74, 4.32, yF2+0.48, 13.14, 'wood', '#334155', { indoor:1 });
@@ -2689,8 +2754,16 @@
         m.box(8.36, yF2+1.00, 20.26, 8.41, yF2+1.36, 20.60, 'fabric', '#475569', { ts:[2,2], indoor:1 });
         m.box(9.48, yF2, 20.28, 9.96, yF2+0.42, 20.72, 'solid', '#ffffff', { indoor:1 });
         m.box(9.72, yF2+0.42, 20.28, 9.98, yF2+0.82, 20.72, 'solid', '#ffffff', { indoor:1 });
+      } else if (isDblDormer) {
+        // Expanded Bed 2 (Full-Height East Dormer Double — 4.5m wide!): Double bed + bedside + wardrobe + drawers + study desk!
+        m.bed(9.92, yF2, 20.55, 1.38, 1.96, 'E', '#b46927', '#f1f5f9');
+        m.box(10.55, yF2, 19.32, 11.02, yF2+0.48, 19.72, 'wood', '#8c5a32', { indoor:1 });
+        m.box(10.72, yF2+0.48, 19.46, 10.84, yF2+0.68, 19.58, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+        m.box(6.72, yF2, 20.12, 7.26, yF2+2.12, 21.65, 'solid', '#ebe6dc', { indoor:1 }); // Full wardrobe
+        m.box(8.85, yF2, 21.30, 9.75, yF2+0.84, 21.82, 'wood', '#a67242', { indoor:1 }); // Chest of drawers
+        m.box(7.38, yF2+0.72, 21.76, 8.28, yF2+0.76, 22.24, 'wood', '#b67d46', { shiny:0.18, indoor:1 }); // Study desk in S bay
+        for (const lx of [7.42, 8.18]) m.box(lx, yF2, 21.80, lx+0.045, yF2+0.72, 22.18, 'solid', '#1e2530', { indoor:1 });
       } else {
-        // Bed 2 (South Gable single room): Single bed + bedside + wardrobe + chest of drawers + study desk!
         m.bed(8.98, yF2, 20.75, 0.94, 1.94, 'E', '#b46927', '#f1f5f9');
         m.box(9.55, yF2, 19.78, 9.95, yF2+0.48, 20.16, 'wood', '#8c5a32', { indoor:1 });
         m.box(9.70, yF2+0.48, 19.92, 9.82, yF2+0.68, 20.04, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
@@ -2712,9 +2785,10 @@
       const isFlatExt = (scenario === 'flat');
       const isTwoStorey = (scenario === 'two' || scenario === 'twoDormer');
       const isExtDormer = (scenario === 'twoDormer');
-      const hasPitchedVault = (scenario === 'vault' || scenario === 'nogar');
+      const isDblDormer = (scenario === 'dblDormer');
+      const hasPitchedVault = (scenario === 'vault' || scenario === 'nogar' || isDblDormer);
       const showGar = (scenario !== 'nogar');
-      const blendGar = (scenario === 'vault' || scenario === 'flat' || isTwoStorey);
+      const blendGar = (scenario === 'vault' || scenario === 'flat' || isTwoStorey || isDblDormer);
       const showGardenRm = (scenario !== 'now');
 
       // 1. Extended Welsh valley horizon apron + ROSEWOOD CLOSE CUL-DE-SAC ROAD & PAVEMENT (NORTH)
@@ -3160,7 +3234,7 @@
           m.win('E', 11.40, 16.65, 18.25, 0.98, 2.04, 2, null, pal.frame);
         } else {
           // FULL WALKABLE WHOLE-HOUSE INTERIOR (Minecraft FPS Mode): Hollow walls, see-through windows, open front/back doors, walkable 13-tread stairs & full 1st floor!
-          buildWalkableMainHouse(m, pal, rf, hasVault, isTwoStorey, hasPitchedVault, isExtDormer);
+          buildWalkableMainHouse(m, pal, rf, hasVault, isTwoStorey, hasPitchedVault, isExtDormer, isDblDormer);
         }
 
         // Main Roof + Ridge Chimney Stack (verified Aug 2025 Street View) + Gutters & Downpipes
@@ -3178,11 +3252,18 @@
           const wStripEnd = isExtDormer ? 22.40 : 21.96;
           m.quad(br, [3.38,2.72,12.60],[3.38,2.72,wStripEnd],[3.76,rY(3.76),wStripEnd],[3.76,rY(3.76),12.60], isExtDormer ? 9.8 : 9.4, 0.6);
           m.quad(br, [6.70,rY(6.70),12.60],[6.70,rY(6.70),wStripEnd],[7.50,5.95,wStripEnd],[7.50,5.95,12.60], isExtDormer ? 9.8 : 9.4, 0.9);
-          // East slope cut cleanly around Central East Bathroom Dormer (X=8.46..11.22, Z=16.08..18.62)!
-          m.quad(br, [7.50,5.95,11.98],[7.50,5.95,16.10],[11.62,2.72,16.10],[11.62,2.72,11.98], 4.1, 5.2);
-          m.quad(br, [7.50,5.95,18.60],[7.50,5.95,rzEnd],[11.62,2.72,rzEnd],[11.62,2.72,18.60], 4.0, 5.2);
-          m.quad(br, [7.50,5.95,16.10],[7.50,5.95,18.60],[8.48,rY(8.48),18.60],[8.48,rY(8.48),16.10], 2.5, 1.4);
-          m.quad(br, [11.20,rY(11.20),16.10],[11.20,rY(11.20),18.60],[11.62,2.72,18.60],[11.62,2.72,16.10], 2.5, 0.6);
+          // East slope cut cleanly around Full-Length East Box Dormer (in Double Dormer) OR Central East Bathroom Dormer!
+          if (isDblDormer) {
+            m.quad(br, [7.50,5.95,11.98],[7.50,5.95,12.62],[11.62,2.72,12.62],[11.62,2.72,11.98], 0.7, 5.2);
+            m.quad(br, [7.50,5.95,21.92],[7.50,5.95,rzEnd],[11.62,2.72,rzEnd],[11.62,2.72,21.92], 0.7, 5.2);
+            m.quad(br, [7.50,5.95,12.60],[7.50,5.95,21.94],[8.30,rY(8.30),21.94],[8.30,rY(8.30),12.60], 9.4, 0.9);
+            m.quad(br, [11.20,rY(11.20),12.60],[11.20,rY(11.20),21.94],[11.62,2.72,21.94],[11.62,2.72,12.60], 9.4, 0.6);
+          } else {
+            m.quad(br, [7.50,5.95,11.98],[7.50,5.95,16.10],[11.62,2.72,16.10],[11.62,2.72,11.98], 4.1, 5.2);
+            m.quad(br, [7.50,5.95,18.60],[7.50,5.95,rzEnd],[11.62,2.72,rzEnd],[11.62,2.72,18.60], 4.0, 5.2);
+            m.quad(br, [7.50,5.95,16.10],[7.50,5.95,18.60],[8.48,rY(8.48),18.60],[8.48,rY(8.48),16.10], 2.5, 1.4);
+            m.quad(br, [11.20,rY(11.20),16.10],[11.20,rY(11.20),18.60],[11.62,2.72,18.60],[11.62,2.72,16.10], 2.5, 0.6);
+          }
           // North gable triangle & (when !isTwoStorey) South gable triangle WITH REAL WINDOW CUTOUTS so Bed 1 & Bed 2 look straight outside!
           const extGableCut = (gz, hasWin) => {
             if (!hasWin) {
@@ -3251,13 +3332,23 @@
           m.win('W', 3.75, 19.45, 21.25, 3.82, 4.92, 2, null, pal.frame);
           if (isExtDormer) m.win('W', 3.75, 23.40, 25.20, 3.78, 4.90, 2, null, pal.frame);
 
-          m.box(8.85, 3.40, 16.10, 11.20, 5.08, 18.60, pal.dormTex, pal.dormCol, { ts:[0.6,0.6], noTop:true });
-          m.box(8.82, 5.08, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
-          m.poly([[8.82,16.06],[11.25,16.06],[11.25,18.64],[8.82,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
-          m.win('E', 11.20, 16.65, 17.95, 3.92, 4.82, 2, null, pal.frame);
+          if (isDblDormer) {
+            // Symmetrical Full-Length East Box Dormer (matches West Box Dormer!)
+            m.box(7.85, 3.10, 12.60, 11.20, 5.22, 21.95, pal.dormTex, pal.dormCol, { ts:[0.62,0.62], noTop:true });
+            m.box(7.80, 5.22, 12.55, 11.25, 5.34, 22.00, 'solid', pal.trim, { noTop:true });
+            m.poly([[7.80,12.55],[11.25,12.55],[11.25,22.00],[7.80,22.00]], 5.34, 'felt', rf.flat, [0.45,0.45]);
+            m.win('E', 11.20, 13.40, 15.65, 3.82, 4.92, 2, null, pal.frame);
+            m.win('E', 11.20, 16.65, 17.95, 3.92, 4.82, 2, null, pal.frame);
+            m.win('E', 11.20, 19.45, 21.25, 3.82, 4.92, 2, null, pal.frame);
+          } else {
+            m.box(8.85, 3.40, 16.10, 11.20, 5.08, 18.60, pal.dormTex, pal.dormCol, { ts:[0.6,0.6], noTop:true });
+            m.box(8.82, 5.08, 16.06, 11.25, 5.20, 18.64, 'solid', pal.trim, { noTop:true });
+            m.poly([[8.82,16.06],[11.25,16.06],[11.25,18.64],[8.82,18.64]], 5.20, 'felt', rf.flat, [0.5,0.5]);
+            m.win('E', 11.20, 16.65, 17.95, 3.92, 4.82, 2, null, pal.frame);
+          }
         }
 
-        if (solarOn) addSolarAndBattery(m, hasPitchedVault, showGar, isTwoStorey);
+        if (solarOn) addSolarAndBattery(m, hasPitchedVault, showGar, isTwoStorey, isDblDormer);
 
         if (hasVault) {
           if (isTwoStorey) {
@@ -3387,15 +3478,22 @@
         const yF=2.72, yW=4.18, yKnee=3.84, cream='#f4efe7';
         const zLN = hasVault ? 17.10 : 16.30;
         const zBathN = hasVault ? 16.24 : 16.30;
+        const xEastD = isDblDormer ? 11.18 : 10.05;
+        const yEastW = isDblDormer ? yW : yKnee;
         m.box(3.60, 0.0, 12.20, 11.40, 2.70, isTwoStorey ? 26.58 : 22.40, pal.wallTex, pal.wallCol);
         // First-Floor Carpets & Flooring — WITH TRUE OPEN STAIRWELL CUTOUT AT X=4.05..6.60, Z=18.25..19.15!!
         m.poly([[3.75,12.62],[6.65,12.62],[6.65,zLN],[3.75,zLN]], yF, 'carpet', '#c7d2fe', [1.1,1.1], 1, 0, 1); // Bed 3 (W Dormer N)
-        m.poly([[6.65,12.35],[10.05,12.35],[10.05,zBathN],[6.65,zBathN]], yF, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1 (N Gable)
+        if (isDblDormer) {
+          m.poly([[6.65,12.35],[8.65,12.35],[8.65,12.62],[6.65,12.62]], yF, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1);
+          m.poly([[6.65,12.62],[11.18,12.62],[11.18,zBathN],[6.65,zBathN]], yF, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Expanded Bed 1!
+        } else {
+          m.poly([[6.65,12.35],[10.05,12.35],[10.05,zBathN],[6.65,zBathN]], yF, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1 (N Gable)
+        }
         if (hasVault) m.poly([[6.65,16.24],[8.75,16.24],[8.75,17.10],[6.65,17.10]], yF, 'carpet', '#e8e0d4', [1.1,1.1], 1, 0, 1); // Bed 1 SW entry
         // Landing split cleanly AROUND the open stairwell void (X=4.05..6.60, Z=18.25..19.15 stays 100% OPEN!):
         m.poly([[3.75,zLN],[8.75,zLN],[8.75,18.25],[3.75,18.25]], yF, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing North walkway
         m.poly([[6.65,18.25],[8.75,18.25],[8.75,19.15],[6.65,19.15]], yF, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing East top-of-stairs hub
-        m.poly([[8.75,18.54],[10.05,18.54],[10.05,19.15],[8.75,19.15]], yF, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E corner nook
+        m.poly([[8.75,18.54],[xEastD,18.54],[xEastD,19.15],[8.75,19.15]], yF, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing E corner nook
         m.poly([[6.65,19.15],[7.55,19.15],[7.55,20.04],[6.65,20.04]], yF, 'carpet', '#e2d9cb', [1.1,1.1], 1, 0, 1); // Landing South alcove
         m.poly([[3.75,18.25],[4.52,18.25],[4.52,19.15],[3.75,19.15]], yF, 'wood', '#9a846e', [0.8,0.8], 1, 0, 1);   // Airing/Boiler cupboard beside stairs
         // Visible bright Ground-Floor hallway landing at bottom of stairwell pit + ACTUAL 13 OAK TREADS descending down into Ground Floor!
@@ -3414,25 +3512,31 @@
           m.poly([[6.65,20.04],[7.55,20.04],[7.55,22.35],[6.65,22.35]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
           m.poly([[8.25,21.05],[10.05,21.05],[10.05,22.35],[8.25,22.35]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
           m.poly([[8.25,19.15],[10.05,19.15],[10.05,21.05],[8.25,21.05]], yF, 'porcelain', '#d7e2ea', [0.85,0.85], 1, 0, 1); // Luxury Master En-Suite!
+        } else if (isDblDormer) {
+          m.poly([[7.55,19.15],[11.18,19.15],[11.18,21.90],[7.55,21.90]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Expanded Bed 2 (Full E Dormer!)
+          m.poly([[6.65,20.04],[7.55,20.04],[7.55,22.25],[6.65,22.25]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
+          m.poly([[7.55,21.90],[8.35,21.90],[8.35,22.25],[7.55,22.25]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
         } else {
           m.poly([[7.55,19.15],[10.05,19.15],[10.05,22.25],[7.55,22.25]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1); // Bed 2 (S Gable E)
           m.poly([[6.65,20.04],[7.55,20.04],[7.55,22.25],[6.65,22.25]], yF, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);   // Bed 2 (S Gable W)
         }
 
-        // <1.5m restricted headroom floor markers + Low East Eaves Storage voids (X=10.05..11.32)
-        m.poly([[9.56,12.40],[9.63,12.40],[9.63,zBathN-0.05],[9.56,zBathN-0.05]], yF+0.015, 'solid', '#d97706', [1,1], 0.55, 1, 1);
-        m.poly([[9.56,18.60],[9.63,18.60],[9.63,22.20],[9.56,22.20]], yF+0.015, 'solid', '#d97706', [1,1], 0.55, 1, 1);
-        m.poly([[10.05,12.35],[11.32,12.35],[11.32,16.30],[10.05,16.30]], yF, 'wood', '#7a6856', [0.8,0.8], 1, 0, 1);
-        m.poly([[10.05,18.55],[11.32,18.55],[11.32,22.25],[10.05,22.25]], yF, 'wood', '#7a6856', [0.8,0.8], 1, 0, 1);
-
-        // TRUE 39.6° SLOPED EAST ROOF EAVES SKIRT + WEST-DORMER NORTH/SOUTH EAVES SKIRTS
+        // <1.5m restricted headroom floor markers + Low East Eaves Storage voids (omitted in Double Dormer!)
         const brE = m.get(rf.tex, [0.45,0.45], rf.main, 1, 0.08, 0);
-        const yRoofKnee = 2.72 + (5.95 - 2.72) * ((11.62 - 9.95) / (11.62 - 7.50));
-        m.quad(brE, [9.95,yRoofKnee,12.00],[9.95,yRoofKnee,16.32],[11.62,2.72,16.32],[11.62,2.72,12.00], 4.3, 2.1);
-        m.quad(brE, [9.95,yRoofKnee,18.54],[9.95,yRoofKnee,isTwoStorey?22.40:22.60],[11.62,2.72,isTwoStorey?22.40:22.60],[11.62,2.72,18.54], 4.1, 2.1);
-        const bSlp = m.get('solid', [1,1], '#ede8df', 1, 0, 0, 1);
-        m.quad(bSlp, [9.95,yRoofKnee-0.06,16.30],[9.95,yRoofKnee-0.06,12.25],[11.38,2.74,12.25],[11.38,2.74,16.30], 1, 1);
-        m.quad(bSlp, [9.95,yRoofKnee-0.06,22.35],[9.95,yRoofKnee-0.06,18.55],[11.38,2.74,18.55],[11.38,2.74,22.35], 1, 1);
+        if (!isDblDormer) {
+          m.poly([[9.56,12.40],[9.63,12.40],[9.63,zBathN-0.05],[9.56,zBathN-0.05]], yF+0.015, 'solid', '#d97706', [1,1], 0.55, 1, 1);
+          m.poly([[9.56,18.60],[9.63,18.60],[9.63,22.20],[9.56,22.20]], yF+0.015, 'solid', '#d97706', [1,1], 0.55, 1, 1);
+          m.poly([[10.05,12.35],[11.32,12.35],[11.32,16.30],[10.05,16.30]], yF, 'wood', '#7a6856', [0.8,0.8], 1, 0, 1);
+          m.poly([[10.05,18.55],[11.32,18.55],[11.32,22.25],[10.05,22.25]], yF, 'wood', '#7a6856', [0.8,0.8], 1, 0, 1);
+
+          // TRUE 39.6° SLOPED EAST ROOF EAVES SKIRT
+          const yRoofKnee = 2.72 + (5.95 - 2.72) * ((11.62 - 9.95) / (11.62 - 7.50));
+          m.quad(brE, [9.95,yRoofKnee,12.00],[9.95,yRoofKnee,16.32],[11.62,2.72,16.32],[11.62,2.72,12.00], 4.3, 2.1);
+          m.quad(brE, [9.95,yRoofKnee,18.54],[9.95,yRoofKnee,isTwoStorey?22.40:22.60],[11.62,2.72,isTwoStorey?22.40:22.60],[11.62,2.72,18.54], 4.1, 2.1);
+          const bSlp = m.get('solid', [1,1], '#ede8df', 1, 0, 0, 1);
+          m.quad(bSlp, [9.95,yRoofKnee-0.06,16.30],[9.95,yRoofKnee-0.06,12.25],[11.38,2.74,12.25],[11.38,2.74,16.30], 1, 1);
+          m.quad(bSlp, [9.95,yRoofKnee-0.06,22.35],[9.95,yRoofKnee-0.06,18.55],[11.38,2.74,18.55],[11.38,2.74,22.35], 1, 1);
+        }
 
         // Sloped West-Dormer North (Z=12.00..12.62) & South (Z=21.90..22.40 when !isExtDormer) main-roof eaves skirts + eaves void floors!
         const yRoofW = 2.72 + (5.95 - 2.72) * ((5.18 - 3.38) / (7.50 - 3.38));
@@ -3443,42 +3547,49 @@
           m.quad(brE, [3.38,2.72,21.90],[3.38,2.72,22.40],[5.18,yRoofW,22.40],[5.18,yRoofW,21.90], 0.5, 2.1);
         }
 
-        // East Knee Walls (X=10.05, height 1.12m) + Eaves Access Cupboard Hatches
-        m.wallGap('X', 10.05, 0.10, 12.35, zBathN, yF, yKnee, [], 'solid', cream);
-        m.wallGap('X', 10.05, 0.10, 18.55, 22.35, yF, yKnee, [], 'solid', cream);
-        m.box(9.98, yF+0.08, 13.75, 10.02, yF+0.88, 14.55, 'solid', '#e2e8f0', { indoor:1 });
-        if (!isTwoStorey) m.box(9.98, yF+0.08, 20.15, 10.02, yF+0.88, 20.95, 'solid', '#e2e8f0', { indoor:1 });
+        // East Knee Walls (omitted in Double Dormer!)
+        if (!isDblDormer) {
+          m.wallGap('X', 10.05, 0.10, 12.35, zBathN, yF, yKnee, [], 'solid', cream);
+          m.wallGap('X', 10.05, 0.10, 18.55, 22.35, yF, yKnee, [], 'solid', cream);
+          m.box(9.98, yF+0.08, 13.75, 10.02, yF+0.88, 14.55, 'solid', '#e2e8f0', { indoor:1 });
+          if (!isTwoStorey) m.box(9.98, yF+0.08, 20.15, 10.02, yF+0.88, 20.95, 'solid', '#e2e8f0', { indoor:1 });
+        }
 
-        // Cutaway Exterior Walls: West Box Dormer + Gable Ends (<=3.90m) + Central East Bathroom Dormer!
+        // Cutaway Exterior Walls: West Box Dormer + Gable Ends + Full-Length East Box Dormer (or Central Bath Dormer)!
         const zLWD = hasVault ? [17.28, 18.08] : [16.55, 17.65];
         const dollWDOps = [[13.40,15.65],zLWD,[19.45,21.25]];
         if (isExtDormer) dollWDOps.push([23.40,25.20]);
         m.wallGap('X', 3.72, 0.16, 12.60, isExtDormer ? 26.56 : 21.92, yF, 4.10, dollWDOps, pal.dormTex, pal.dormCol, 0);
         m.wallGap('Z', 12.62, 0.14, 3.72, 6.65, yF, 4.10, [], pal.dormTex, pal.dormCol, 0);
         if (!isExtDormer) m.wallGap('Z', 21.90, 0.14, 3.72, 6.65, yF, 4.10, [], pal.dormTex, pal.dormCol, 0);
-        m.wallGap('Z', 12.28, 0.16, 6.65, 10.08, yF, 3.90, [[6.85,8.55]], pal.wallTex, pal.wallCol, 0);
+        m.wallGap('Z', 12.28, 0.16, 6.65, isDblDormer ? 8.65 : 10.08, yF, 3.90, [[6.85,8.55]], pal.wallTex, pal.wallCol, 0);
         if (isTwoStorey) {
           // Old South wall becomes internal spine between Bed 4 / Master Dressing & the new Vaulted Master Suite (doorway at X=8.15..8.92)!
           m.wallGap('Z', 22.35, 0.14, isExtDormer ? 3.75 : 6.65, 8.75, yF, yW, [[8.15,8.92]], 'solid', cream);
           m.wallGap('Z', 22.35, 0.14, 8.92, 10.08, yF, yKnee, [], 'solid', cream);
           m.doorLeaf('Z', 22.42, 8.88, yF, 0.72, yW, 1, '#f8fafc');
         } else {
-          m.wallGap('Z', 22.32, 0.16, 6.65, 10.08, yF, 3.90, [[6.85,8.55]], pal.wallTex, pal.wallCol, 0);
+          m.wallGap('Z', 22.32, 0.16, 6.65, isDblDormer ? 8.35 : 10.08, yF, 3.90, isDblDormer ? [] : [[6.85,8.55]], pal.wallTex, pal.wallCol, 0);
         }
-        m.wallGap('X', 11.20, 0.16, 16.30, 18.55, yF, 4.05, [[16.85,18.05]], pal.dormTex, pal.dormCol, 0);
-        m.box(10.02, yF, 16.26, 11.24, 4.05, 16.36, pal.dormTex, pal.dormCol);
-        m.box(10.02, yF, 18.50, 11.24, 4.05, 18.60, pal.dormTex, pal.dormCol);
+        if (isDblDormer) {
+          m.wallGap('X', 11.20, 0.16, 12.60, 21.92, yF, 4.10, [[13.40,15.65],[16.85,18.05],[19.45,21.25]], pal.dormTex, pal.dormCol, 0);
+          m.wallGap('Z', 12.62, 0.14, 8.65, 11.24, yF, 4.10, [], pal.dormTex, pal.dormCol, 0);
+          m.wallGap('Z', 21.90, 0.14, 8.35, 11.24, yF, 4.10, [], pal.dormTex, pal.dormCol, 0);
+        } else {
+          m.wallGap('X', 11.20, 0.16, 16.30, 18.55, yF, 4.05, [[16.85,18.05]], pal.dormTex, pal.dormCol, 0);
+          m.box(10.02, yF, 16.26, 11.24, 4.05, 16.36, pal.dormTex, pal.dormCol);
+          m.box(10.02, yF, 18.50, 11.24, 4.05, 18.60, pal.dormTex, pal.dormCol);
+        }
 
         // Internal Cream Partitions WITH Real Unobstructed Doorways + Open Door Leaves into ALL Bedrooms & Bathrooms!
-        // East-edge partition segments (X=8.75..10.05) capped at yKnee (3.84m <= rY(10.05)=3.95m) so nothing pokes above East roof skirt!
         m.wallGap('X', 6.65, 0.12, 12.35, zLN, yF, yW, [], 'solid', cream); // Bed 3 / Bed 1 spine
         m.wallGap('Z', zLN, 0.12, 3.80, 8.75, yF, yW, [[5.32,6.14],[7.32,8.14]], 'solid', cream); // Bed 3 & Bed 1 doors (stops at X=8.75!)
-        m.wallGap('Z', zBathN, 0.12, 8.75, 10.05, yF, yKnee, [], 'solid', cream); // Bed 1 <-> Bathroom stays at Z=16.24!
+        m.wallGap('Z', zBathN, 0.12, 8.75, xEastD, yF, yEastW, [], 'solid', cream); // Bed 1 <-> Bathroom stays at Z=16.24!
         const bathDoorD = hasVault ? [17.34, 18.08] : [17.18, 17.92];
         m.wallGap('X', 8.75, 0.12, zBathN, 18.55, yF, yW, [bathDoorD], 'solid', cream); // Landing <-> Bathroom door!
-        m.wallGap('Z', 18.55, 0.12, 8.75, 10.05, yF, yKnee, [], 'solid', cream); // Bathroom South wall
+        m.wallGap('Z', 18.55, 0.12, 8.75, xEastD, yF, yEastW, [], 'solid', cream); // Bathroom South wall
         m.wallGap('Z', 19.15, 0.12, 3.80, 8.75, yF, yW, [[6.65,7.55]], 'solid', cream); // South landing opening to Alcove ONLY [6.65..7.55]!
-        m.wallGap('Z', 19.15, 0.12, 8.75, 10.05, yF, yKnee, [], 'solid', cream);
+        m.wallGap('Z', 19.15, 0.12, 8.75, xEastD, yF, yEastW, [], 'solid', cream);
         m.wallGap('X', 6.65, 0.12, 19.15, isTwoStorey ? 22.35 : 21.90, yF, yW, [[19.24,19.96]], 'solid', cream); // Alcove <-> Bed 4 door!
         m.wallGap('X', 7.55, 0.12, 19.15, 20.04, yF, yW, [[19.24,19.96]], 'solid', cream); // Alcove <-> Bed 2 / Master Suite archway!
         m.wallGap('Z', 20.04, 0.12, 6.65, 7.55, yF, yW, [], 'solid', cream); // Alcove South return
@@ -3489,7 +3600,7 @@
         m.doorLeaf('X', 7.62, 19.92, yF, 0.68, yW, 1, '#f8fafc');  // Bed 2 / Master entry door
 
         // Realistic fabric beds + wardrobes placed STRICTLY inside usable headroom
-        m.bed(8.92, yF, 14.20, 1.52, 2.02, 'E', '#5c2c16', '#e2c07d'); // Bed 1 (N Gable)
+        m.bed(isDblDormer ? 9.92 : 8.92, yF, isDblDormer ? 14.38 : 14.20, 1.52, 2.02, 'E', '#5c2c16', '#e2c07d'); // Bed 1 (N Gable / Full E Dormer Master)
         m.box(6.72, yF, 12.90, 7.24, yW-0.08, 14.70, 'solid', '#ebe6dc', { indoor:1 }); // Bed 1 wardrobe
         m.bed(4.92, yF, 13.70, 0.94, 1.92, 'N', '#1e293b', '#e2a3b7'); // Bed 3 (W Dormer N)
         m.box(5.98, yF, 12.74, 6.56, yW-0.08, 14.12, 'solid', '#f1eee8', { indoor:1 }); // Bed 3 wardrobe
@@ -3533,7 +3644,7 @@
           m.box(6.18, 2.82, 26.70, 8.82, 3.84, 26.73, 'solid', '#e0f2fe', { alpha: 0.36, shiny: 0.96 });
           m.box(6.14, 3.84, 26.68, 8.86, 3.89, 26.76, 'solid', anth);
         } else {
-          m.bed(8.92, yF, 20.85, 1.44, 1.98, 'E', '#b46927', '#f1f5f9'); // Bed 2 (S Gable)
+          m.bed(isDblDormer ? 9.92 : 8.92, yF, isDblDormer ? 20.55 : 20.85, 1.44, 1.98, 'E', '#b46927', '#f1f5f9'); // Bed 2 (S Gable / Full E Dormer)
           if (hasVault) {
             if (isFlatExt) buildFlatExtensionShell(m, pal, rf);
             else buildVaultedExtensionShell(m, pal, rf);
@@ -3646,6 +3757,13 @@
           lbl([2.1,2.9,22.8],'Garage → Home Office','Insulated · dual screens + patio doors','#f59e0b');
           lbl([2.5,2.7,32.9],'Kids Playroom & Deck','3.6×2.8m · mud kitchen + teepee','#22c55e');
           lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','~194 m² total 5-Bed · 2.5-Bath!','#22c55e');
+        } else if (scenario==='dblDormer') {
+          lbl([10.2,5.6,17.2],'Full-Length East Box Dormer','Matches W dormer · zero eaves void!','#0d9488');
+          lbl([7.5,5.9,26.4],'1-St Vaulted Hub (5.73m peak)','Same 39.6° pitch · no 2-St ext.!','#a855f7');
+          lbl([7.5,1.2,27.0],'7.3m Bi-Fold Doors','Flush patio + outdoor sofa & BBQ','#0ea5e9');
+          lbl([2.1,2.9,22.8],'Garage → Home Office','Insulated · dual screens + patio doors','#f59e0b');
+          lbl([2.5,2.7,32.9],'Kids Playroom & Deck','3.6×2.8m · mud kitchen + teepee','#22c55e');
+          lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','Double swing + climbing frame!','#22c55e');
         } else if (scenario==='flat') {
           lbl([7.5,4.1,24.4],'Twin Pyramid Skylight Lanterns','Saves ~£18k–£25k · PD eligible!','#15803d');
           lbl([7.5,4.8,22.4],'Bed 2 Window Clear!','Flat roof clears sill by 0.5m','#0284c7');
@@ -3684,6 +3802,13 @@
           lbl([5.0,4.3,14.0],'Bed 3 (W Dormer)','~2.9×4.0m full ht','#6366f1');
           lbl([5.0,4.3,20.8],'Bed 4 (W Dormer)','~2.9×3.2m full ht','#0284c7');
           lbl([10.0,4.2,17.4],'Bath (E Dormer)','~2.35×2.15m suite','#0d9488');
+        } else if (scenario==='dblDormer') {
+          lbl([8.8,4.3,14.2],'Bed 1 Master (Full E Dormer)','~4.5×4.5m full 2.3m ht!','#0d9488');
+          lbl([5.0,4.3,14.0],'Bed 3 (W Dormer)','~2.9×4.5m full ht','#6366f1');
+          lbl([5.0,4.3,20.8],'Bed 4 (W Dormer)','~2.9×2.8m full ht','#0284c7');
+          lbl([5.4,3.5,18.7],'Open Stairwell','Matches GF stairs 1:1','#64748b');
+          lbl([10.0,4.2,17.4],'Bath (Full E Dormer)','~2.65×2.3m suite','#0d9488');
+          lbl([8.8,4.3,20.6],'Bed 2 Double (Full E Dormer)','~4.5×2.8m · bright E win!','#0d9488');
         } else {
           lbl([8.2,4.3,14.2],'Bed 1 (N Gable)','~3.35×4.0m (sloped E)','#7c3aed');
           lbl([5.0,4.3,14.0],'Bed 3 (W Dormer)','~2.9×4.0m full ht','#6366f1');
@@ -3811,7 +3936,7 @@
     }
 
     function getWalkWalls(feetY) {
-      const hasVault = (scenario !== 'now'), isTwo = (scenario === 'two' || scenario === 'twoDormer'), isExtDormer = (scenario === 'twoDormer');
+      const hasVault = (scenario !== 'now'), isTwo = (scenario === 'two' || scenario === 'twoDormer'), isExtDormer = (scenario === 'twoDormer'), isDblDormer = (scenario === 'dblDormer');
       const w = [];
       const addSegs = (axis, fixed, th, a0, a1, gaps) => {
         const hs = th * 0.5, s = [...gaps].sort((u,v)=>u[0]-v[0]); let c = a0;
@@ -3823,19 +3948,28 @@
         // 1st-Floor outer bounds & room partitions (all doorways >= 0.72m wide stay 100% open!)
         const zLN = hasVault ? 17.10 : 16.30;
         const bathDoor = hasVault ? [17.32, 18.10] : [17.14, 17.96];
-        addSegs('Z', 12.26, 0.16, 6.65, 11.40, []);
+        const xEastW = isDblDormer ? 11.14 : 10.05;
+        addSegs('Z', 12.26, 0.16, 6.65, isDblDormer ? 8.65 : 11.40, []);
         addSegs('Z', 12.64, 0.16, 3.60, 6.65, []);
         addSegs('X', 3.82,  0.16, 12.60, isExtDormer ? 26.56 : 21.90, []);
         if (!isExtDormer) addSegs('Z', 21.88, 0.16, 3.60, 6.65, []);
-        addSegs('X', 10.02, 0.14, 12.26, 16.26, []);
-        addSegs('X', 11.14, 0.16, 16.16, 18.56, []);
-        addSegs('X', 10.02, 0.14, 18.52, 22.42, []);
+        if (isDblDormer) {
+          addSegs('X', 8.65,  0.14, 12.26, 12.64, []);
+          addSegs('Z', 12.64, 0.16, 8.65, 11.22, []);
+          addSegs('X', 11.14, 0.16, 12.60, 21.90, []);
+          addSegs('Z', 21.88, 0.16, 8.35, 11.22, []);
+          addSegs('X', 8.35,  0.14, 21.88, 22.36, []);
+        } else {
+          addSegs('X', 10.02, 0.14, 12.26, 16.26, []);
+          addSegs('X', 11.14, 0.16, 16.16, 18.56, []);
+          addSegs('X', 10.02, 0.14, 18.52, 22.42, []);
+        }
         addSegs('X', 6.65,  0.12, 12.26, zLN, []);
         addSegs('Z', zLN,   0.12, 3.80, 8.75, [[5.30,6.16],[7.30,8.16]]);
-        addSegs('Z', 16.24, 0.12, 8.75, 10.05, []);
+        addSegs('Z', 16.24, 0.12, 8.75, xEastW, []);
         addSegs('X', 8.75,  0.12, 16.24, 18.54, [bathDoor]);
         addSegs('Z', 18.54, 0.12, 8.75, 11.18, []);
-        addSegs('Z', 19.16, 0.12, 3.80, 10.05, [[6.65,7.55]]);
+        addSegs('Z', 19.16, 0.12, 3.80, xEastW, [[6.65,7.55]]);
         addSegs('X', 6.65,  0.12, 19.16, isTwo ? 22.44 : 21.90, [[19.22,19.98]]);
         addSegs('X', 7.55,  0.12, 19.16, 20.04, [[19.22,19.98]]);
         addSegs('Z', 20.04, 0.12, 6.65, 7.55, []);
@@ -4158,6 +4292,7 @@
 
       const isTwo2D = (isOpen && (scenario === 'two' || scenario === 'twoDormer'));
       const isExtDormer2D = (isOpen && scenario === 'twoDormer');
+      const isDblDormer2D = (isOpen && scenario === 'dblDormer');
       const ff = (fpMode === 'pre')
         ? [
             // TRUE PRE-DORMER 3/4-BED SHELL (#4 & #15 Rosewood Close, 47 m² 1st fl — 1.35m EAVES VOIDS on BOTH sides!)
@@ -4178,8 +4313,17 @@
             { id:'ens',   floor:'ff', name:'Luxury Master En-Suite', short:'En-Suite', dimM:'~1.80×1.90m', dimFt:"~5'11×6'3", area:'~3.4 m²', color:'#0d9488', x:7.55, y:7.35, w:1.80, h:1.90, lx:8.45, ly:8.32, note:'Walk-in rainfall shower, WC & floating vanity right next to the existing East Bathroom soil stack — zero macerator or long pipe runs!' },
             { id:'master',floor:'ff', name:isExtDormer2D?'Master Suite (Extended West Dormer + E Apex Glass)':'Vaulted Master Suite (Floor-to-Ceiling Apex Glass)', short:isExtDormer2D?'Master (Ext. Dormer)':'Vaulted Master Suite', dimM:isExtDormer2D?'~7.1×4.0m*':'~6.4×4.0m*', dimFt:isExtDormer2D?"~23'4×13'1*":"~21'0×13'1*", area:isExtDormer2D?'~28 m²':'~24 m²', color:'#8b5cf6', x:isExtDormer2D?2.90:3.60, y:10.60, w:isExtDormer2D?7.10:6.40, h:4.00, lx:6.80, ly:13.80, note:isExtDormer2D?'Extended West Box Dormer provides full 2.3m ceiling height along the entire West side (~25.5 m² at >1.5m standing height!), paired with asymmetric South glazing, West dormer window & Juliet balcony!':'Soaring 5.8m vaulted bedroom above the rear extension (*~4.6×4.0m at >1.5m standing height) w/ exposed oak collar beams, wall-to-wall floor-to-ceiling triangular South gable glazing & frameless glass Juliet balcony!' }
           ]
+        : isDblDormer2D
+        ? [
+            // DOUBLE DORMER (BOTH WEST & EAST FULL-LENGTH BOX DORMERS — ZERO EAST EAVES VOID, NO 2-STOREY EXT!)
+            { id:'bed3u', floor:'ff', name:'Bed 3 (W Dormer N — Expanded)', short:'Bed 3 (W)', dimM:'~2.90×4.48m', dimFt:"~9'6×14'8", area:'~13.0 m²', color:'#9c74cc', x:2.9, y:0.82, w:3.05, h:4.48, lx:4.42, ly:2.65, note:'Full 2.3m ceiling inside West box dormer, expanded +0.80m South into reclaimed landing space.' },
+            { id:'bed1u', floor:'ff', name:'Bed 1 (Full E Dormer Master — 2.3m Ht!)', short:'Bed 1 Master (E)', dimM:'~4.50×4.48m', dimFt:"~14'9×14'8", area:'~19.2 m²', color:'#7b6fd6', x:5.95, y:0.40, w:4.75, h:4.90, pts:[[5.95,0.40],[7.95,0.40],[7.95,0.82],[10.70,0.82],[10.70,4.44],[8.05,4.44],[8.05,5.30],[5.95,5.30]], lx:8.25, ly:2.60, note:'Full-length East Box Dormer eliminates the 1.35m East eaves void completely! Fits a King bed, dual nightstands, full wardrobe, drawers & N-bay desk with 2.3m head height throughout.' },
+            { id:'landu', floor:'ff', name:'Central Landing & Open Stairwell', short:'Landing', dimM:'~5.1×1.15m+', dimFt:"~16'9×3'9+", area:'~7.3 m²', color:'#94a3b8', x:2.9, y:5.30, w:5.15, h:2.05, lx:5.40, ly:5.85, note:'Reclaimed landing keeping a comfortable 1.15m walkway in front of the stairs, connecting all 4 full-height bedrooms & Family Bathroom.' },
+            { id:'bathu', floor:'ff', name:'Family Bathroom (East Dormer)', short:'Bathroom', dimM:'~2.65×2.28m', dimFt:"~8'8×7'6", area:'~6.0 m²', color:'#2ca6a4', x:8.05, y:4.44, w:2.65, h:2.28, lx:9.35, ly:5.85, note:'Sits seamlessly inside the full-length East Box Dormer with 2.3m ceiling height and existing soil stack.' },
+            { id:'bed4u', floor:'ff', name:'Bed 4 (W Dormer S — Full 2.3m Ht)', short:'Bed 4 (W)', dimM:'~2.90×2.75m', dimFt:"~9'6×9'0", area:'~8.0 m²', color:'#5b9bd5', x:2.9, y:7.35, w:3.05, h:2.75, lx:4.42, ly:8.80, note:'Full 2.3m ceiling inside South end of West box dormer.' },
+            { id:'bed2u', floor:'ff', name:'Bed 2 (Full E Dormer Double — 2.3m Ht!)', short:'Bed 2 Double (E)', dimM:'~4.50×2.75m', dimFt:"~14'9×9'0", area:'~13.6 m²', color:'#6c8cd5', x:5.95, y:7.35, w:4.75, h:3.25, pts:[[5.95,7.35],[10.70,7.35],[10.70,10.10],[7.65,10.10],[7.65,10.60],[5.95,10.60]], lx:8.35, ly:8.90, note:'Full-length East Box Dormer adds +1.35m full-height width + bright East dormer window — completely solving the 1-St vaulted roof South window clash!' }
+          ]
         : [
-            // SINGLE-SIDE WEST BOX DORMER CONVERSION (#14 Rosewood Close: Reclaimed Landing in Open mode, Z=16.30 in Orig)
             { id:'bed3u', floor:'ff', name:'Bed 3 (W Dormer N — Full 2.3m Ht)', short:'Bed 3 (W)', dimM:isOpen?'~2.90×4.48m':'~2.90×3.68m', dimFt:isOpen?"~9'6×14'8":"~9'6×12'1", area:isOpen?'~13.0 m²':'~10.7 m²', color:'#9c74cc', x:2.9, y:0.82, w:3.05, h:isOpen?4.48:3.68, lx:4.42, ly:isOpen?2.65:2.45, note:'Full 2.3m flat ceiling inside single-side West box dormer (North end).' },
             { id:'bed1u', floor:'ff', name:'Bed 1 (North Gable — Sloped E Eaves)', short:'Bed 1 (N)', dimM:isOpen?'~3.35×4.90m*':'~3.35×4.00m*', dimFt:isOpen?"~11'0×16'1*":"~11'0×13'1*", area:isOpen?'~14.8 m²':'~13.1 m²', color:'#7b6fd6', x:5.95, y:0.40, w:3.40, h:isOpen?4.90:4.10, pts:isOpen?[[5.95,0.40],[9.35,0.40],[9.35,4.44],[8.05,4.44],[8.05,5.30],[5.95,5.30]]:null, lx:7.40, ly:isOpen?2.55:2.45, note:'*Width to 1.12m East knee wall (~2.9m at >1.5m head height). NO dormer on East side — 1.35m deep low Eaves Void runs behind the knee wall.' },
             { id:'landu', floor:'ff', name:'Central Landing & Open Stairwell', short:'Landing', dimM:isOpen?'~5.1×1.15m+':'~5.1×2.8m', dimFt:isOpen?"~16'9×3'9+":"~16'9×9'2", area:isOpen?'~7.3 m²':'~9.2 m²', color:'#94a3b8', x:2.9, y:isOpen?5.30:4.50, w:5.15, h:isOpen?2.05:2.85, lx:5.40, ly:isOpen?5.85:5.45, note:'Directly aligned above Ground Floor stairs (x=3.35..5.90, y=6.45..7.35) w/ oak balustrade & South alcove giving clean doorways into all 4 bedrooms + Bathroom.' },
@@ -4225,7 +4369,7 @@
       const tM=l?'#0f172a':'#f8fafc', tD=l?'#475569':'#cbd5e1', fFill=l?'rgba(15,23,42,0.08)':'rgba(248,250,252,0.11)';
       const cardBg=l?'#ffffff':'#121a2b', eavesStroke=l?'#94a3b8':'#475569';
       const S=v=>(v*sc).toFixed(1), X=v=>(ox+v*sc).toFixed(1), Y=v=>(34+v*sc).toFixed(1);
-      const isOpen = (fpMode==='open'), isPre = (fpMode==='pre'), isTwo2D = (isOpen && (scenario==='two' || scenario==='twoDormer')), isExtDormer2D = (isOpen && scenario==='twoDormer');
+      const isOpen = (fpMode==='open'), isPre = (fpMode==='pre'), isTwo2D = (isOpen && (scenario==='two' || scenario==='twoDormer')), isExtDormer2D = (isOpen && scenario==='twoDormer'), isDblDormer2D = (isOpen && scenario==='dblDormer');
 
       // Architectural CAD Window (crisp white wall break + double-glazed blue bars)
       const cadWin = (axis, pos, a0, a1) => {
@@ -4255,20 +4399,25 @@
       let o='<g>';
       const ttl = floor==='gf'
         ? (isOpen ? 'PROPOSED GF (~105 m² + garage)' : 'CURRENT AS-IS GF (#4/#15/#17 Plan, ~71 m²)')
-        : (isPre ? 'PRE-DORMER 1ST FL (~47 m² usable)' : (isExtDormer2D ? 'PROPOSED 1ST FL (~83 m² · Ext. Dormer Master)' : (isTwo2D ? 'PROPOSED 1ST FL (~79 m² · Vaulted Master)' : 'CURRENT 1ST FL (~58 m² · W Dormer Only)')));
+        : (isPre ? 'PRE-DORMER 1ST FL (~47 m² usable)' : (isExtDormer2D ? 'PROPOSED 1ST FL (~83 m² · Ext. Dormer Master)' : (isTwo2D ? 'PROPOSED 1ST FL (~79 m² · Vaulted Master)' : (isDblDormer2D ? 'PROPOSED 1ST FL (~71 m² · Double Box Dormer!)' : 'CURRENT 1ST FL (~58 m² · W Dormer Only)'))));
       o+=`<text x="${X(6.8)}" y="17" text-anchor="middle" fill="${tM}" font-size="11.5" font-weight="700" letter-spacing="0.015em">${ttl}</text>`;
       o+=`<text x="${X(6.8)}" y="${Y(0.14)}" text-anchor="middle" fill="${sCol}" font-size="9.5" font-weight="600">↑ NORTH FRONT (ROSEWOOD CLOSE)</text>`;
 
       // Solid clean white/obsidian base backdrop + Hatched Eaves Voids strictly in low-headroom zones!
       if (floor==='ff') {
         o+=`<rect x="${X(2.9)}" y="${Y(0.4)}" width="${S(7.8)}" height="${S(isTwo2D ? 14.2 : 10.2)}" fill="${cardBg}" stroke="${wCol}" stroke-width="1.8"/>`;
-        // East 1.35m Eaves Storage Voids (North & South of central East Bathroom Dormer!)
+        // East 1.35m Eaves Storage Voids (omitted in Double Dormer — replaced by full-height East Box Dormer!)
         const eBathY0 = isOpen ? 4.44 : 4.50, eBathY1 = isOpen ? 6.72 : 6.75;
-        o+=`<rect x="${X(9.35)}" y="${Y(0.4)}" width="${S(1.35)}" height="${S(eBathY0-0.4)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.3"/>`;
-        o+=`<rect x="${X(9.35)}" y="${Y(eBathY1)}" width="${S(1.35)}" height="${S(10.60-eBathY1)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.3"/>`;
         const evLbl = (ex, ey, txt) => `<text x="${X(ex)}" y="${Y(ey)}" text-anchor="middle" fill="${sCol}" font-size="8.2" font-weight="700" transform="rotate(-90 ${X(ex)} ${Y(ey)})">${txt}</text>`;
-        o += evLbl(10.02, 2.45, 'EAVES VOID (1.35m)');
-        o += evLbl(10.02, 8.70, 'EAVES VOID (1.35m)');
+        if (isDblDormer2D) {
+          o+=`<rect x="${X(7.95)}" y="${Y(0.40)}" width="${S(2.75)}" height="${S(0.42)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.2"/>`;
+          o+=`<rect x="${X(7.65)}" y="${Y(10.10)}" width="${S(3.05)}" height="${S(0.50)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.2"/>`;
+        } else {
+          o+=`<rect x="${X(9.35)}" y="${Y(0.4)}" width="${S(1.35)}" height="${S(eBathY0-0.4)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.3"/>`;
+          o+=`<rect x="${X(9.35)}" y="${Y(eBathY1)}" width="${S(1.35)}" height="${S(10.60-eBathY1)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.3"/>`;
+          o += evLbl(10.02, 2.45, 'EAVES VOID (1.35m)');
+          o += evLbl(10.02, 8.70, 'EAVES VOID (1.35m)');
+        }
         if (!isPre) {
           // West-Dormer North (y=0.40..0.82) & South (y=10.10..10.60 when !isExtDormer2D) pitched roof setbacks
           o+=`<rect x="${X(2.9)}" y="${Y(0.40)}" width="${S(3.05)}" height="${S(0.42)}" fill="url(#eavesHatch)" stroke="${wCol}" stroke-width="1.2"/>`;
@@ -4349,10 +4498,12 @@
         o+=`<line x1="${X(6.8)}" y1="${Y(isOpen?5.95:6.45)}" x2="${X(6.8)}" y2="${Y(isOpen?7.32:7.35)}" stroke="${cardBg}" stroke-width="3.2"/>`;
       }
 
-      // First-Floor <1.5m Restricted Headroom dashed lines + West Box Dormer & East Bath Dormer bars
+      // First-Floor <1.5m Restricted Headroom dashed lines + West Box Dormer & East Dormer bars
       if (floor==='ff') {
-        o+=`<line x1="${X(8.90)}" y1="${Y(0.4)}" x2="${X(8.90)}" y2="${Y(isOpen ? 4.44 : 4.50)}" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.4"/>`;
-        o+=`<line x1="${X(8.90)}" y1="${Y(isOpen ? 6.72 : 6.75)}" x2="${X(8.90)}" y2="${Y(isTwo2D ? 14.6 : 10.6)}" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+        if (!isDblDormer2D) {
+          o+=`<line x1="${X(8.90)}" y1="${Y(0.4)}" x2="${X(8.90)}" y2="${Y(isOpen ? 4.44 : 4.50)}" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+          o+=`<line x1="${X(8.90)}" y1="${Y(isOpen ? 6.72 : 6.75)}" x2="${X(8.90)}" y2="${Y(isTwo2D ? 14.6 : 10.6)}" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+        }
         if (isTwo2D) {
           if (!isExtDormer2D) o+=`<line x1="${X(4.65)}" y1="${Y(10.6)}" x2="${X(4.65)}" y2="${Y(14.6)}" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.4"/>`;
           o+=`<line x1="${X(6.80)}" y1="${Y(10.6)}" x2="${X(6.80)}" y2="${Y(14.6)}" stroke="#7c3aed" stroke-dasharray="5,3" stroke-width="1.6"/>`;
@@ -4364,7 +4515,12 @@
           o+=`<line x1="${X(2.9)}" y1="${Y(0.82)}" x2="${X(2.9)}" y2="${Y(isExtDormer2D ? 14.55 : 10.10)}" stroke="#7c3aed" stroke-width="3.2"/>`;
           o+=`<text x="${X(2.60)}" y="${Y(isExtDormer2D ? 7.6 : 5.5)}" text-anchor="middle" fill="#7c3aed" font-size="8.2" font-weight="700" transform="rotate(-90 ${X(2.60)} ${Y(isExtDormer2D ? 7.6 : 5.5)})">FULL WEST BOX DORMER (2.3m HT)</text>`;
         }
-        o+=`<text x="${X(11.02)}" y="${Y(5.62)}" text-anchor="middle" fill="${win}" font-size="8.2" font-weight="700" transform="rotate(90 ${X(11.02)} ${Y(5.62)})">E BATH DORMER</text>`;
+        if (isDblDormer2D) {
+          o+=`<line x1="${X(10.7)}" y1="${Y(0.82)}" x2="${X(10.7)}" y2="${Y(10.10)}" stroke="#7c3aed" stroke-width="3.2"/>`;
+          o+=`<text x="${X(11.02)}" y="${Y(5.5)}" text-anchor="middle" fill="#7c3aed" font-size="8.2" font-weight="700" transform="rotate(90 ${X(11.02)} ${Y(5.5)})">FULL EAST BOX DORMER (2.3m HT)</text>`;
+        } else {
+          o+=`<text x="${X(11.02)}" y="${Y(5.62)}" text-anchor="middle" fill="${win}" font-size="8.2" font-weight="700" transform="rotate(90 ${X(11.02)} ${Y(5.62)})">E BATH DORMER</text>`;
+        }
       }
 
       // Detailed CAD Furniture, U-Shaped Kitchen & Full Bathroom Suite
@@ -4429,11 +4585,18 @@
             o+=`<rect x="${X(5.95)}" y="${Y(0.75)}" width="${S(1.70)}" height="${S(2.00)}" rx="2"/>`;
             o+=`<rect x="${X(5.95)}" y="${Y(8.15)}" width="${S(1.65)}" height="${S(2.00)}" rx="2"/>`;
           } else {
-            // Single Beds (0.94×1.92m) + Wardrobes + Chests of Drawers + Study Desks!
-            o+=`<rect x="${X(7.35)}" y="${Y(1.90)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 1 single
-            o+=`<rect x="${X(6.02)}" y="${Y(1.05)}" width="${S(0.54)}" height="${S(1.75)}"/>`; // Bed 1 wardrobe
-            o+=`<rect x="${X(6.66)}" y="${Y(0.55)}" width="${S(1.30)}" height="${S(0.52)}"/>`; // Bed 1 desk
-            o+=`<rect x="${X(8.68)}" y="${Y(3.22)}" width="${S(0.58)}" height="${S(0.84)}"/>`; // Bed 1 drawers
+            // Bed 1 (King in Double Dormer, Single in standard modes)
+            if (isDblDormer2D) {
+              o+=`<rect x="${X(8.42)}" y="${Y(1.75)}" width="${S(2.02)}" height="${S(1.56)}" rx="2"/>`; // Bed 1 King
+              o+=`<rect x="${X(6.02)}" y="${Y(1.05)}" width="${S(0.56)}" height="${S(2.30)}"/>`; // Bed 1 double wardrobe
+              o+=`<rect x="${X(6.66)}" y="${Y(0.55)}" width="${S(1.22)}" height="${S(0.52)}"/>`; // Bed 1 N-bay desk
+              o+=`<rect x="${X(8.15)}" y="${Y(3.86)}" width="${S(0.90)}" height="${S(0.50)}"/>`; // Bed 1 drawers
+            } else {
+              o+=`<rect x="${X(7.35)}" y="${Y(1.90)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 1 single
+              o+=`<rect x="${X(6.02)}" y="${Y(1.05)}" width="${S(0.54)}" height="${S(1.75)}"/>`; // Bed 1 wardrobe
+              o+=`<rect x="${X(6.66)}" y="${Y(0.55)}" width="${S(1.30)}" height="${S(0.52)}"/>`; // Bed 1 desk
+              o+=`<rect x="${X(8.68)}" y="${Y(3.22)}" width="${S(0.58)}" height="${S(0.84)}"/>`; // Bed 1 drawers
+            }
             o+=`<rect x="${X(3.75)}" y="${Y(0.92)}" width="${S(0.94)}" height="${S(1.90)}" rx="2"/>`; // Bed 3 single (head N)
             o+=`<rect x="${X(5.28)}" y="${Y(0.88)}" width="${S(0.58)}" height="${S(1.38)}"/>`; // Bed 3 wardrobe
             o+=`<rect x="${X(3.08)}" y="${Y(isOpen ? 3.85 : 3.15)}" width="${S(0.56)}" height="${S(1.04)}"/>`; // Bed 3 desk
@@ -4452,6 +4615,10 @@
               o+=`<rect x="${X(4.80)}" y="${Y(10.85)}" width="${S(0.46)}" height="${S(0.42)}" rx="1"/>`; // Left bedside
               o+=`<rect x="${X(7.04)}" y="${Y(10.85)}" width="${S(0.40)}" height="${S(0.42)}" rx="1"/>`; // Right bedside
               o+=`<rect x="${X(8.35)}" y="${Y(13.15)}" width="${S(0.72)}" height="${S(0.72)}" rx="3"/>`; // Reading chair
+            } else if (isDblDormer2D) {
+              o+=`<rect x="${X(8.46)}" y="${Y(8.18)}" width="${S(1.96)}" height="${S(1.38)}" rx="2"/>`; // Bed 2 Double
+              o+=`<rect x="${X(6.02)}" y="${Y(8.30)}" width="${S(0.54)}" height="${S(1.52)}"/>`; // Bed 2 wardrobe
+              o+=`<rect x="${X(6.68)}" y="${Y(9.96)}" width="${S(0.90)}" height="${S(0.50)}"/>`; // Bed 2 S-bay desk
             } else {
               o+=`<rect x="${X(7.35)}" y="${Y(8.50)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 2 single
               o+=`<rect x="${X(6.02)}" y="${Y(8.30)}" width="${S(0.52)}" height="${S(1.38)}"/>`; // Bed 2 wardrobe
@@ -4560,10 +4727,14 @@
         // Garage Up-and-Over Door
         o+=`<line x1="${X(0.25)}" y1="${Y(7.4)}" x2="${X(2.48)}" y2="${Y(7.4)}" stroke="#d97706" stroke-width="3.6"/>`;
       } else {
-        // First Floor Exterior Windows (Gables + West Dormer + East Bathroom Dormer)
-        o += cadWin('H', 0.4, 6.25, 8.15);  // North gable Bed 1 window
-        if (!isTwo2D) o += cadWin('H', 10.6, 6.25, 8.15); // South gable Bed 2 window (replaced by Master doorway in 2-storey mode!)
+        // First Floor Exterior Windows (Gables + West Dormer + East Dormer)
+        o += cadWin('H', 0.4, 6.25, isDblDormer2D ? 7.85 : 8.15);  // North gable Bed 1 window
+        if (!isTwo2D && !isDblDormer2D) o += cadWin('H', 10.6, 6.25, 8.15); // South gable Bed 2 window
         o += cadWin('V', 10.7, 5.05, 6.25); // Central East Bathroom dormer window!
+        if (isDblDormer2D) {
+          o += cadWin('V', 10.7, 1.60, 3.85); // East Dormer Bed 1 Master window
+          o += cadWin('V', 10.7, 7.65, 9.45); // East Dormer Bed 2 Double window
+        }
         if (!isPre) {
           o += cadWin('V', 2.9, 1.60, 3.85); // West Dormer Bed 3 window
           o += cadWin('V', 2.9, isOpen ? 5.48 : 4.75, isOpen ? 6.28 : 5.85); // West Dormer Landing window
@@ -4654,12 +4825,13 @@
     };
 
     const SCENARIO_META = [
-      { id:'two',       short:'2-St Master',     name:'2-St Vaulted Master',     area:'+52 m²', badge:'Peak Value/m²', accent:'var(--violet)' },
+      { id:'two',       short:'2-St Master',     name:'2-St Vaulted Master',      area:'+52 m²', badge:'Peak Value/m²', accent:'var(--violet)' },
       { id:'twoDormer', short:'2-St + Dormer',   name:'2-St Master + Ext. Dormer', area:'+56 m²', badge:'Max Headroom', accent:'#7c3aed' },
-      { id:'vault',     short:'1-St Vaulted',    name:'1-St Vaulted Gable',      area:'+31 m²', badge:'Bed 2 Check',  accent:'#0284c7' },
-      { id:'flat',      short:'Flat + Lanterns', name:'Flat + 2× Skylights',     area:'+31 m²', badge:'Welsh PD',     accent:'var(--accent)' },
+      { id:'dblDormer', short:'Double Dormer',   name:'Double Dormer (1-St)',      area:'+44 m²', badge:'Zero Eaves Void', accent:'#0d9488' },
+      { id:'vault',     short:'1-St Vaulted',    name:'1-St Vaulted Gable',       area:'+31 m²', badge:'Bed 2 Check',  accent:'#0284c7' },
+      { id:'flat',      short:'Flat + Lanterns', name:'Flat + 2× Skylights',      area:'+31 m²', badge:'Welsh PD',     accent:'var(--accent)' },
       { id:'nogar',     short:'No Garage',       name:'1-St Vaulted (No Garage)', area:'+31 m²', badge:'117 m² Lawn',  accent:'#d97706' },
-      { id:'now',       short:'As-Is Gut',       name:'As-Is Whole-House Gut',   area:'0 m²',   badge:'No Extension', accent:'#64748b' }
+      { id:'now',       short:'As-Is Gut',       name:'As-Is Whole-House Gut',    area:'0 m²',   badge:'No Extension', accent:'#64748b' }
     ];
 
     // Itemized 2025/2026 South Wales SA10 Mid-Spec Full-Trade Turnkey prices (GBP, incl. 20% VAT where applicable).
@@ -4668,30 +4840,30 @@
     // diySave: fraction of line cost saved if self-performed/self-managed under DIY Hybrid mode.
     const COST_ITEMS = [
       // Core Extension & Structural
-      { id:'strip',       cat:'ext', zone:'hub_living', name:'1. Strip-Out, Clear & Site Prep',               desc:'Rear Bed 3/4 & old kitchen clear-out, skips, protection',                 mode:'diy', type:'str', diySave:0.68, vals:{ two:3400,  twoDormer:3600,  vault:2600,  flat:2400,  nogar:2600,  now:1400 } },
-      { id:'fees',        cat:'ext', zone:'overview',   name:'2. Architect, Structural Eng, Planning & Bldg Control', desc:'Measured survey, NPT Planning / PD, SE steel calcs & Building Control fees', mode:'pro', type:'fee', diySave:0.00, vals:{ two:6200,  twoDormer:6500,  vault:5400,  flat:3800,  nogar:5400,  now:1400 } },
-      { id:'shell',       cat:'ext', zone:'master',     name:'3. Foundations, Slab, Masonry & Roof Structure', desc:'7.8×4.0m trenches, insulated slab, cavity block/render, roof/ext. dormer shell', mode:'pro', type:'str', diySave:0.00, vals:{ two:52500, twoDormer:59500, vault:44000, flat:31500, nogar:44000, now:0    } },
-      { id:'steels',      cat:'ext', zone:'hub_living', name:'4. Structural Steels, Padstones & Knock-Through', desc:'Heavy cranked/spine RSJs, temporary propping, lintels & rear wall removal', mode:'pro', type:'str', diySave:0.00, vals:{ two:9200,  twoDormer:9400,  vault:7400,  flat:6400,  nogar:7400,  now:0    } },
-      { id:'glazing',     cat:'ext', zone:'hub_living', name:'5. 7.3m Bi-Folds, Apex Glass, Lanterns & Dormers', desc:'Anthracite bi-folds, Master triangular glass/Juliet or lanterns + Velux/W Dormer win', mode:'pro', type:'fin', diySave:0.00, vals:{ two:17800, twoDormer:19200, vault:16200, flat:11400, nogar:16200, now:0    } },
-      { id:'bed2fix',     cat:'ext', zone:'upstairs',   name:'6. Bed 2 South Window Clash Remediation',       desc:'Steel header/dormer tweak where 1-St ridge meets Bed 2 S sill (0 on 2-St!)', mode:'pro', type:'str', diySave:0.00, vals:{ two:0,     twoDormer:0,     vault:3400,  flat:0,     nogar:3400,  now:0    } },
-      { id:'firstfix',    cat:'ext', zone:'hub_living', name:'7. Extension 1st-Fix Electrics, UFH & Drainage', desc:'Underfloor heating manifold, soil stacks, recessed LED circuits & MVHR/extracts', mode:'pro', type:'str', diySave:0.00, vals:{ two:9800,  twoDormer:10200, vault:5800,  flat:5400,  nogar:5800,  now:0    } },
-      { id:'plaster_ext', cat:'ext', zone:'master',     name:'8. Extension & Suite Plastering + Partitions',  desc:'Insulated dry-lining, skim coat, vaulted Master ceiling & Dressing partitions', mode:'pro', type:'str', diySave:0.00, vals:{ two:6200,  twoDormer:6600,  vault:4100,  flat:3200,  nogar:4100,  now:0    } },
-      { id:'kitchen',     cat:'ext', zone:'kitchen',    name:'9. Kitchen, Waterfall Island, Appliances & Utility', desc:'Shaker/handleless units, quartz island + splashback, twin ovens, utility fit-out', mode:'hyb', type:'fin', diySave:0.24, vals:{ two:17800, twoDormer:17800, vault:17800, flat:17800, nogar:17800, now:10500} },
-      { id:'ensuite',     cat:'ext', zone:'ensuite',    name:'10. Master En-Suite & Walk-In Dressing Fit-Out', desc:'Walk-in rainfall shower, vanity, WC, tiling, underfloor mat & fitted wardrobes', mode:'hyb', type:'fin', diySave:0.18, vals:{ two:8200,  twoDormer:8200,  vault:0,     flat:0,     nogar:0,     now:0    } },
-      { id:'floor_ext',   cat:'ext', zone:'hub_living', name:'11. Oak / LVT Flooring, Media Wall & Decorating', desc:'~58m² engineered oak/LVT, fluted-oak media wall, Master carpet & emulsion',  mode:'diy', type:'fin', diySave:0.46, vals:{ two:8400,  twoDormer:8400,  vault:6200,  flat:6200,  nogar:6200,  now:3600 } },
+      { id:'strip',       cat:'ext', zone:'hub_living', name:'1. Strip-Out, Clear & Site Prep',               desc:'Rear Bed 3/4 & old kitchen clear-out, skips, protection',                 mode:'diy', type:'str', diySave:0.68, vals:{ two:3400,  twoDormer:3600,  dblDormer:2900,  vault:2600,  flat:2400,  nogar:2600,  now:1400 } },
+      { id:'fees',        cat:'ext', zone:'overview',   name:'2. Architect, Structural Eng, Planning & Bldg Control', desc:'Measured survey, NPT Planning / PD, SE steel calcs & Building Control fees', mode:'pro', type:'fee', diySave:0.00, vals:{ two:6200,  twoDormer:6500,  dblDormer:5600,  vault:5400,  flat:3800,  nogar:5400,  now:1400 } },
+      { id:'shell',       cat:'ext', zone:'master',     name:'3. Foundations, Slab, Masonry & Roof Structure', desc:'7.8×4.0m trenches, insulated slab, cavity block/render, roof/dormer shell', mode:'pro', type:'str', diySave:0.00, vals:{ two:52500, twoDormer:59500, dblDormer:55500, vault:44000, flat:31500, nogar:44000, now:0    } },
+      { id:'steels',      cat:'ext', zone:'hub_living', name:'4. Structural Steels, Padstones & Knock-Through', desc:'Heavy cranked/spine RSJs, temporary propping, lintels & rear wall removal', mode:'pro', type:'str', diySave:0.00, vals:{ two:9200,  twoDormer:9400,  dblDormer:8400,  vault:7400,  flat:6400,  nogar:7400,  now:0    } },
+      { id:'glazing',     cat:'ext', zone:'hub_living', name:'5. 7.3m Bi-Folds, Apex Glass, Lanterns & Dormers', desc:'Anthracite bi-folds, Master glass/Juliet, lanterns or full E+W Dormer wins', mode:'pro', type:'fin', diySave:0.00, vals:{ two:17800, twoDormer:19200, dblDormer:18400, vault:16200, flat:11400, nogar:16200, now:0    } },
+      { id:'bed2fix',     cat:'ext', zone:'upstairs',   name:'6. Bed 2 South Window Clash Remediation',       desc:'Steel header/dormer tweak where 1-St ridge meets Bed 2 S sill (0 on 2-St/Dbl!)', mode:'pro', type:'str', diySave:0.00, vals:{ two:0,     twoDormer:0,     dblDormer:0,     vault:3400,  flat:0,     nogar:3400,  now:0    } },
+      { id:'firstfix',    cat:'ext', zone:'hub_living', name:'7. Extension 1st-Fix Electrics, UFH & Drainage', desc:'Underfloor heating manifold, soil stacks, recessed LED circuits & MVHR/extracts', mode:'pro', type:'str', diySave:0.00, vals:{ two:9800,  twoDormer:10200, dblDormer:6400,  vault:5800,  flat:5400,  nogar:5800,  now:0    } },
+      { id:'plaster_ext', cat:'ext', zone:'master',     name:'8. Extension & Suite Plastering + Partitions',  desc:'Insulated dry-lining, skim coat, vaulted/dormer ceilings & partitions', mode:'pro', type:'str', diySave:0.00, vals:{ two:6200,  twoDormer:6600,  dblDormer:5400,  vault:4100,  flat:3200,  nogar:4100,  now:0    } },
+      { id:'kitchen',     cat:'ext', zone:'kitchen',    name:'9. Kitchen, Waterfall Island, Appliances & Utility', desc:'Shaker/handleless units, quartz island + splashback, twin ovens, utility fit-out', mode:'hyb', type:'fin', diySave:0.24, vals:{ two:17800, twoDormer:17800, dblDormer:17800, vault:17800, flat:17800, nogar:17800, now:10500} },
+      { id:'ensuite',     cat:'ext', zone:'ensuite',    name:'10. Master En-Suite & Walk-In Dressing Fit-Out', desc:'Walk-in rainfall shower, vanity, WC, tiling, underfloor mat & fitted wardrobes', mode:'hyb', type:'fin', diySave:0.18, vals:{ two:8200,  twoDormer:8200,  dblDormer:0,     vault:0,     flat:0,     nogar:0,     now:0    } },
+      { id:'floor_ext',   cat:'ext', zone:'hub_living', name:'11. Oak / LVT Flooring, Media Wall & Decorating', desc:'~58m² engineered oak/LVT, fluted-oak media wall, upstairs carpet & emulsion',  mode:'diy', type:'fin', diySave:0.46, vals:{ two:8400,  twoDormer:8400,  dblDormer:6800,  vault:6200,  flat:6200,  nogar:6200,  now:3600 } },
 
       // Whole-House Renovation (Main 1970s Chalet)
-      { id:'rewire',      cat:'who', zone:'front_rooms', name:'12. Whole-House Part-P Rewire & Consumer Unit', desc:'Full RCBO board, sockets, smoke/heat alarms & Front/1F circuits (existing house)', mode:'pro', type:'str', diySave:0.00, vals:{ two:5800,  twoDormer:5800,  vault:5800,  flat:5800,  nogar:5800,  now:6400 } },
-      { id:'heating',     cat:'who', zone:'stairs',      name:'13. New Boiler, Cylinder & Existing Radiators', desc:'Gas Safe boiler, high-flow unvented cylinder (2-St), Designer rads & controls', mode:'pro', type:'str', diySave:0.00, vals:{ two:6200,  twoDormer:6200,  vault:5400,  flat:5400,  nogar:5400,  now:5200 } },
-      { id:'artex',       cat:'who', zone:'upstairs',    name:'14. Artex Over-Board / Skim & Loft Insulation', desc:'Eliminate all 1970s textured ceilings, skim walls & 270mm mineral wool upgrade', mode:'hyb', type:'str', diySave:0.15, vals:{ two:6400,  twoDormer:6400,  vault:6400,  flat:6400,  nogar:6400,  now:6800 } },
-      { id:'ex_rooms',    cat:'who', zone:'front_rooms', name:'15. Lounge, Study, Hall, Oak Stairs & Beds Refresh', desc:'13-tread oak staircase refurb, landing Z=17.10 reclaim, oak doors, carpets & paint', mode:'diy', type:'fin', diySave:0.44, vals:{ two:9400,  twoDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:7200 } },
-      { id:'bath_wc',     cat:'who', zone:'bath_wc',     name:'16. Family Bath (E Dormer) & Cloakroom WC Refit', desc:'P-bath/walk-in shower, heated towel rail, tiling & GF Cloakroom WC suite', mode:'hyb', type:'fin', diySave:0.20, vals:{ two:9200,  twoDormer:9200,  vault:9200,  flat:9200,  nogar:9200,  now:7800 } },
+      { id:'rewire',      cat:'who', zone:'front_rooms', name:'12. Whole-House Part-P Rewire & Consumer Unit', desc:'Full RCBO board, sockets, smoke/heat alarms & Front/1F circuits (existing house)', mode:'pro', type:'str', diySave:0.00, vals:{ two:5800,  twoDormer:5800,  dblDormer:5800,  vault:5800,  flat:5800,  nogar:5800,  now:6400 } },
+      { id:'heating',     cat:'who', zone:'stairs',      name:'13. New Boiler, Cylinder & Existing Radiators', desc:'Gas Safe boiler, high-flow unvented cylinder (2-St), Designer rads & controls', mode:'pro', type:'str', diySave:0.00, vals:{ two:6200,  twoDormer:6200,  dblDormer:5400,  vault:5400,  flat:5400,  nogar:5400,  now:5200 } },
+      { id:'artex',       cat:'who', zone:'upstairs',    name:'14. Artex Over-Board / Skim & Loft Insulation', desc:'Eliminate all 1970s textured ceilings, skim walls & 270mm mineral wool upgrade', mode:'hyb', type:'str', diySave:0.15, vals:{ two:6400,  twoDormer:6400,  dblDormer:6400,  vault:6400,  flat:6400,  nogar:6400,  now:6800 } },
+      { id:'ex_rooms',    cat:'who', zone:'front_rooms', name:'15. Lounge, Study, Hall, Oak Stairs & Beds Refresh', desc:'13-tread oak staircase refurb, landing Z=17.10 reclaim, oak doors, carpets & paint', mode:'diy', type:'fin', diySave:0.44, vals:{ two:9400,  twoDormer:9400,  dblDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:7200 } },
+      { id:'bath_wc',     cat:'who', zone:'bath_wc',     name:'16. Family Bath (E Dormer) & Cloakroom WC Refit', desc:'P-bath/walk-in shower, heated towel rail, tiling & GF Cloakroom WC suite', mode:'hyb', type:'fin', diySave:0.20, vals:{ two:9200,  twoDormer:9200,  dblDormer:9200,  vault:9200,  flat:9200,  nogar:9200,  now:7800 } },
 
       // Itemized Lifestyle & Plot Add-Ons
-      { id:'garage_office', cat:'add', zone:'garage',   name:'17. Garage → Home Office + Cedar Clad Blend',  desc:'Insulated stud/screed, patio doors, desk/elec & exterior cedar slats (demolish in No-Gar)', mode:'diy', type:'fin', diySave:0.36, vals:{ two:9800,  twoDormer:9800,  vault:9800,  flat:9800,  nogar:3200,  now:1200 } },
-      { id:'playroom',    cat:'add', zone:'playroom',    name:'18. Kids Playroom (Garden Rm) + Play Deck',    desc:'Insulated cedar garden cabin (3.6×2.8m or 4.2×3.0m) + deck, mud kitchen & power', mode:'diy', type:'fin', diySave:0.34, vals:{ two:9600,  twoDormer:9600,  vault:9600,  flat:9600,  nogar:11400, now:0    } },
-      { id:'garden',      cat:'add', zone:'garden',      name:'19. Porcelain Patio + 5 Rear Garden Features', desc:'Flush patio, raised planter + L-sofa/table, egg chair, BBQ station, swing & climbing tower', mode:'diy', type:'fin', diySave:0.35, vals:{ two:10800, twoDormer:10800, vault:10800, flat:10800, nogar:10800, now:4200 } },
-      { id:'solar',       cat:'add', zone:'overview',    name:'20. Solar PV Array + 10kWh Battery (Live Toggle)', desc:'All-black MCS roof array + hybrid inverter/battery (+EV point); toggles w/ 3D Solar btn', mode:'pro', type:'str', diySave:0.00, vals:{ two:9400,  twoDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:9400 }, solarOnly:true }
+      { id:'garage_office', cat:'add', zone:'garage',   name:'17. Garage → Home Office + Cedar Clad Blend',  desc:'Insulated stud/screed, patio doors, desk/elec & exterior cedar slats (demolish in No-Gar)', mode:'diy', type:'fin', diySave:0.36, vals:{ two:9800,  twoDormer:9800,  dblDormer:9800,  vault:9800,  flat:9800,  nogar:3200,  now:1200 } },
+      { id:'playroom',    cat:'add', zone:'playroom',    name:'18. Kids Playroom (Garden Rm) + Play Deck',    desc:'Insulated cedar garden cabin (3.6×2.8m or 4.2×3.0m) + deck, mud kitchen & power', mode:'diy', type:'fin', diySave:0.34, vals:{ two:9600,  twoDormer:9600,  dblDormer:9600,  vault:9600,  flat:9600,  nogar:11400, now:0    } },
+      { id:'garden',      cat:'add', zone:'garden',      name:'19. Porcelain Patio + 5 Rear Garden Features', desc:'Flush patio, raised planter + L-sofa/table, egg chair, BBQ station, swing & climbing tower', mode:'diy', type:'fin', diySave:0.35, vals:{ two:10800, twoDormer:10800, dblDormer:10800, vault:10800, flat:10800, nogar:10800, now:4200 } },
+      { id:'solar',       cat:'add', zone:'overview',    name:'20. Solar PV Array + 10kWh Battery (Live Toggle)', desc:'All-black MCS roof array + hybrid inverter/battery (+EV point); toggles w/ 3D Solar btn', mode:'pro', type:'str', diySave:0.00, vals:{ two:9400,  twoDormer:9400,  dblDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:9400 }, solarOnly:true }
     ];
 
     const ZONE_META = {
@@ -4769,6 +4941,19 @@
           { n:'5. Plastering, Vault Ceilings & Whole-House Artex',   s:27, w:3,  c:'#0ea5e9', tag:'PRO' },
           { n:'6. Kitchen Island, Baths & 2nd-Fix Joinery',          s:30, w:4,  c:'#15803d', tag:'HYB' },
           { n:'7. Flooring, Decorating, Garage Office & Garden',     s:34, w:4,  c:'#22c55e', tag:'DIY' }
+        ]
+      },
+      dblDormer: {
+        pre:'10–12 wks', proWks:'22–28 wks', proMo:'5.5–6.5 mo', diyWks:'30–38 wks',
+        moveOut:'3–4 months out recommended (East roof opened for full-length box dormer + 1-St vaulted knock-through & rewire)',
+        phases:[
+          { n:'1. Design, NPT Full Planning & SE Calcs (Pre-start)', s:0,  w:11, c:'#64748b', tag:'PRO' },
+          { n:'2. Strip-Out, Foundations & Insulated Slab',          s:11, w:3,  c:'#0284c7', tag:'HYB' },
+          { n:'3. 1-St Vaulted Shell + Full-Length East Box Dormer', s:14, w:8,  c:'#0d9488', tag:'PRO' },
+          { n:'4. 1st-Fix Rewire, UFH, Boiler & East Dormer Rads',   s:21, w:3,  c:'#d97706', tag:'PRO' },
+          { n:'5. Plastering, Vault Ceiling, Dormer & Artex Skim',   s:24, w:3,  c:'#0ea5e9', tag:'PRO' },
+          { n:'6. Kitchen Island, Family Bath & 2nd-Fix Joinery',    s:27, w:4,  c:'#15803d', tag:'HYB' },
+          { n:'7. Flooring, Decorating, Garage Office & Garden',     s:31, w:4,  c:'#22c55e', tag:'DIY' }
         ]
       },
       vault: {
@@ -5153,13 +5338,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr style="background:var(--surface-2);"><td colspan="8"><strong>A. Core Extension, Structural Steels &amp; New Living/Suite Fit-Out</strong></td></tr>
+              <tr style="background:var(--surface-2);"><td colspan="9"><strong>A. Core Extension, Structural Steels &amp; New Living/Suite Fit-Out</strong></td></tr>
               ${extRows}
               ${makeSubRow('Subtotal A — Core Extension (pre-contingency)', 'Architect/SE, shell, steels, glazing, 1st/2nd fix & new suite fit-out', 'EXT', b => b.ext)}
-              <tr style="background:var(--surface-2);"><td colspan="8"><strong>B. Whole-House Renovation (1970s Main Chalet Gut &amp; Upgrade)</strong></td></tr>
+              <tr style="background:var(--surface-2);"><td colspan="9"><strong>B. Whole-House Renovation (1970s Main Chalet Gut &amp; Upgrade)</strong></td></tr>
               ${whoRows}
               ${makeSubRow('Subtotal B — Whole-House Main Chalet Works', 'Part-P rewire, boiler/cylinder, Artex over-skim, lounge/study/stairs & Bath/WC', 'WHOLE', b => b.who)}
-              <tr style="background:var(--surface-2);"><td colspan="8"><strong>C. Itemized Plot &amp; Lifestyle Add-Ons (Garage Office, Playroom, Garden, Solar)</strong></td></tr>
+              <tr style="background:var(--surface-2);"><td colspan="9"><strong>C. Itemized Plot &amp; Lifestyle Add-Ons (Garage Office, Playroom, Garden, Solar)</strong></td></tr>
               ${addRows}
               ${makeSubRow('12% Contingency Allowance (all build & fit-out lines)', 'Excludes statutory/planning fees · Essential buffer for 1970s drainage/groundwork surprises', '12%', b => b.contingency)}
               ${makeSubRow('GRAND ALL-IN TURNKEY BUDGET (A + B + C + 12%)', 'Realistic 2025/2026 South Wales SA10 total incl. 20% VAT, fees & 12% contingency', 'ALL-IN', b => b.grand)}
@@ -5176,13 +5361,13 @@
           <strong>Move-Out &amp; Livability Guidance (${actMeta.name}):</strong> ${tl.moveOut}
         </div>
 
-        <div class="budget-subttl"><span>All 6 Scenarios — Duration &amp; Livability Comparison</span></div>
+        <div class="budget-subttl"><span>All 7 Scenarios — Duration &amp; Livability Comparison</span></div>
         <div class="tl-grid">${tlCompareCards}</div>
 
         <div class="note-box">
           <strong>Explicit Pricing &amp; SA10 Cost Assumptions (2025/2026 Neath / Swansea Valley · Live Synced):</strong><br>
           • <strong>Delivery Mode (${costState.labour==='trade'?'Full Trade Turnkey':'DIY / Self-Managed Hybrid'} + 20% VAT):</strong> Main contractor manages groundworks, masonry, steels, roof/dormer carpentry, glazing, Part-P rewire, Gas Safe heating, plastering, joinery &amp; external hardscaping. Switching to <em>DIY / Self-Managed Hybrid</em> removes contractor labour only on strip-out, cabinet fitting, LVT/oak laying, decorating, playroom/patio/garden assembly &amp; garage lining (${fmtGBP(diyDiff)} / ${actTrade.grand>0?Math.round((diyDiff/actTrade.grand)*100):0}% active saving) — mandatory structural, steel, roof, electrical, gas &amp; plastering trades stay <strong>MANDATORY PRO</strong> with £0 DIY discount.<br>
-          • <strong>What drives 2-St Vaulted Master (~${fmtK(budgets.two.grand)} All-In) vs 1-St Vaulted (~${fmtK(budgets.vault.grand)}) vs Flat (~${fmtK(budgets.flat.grand)}):</strong> Under your current settings (${spInfo.label}${hasZoneOverrides?' + custom HUD room specs':''}, ${costState.labour==='trade'?'Full Trade':'DIY Mix'}${solarOn?', incl. Solar+Battery':''}), Core Extension + 12% contingency alone is ~${fmtK(budgets.flat.extAllIn)} (Flat) vs ~${fmtK(budgets.vault.extAllIn)} (1-St Vaulted) vs ~${fmtK(budgets.two.extAllIn)} (2-St Vaulted) vs ~${fmtK(budgets.twoDormer.extAllIn)} (2-St + Ext. Dormer). The 2-St Vaulted Master avoids the 1-St Bed 2 window clash (${fmtGBP(getItemCost(COST_ITEMS.find(i=>i.id==='bed2fix'), 'vault', costState.labour))}) and adds ~21 m² upstairs (Master + Dressing + En-Suite) above foundations you already pour.<br>
+          • <strong>What drives 2-St Vaulted Master (~${fmtK(budgets.two.grand)} All-In) vs Double Dormer (~${fmtK(budgets.dblDormer.grand)}) vs 1-St Vaulted (~${fmtK(budgets.vault.grand)}) vs Flat (~${fmtK(budgets.flat.grand)}):</strong> Under your current settings (${spInfo.label}${hasZoneOverrides?' + custom HUD room specs':''}, ${costState.labour==='trade'?'Full Trade':'DIY Mix'}${solarOn?', incl. Solar+Battery':''}), Core Extension + 12% contingency alone is ~${fmtK(budgets.flat.extAllIn)} (Flat) vs ~${fmtK(budgets.vault.extAllIn)} (1-St Vaulted) vs ~${fmtK(budgets.dblDormer.extAllIn)} (Double Dormer) vs ~${fmtK(budgets.two.extAllIn)} (2-St Vaulted) vs ~${fmtK(budgets.twoDormer.extAllIn)} (2-St + Ext. Dormer). Double Dormer (1-St) eliminates the East eaves void completely and gives 4 full-height upstairs bedrooms without a 2-storey rear extension.<br>
           • <strong>Exclusions / Site Checks:</strong> Assumes standard strip footings (no piling/mine-shaft grouting), direct foul connection near the existing East stack, and NPT 45° daylight compliance on #16 Rosewood.
         </div>
       `;
