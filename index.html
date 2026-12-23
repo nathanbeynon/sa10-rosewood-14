@@ -1532,6 +1532,71 @@
         m.box(3.73, yF + 1.08, 25.92, 3.745, yF + 1.166, 26.01, 'solid', '#d4a147', { shiny:0.78, indoor:1 });
         m.box(10.74, yF, 25.56, 11.12, yF+0.34, 25.94, 'solid', '#d6cfc4', { indoor:1 });
         m.shrub(10.93, 25.75, 0.24, 0.56, '#6cc474', yF+0.32);
+
+        // 5. Aesthetic Scandinavian Toddler / Kids Play Corner (NW corner: X=3.74..6.35, Z=19.26..21.82, clear of Hall door & sofa!)
+        // Cushioned interlocking foam play mat (warm oatmeal & muted sage tiles)
+        const pmX0 = 3.78, pmZ0 = 19.34, pmW = 0.62, pmD = 0.60;
+        for (let ix = 0; ix < 4; ix++) {
+          for (let iz = 0; iz < 4; iz++) {
+            const tileCol = ((ix + iz) % 2 === 0) ? '#e8e2d4' : '#b7c7b4';
+            m.poly([[pmX0+ix*pmW, pmZ0+iz*pmD],[pmX0+(ix+1)*pmW, pmZ0+iz*pmD],[pmX0+(ix+1)*pmW, pmZ0+(iz+1)*pmD],[pmX0+ix*pmW, pmZ0+(iz+1)*pmD]], yF + 0.014, 'fabric', tileCol, [1.8,1.8], 1, 0, 1);
+          }
+        }
+        // Low Oak Toy Storage Unit (6-cube Trofast/Kallax style) on North wall + 6 woven/cream baskets + wooden rainbow stacker!
+        m.box(4.74, yF, 19.26, 6.22, yF + 0.78, 19.62, 'wood', '#c6935c', { indoor:1 });
+        m.box(4.76, yF + 0.78, 19.25, 6.24, yF + 0.82, 19.64, 'wood', '#d4a36a', { indoor:1 });
+        for (let c = 0; c < 3; c++) {
+          const cx0 = 4.80 + c * 0.46;
+          m.box(cx0, yF + 0.08, 19.30, cx0 + 0.40, yF + 0.38, 19.635, 'fabric', c === 1 ? '#8da393' : '#d6c19e', { ts:[2,2], indoor:1 });
+          m.box(cx0, yF + 0.43, 19.30, cx0 + 0.40, yF + 0.73, 19.635, 'fabric', c === 0 ? '#d8cfc0' : (c === 2 ? '#c9886e' : '#ede7dc'), { ts:[2,2], indoor:1 });
+        }
+        // Wooden rainbow stacker & pastel wooden blocks on storage unit top
+        for (const [rw, rh, rCol] of [[0.24,0.12,'#c9886e'],[0.18,0.09,'#e5b869'],[0.12,0.06,'#8da393']]) {
+          m.box(5.08-rw*0.5, yF+0.82, 19.36, 5.08+rw*0.5, yF+0.82+rh, 19.44, 'solid', rCol, { indoor:1 });
+        }
+        m.box(5.68, yF+0.82, 19.34, 5.84, yF+0.96, 19.50, 'solid', '#7fa0b5', { indoor:1 });
+        m.box(5.88, yF+0.82, 19.36, 6.00, yF+0.94, 19.48, 'solid', '#d8a45c', { indoor:1 });
+        // Twin framed nursery rainbow/botanical prints on North wall above toy unit
+        for (const [px0, pCol] of [[4.88, '#c9886e'], [5.56, '#8da393']]) {
+          m.box(px0, yF+1.26, 19.245, px0+0.52, yF+1.82, 19.27, 'wood', '#a87642', { indoor:1 });
+          m.box(px0+0.04, yF+1.30, 19.255, px0+0.48, yF+1.78, 19.278, 'solid', '#f8f5ef', { indoor:1 });
+          m.box(px0+0.12, yF+1.40, 19.26, px0+0.40, yF+1.66, 19.282, 'solid', pCol, { indoor:1 });
+        }
+        // Cozy Scandinavian Canvas Play Teepee in the NW corner (birch poles + open cream canvas tent + cushions!)
+        const tpX = 4.24, tpZ = 19.90, tpR = 0.48, tpH = 1.54, tpPeakY = yF + tpH;
+        const tpMat = m.get('fabric', [1.8,1.8], '#f3ede2', 1, 0, 0, 1);
+        const tpIn  = m.get('fabric', [1.8,1.8], '#ddd4c5', 1, 0, 0, 1);
+        m.tri(tpMat, [tpX-tpR, yF+0.02, tpZ-tpR], [tpX-tpR, yF+0.02, tpZ+tpR], [tpX, tpPeakY, tpZ], [0,0],[1,0],[0.5,1]);
+        m.tri(tpMat, [tpX-tpR, yF+0.02, tpZ-tpR], [tpX+tpR, yF+0.02, tpZ-tpR], [tpX, tpPeakY, tpZ], [0,0],[1,0],[0.5,1]);
+        m.tri(tpMat, [tpX+tpR, yF+0.02, tpZ-tpR], [tpX+tpR, yF+0.02, tpZ+tpR], [tpX, tpPeakY, tpZ], [0,0],[1,0],[0.5,1]);
+        m.tri(tpIn, [tpX-tpR, yF+0.02, tpZ+tpR], [tpX-0.22, yF+0.02, tpZ+tpR], [tpX, tpPeakY, tpZ], [0,0],[1,0],[0.5,1]);
+        m.tri(tpIn, [tpX+0.22, yF+0.02, tpZ+tpR], [tpX+tpR, yF+0.02, tpZ+tpR], [tpX, tpPeakY, tpZ], [0,0],[1,0],[0.5,1]);
+        for (const [dx, dz] of [[-0.09,-0.09],[0.09,-0.09],[-0.09,0.09],[0.09,0.09]]) {
+          m.box(tpX+dx-0.018, tpPeakY-0.16, tpZ+dz-0.018, tpX+dx+0.018, tpPeakY+0.22, tpZ+dz+0.018, 'wood', '#d4b48a', { indoor:1 });
+        }
+        m.box(tpX-0.36, yF+0.02, tpZ-0.34, tpX+0.36, yF+0.11, tpZ+0.36, 'fabric', '#d6c5b3', { ts:[2,2], indoor:1 });
+        m.box(tpX-0.18, yF+0.11, tpZ-0.22, tpX+0.18, yF+0.34, tpZ-0.02, 'fabric', '#c9886e', { ts:[2,2], indoor:1 });
+        // Low Montessori Front-Facing Oak Book Rack against West wall (Z=20.78..21.62) w/ muted storybooks
+        m.box(3.74, yF, 20.78, 3.92, yF+0.68, 21.62, 'wood', '#c6935c', { indoor:1 });
+        for (const [bz, by, bCol] of [[20.84,0.12,'#8da393'],[21.08,0.12,'#c9886e'],[21.32,0.12,'#7fa0b5'],[20.86,0.40,'#e5b869'],[21.12,0.40,'#a68ea8'],[21.36,0.40,'#ebe5d8']]) {
+          m.box(3.84, yF+by, bz, 3.94, yF+by+0.22, bz+0.18, 'solid', bCol, { indoor:1 });
+        }
+        // Child-Sized Oak Activity Table + 2 Cute Little Chairs + Pastel Stacking Blocks!
+        const ktX0 = 4.98, ktX1 = 5.74, ktZ0 = 20.38, ktZ1 = 21.14;
+        m.box(ktX0, yF+0.46, ktZ0, ktX1, yF+0.50, ktZ1, 'wood', '#d4a36a', { shiny:0.18, indoor:1 });
+        for (const [lx,lz] of [[ktX0+0.06,ktZ0+0.06],[ktX1-0.10,ktZ0+0.06],[ktX0+0.06,ktZ1-0.10],[ktX1-0.10,ktZ1-0.10]]) {
+          m.box(lx, yF, lz, lx+0.04, yF+0.46, lz+0.04, 'wood', '#c6935c', { indoor:1 });
+        }
+        m.box(ktX0+0.12, yF+0.50, ktZ0+0.14, ktX0+0.42, yF+0.515, ktZ0+0.36, 'solid', '#f8fafc', { indoor:1 });
+        m.box(ktX1-0.22, yF+0.50, ktZ1-0.26, ktX1-0.12, yF+0.59, ktZ1-0.16, 'solid', '#c9886e', { indoor:1 });
+        m.box(ktX1-0.21, yF+0.59, ktZ1-0.25, ktX1-0.13, yF+0.66, ktZ1-0.17, 'solid', '#8da393', { indoor:1 });
+        m.box(ktX1-0.30, yF+0.50, ktZ1-0.22, ktX1-0.23, yF+0.57, ktZ1-0.15, 'solid', '#e5b869', { indoor:1 });
+        for (const [chX, chZ, bOff] of [[5.36, 20.14, -0.11], [5.94, 20.76, 0.11]]) {
+          m.box(chX-0.13, yF+0.26, chZ-0.13, chX+0.13, yF+0.30, chZ+0.13, 'wood', '#d4a36a', { indoor:1 });
+          for (const [lx,lz] of [[-0.10,-0.10],[0.07,-0.10],[-0.10,0.07],[0.07,0.07]]) m.box(chX+lx, yF, chZ+lz, chX+lx+0.03, yF+0.26, chZ+lz+0.03, 'wood', '#c6935c', { indoor:1 });
+          if (bOff < 0) m.box(chX-0.13, yF+0.30, chZ+bOff-0.02, chX+0.13, yF+0.52, chZ+bOff+0.02, 'solid', '#8da393', { indoor:1 });
+          else m.box(chX+bOff-0.02, yF+0.30, chZ-0.13, chX+bOff+0.02, yF+0.52, chZ+0.13, 'solid', '#c9886e', { indoor:1 });
+        }
       }
       if (isFullHeight) {
         const mwTop = isFlat ? 2.72 : 2.52;
@@ -3961,6 +4026,12 @@
             o+=`<rect x="${X(3.55)}" y="${Y(10.25)}" width="${S(0.90)}" height="${S(2.55)}" rx="2"/>`; // L-Sofa W
             o+=`<rect x="${X(4.45)}" y="${Y(10.25)}" width="${S(1.45)}" height="${S(0.90)}" rx="2"/>`; // L-Sofa N
             o+=`<rect x="${X(4.65)}" y="${Y(11.65)}" width="${S(0.90)}" height="${S(0.75)}" rx="1"/>`; // Coffee table
+            // Toddler / Kids Play Corner (NW corner of Hub: play mat, toy unit, teepee, activity table & book rack)
+            o+=`<rect x="${X(3.08)}" y="${Y(7.54)}" width="${S(2.48)}" height="${S(2.40)}" rx="3" fill="#8da393" fill-opacity="0.16" stroke="#8da393" stroke-dasharray="3,2" stroke-width="0.9"/>`;
+            o+=`<rect x="${X(4.04)}" y="${Y(7.46)}" width="${S(1.48)}" height="${S(0.36)}" rx="1"/>`;
+            o+=`<circle cx="${X(3.54)}" cy="${Y(8.10)}" r="${S(0.42)}" fill="#e8e2d4" fill-opacity="0.55"/>`;
+            o+=`<rect x="${X(4.28)}" y="${Y(8.58)}" width="${S(0.76)}" height="${S(0.76)}" rx="2"/>`;
+            o+=`<rect x="${X(3.04)}" y="${Y(8.98)}" width="${S(0.20)}" height="${S(0.84)}" rx="1"/>`;
           } else {
             // Front Dining table
             o+=`<rect x="${X(8.15)}" y="${Y(1.25)}" width="${S(1.50)}" height="${S(1.05)}" rx="4"/>`;
