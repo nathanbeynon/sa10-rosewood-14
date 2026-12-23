@@ -2321,7 +2321,7 @@
         m.poly([[7.50,15.20],[11.32,15.20],[11.32,17.65],[7.50,17.65]], yF, 'porcelain', '#e2e8f0', [0.8,0.8], 1, 0, 1);
         m.poly([[8.15,17.65],[11.32,17.65],[11.32,18.80],[8.15,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1);
         partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, [[7.75,8.55,0,1]]);
-        partWall('X', 7.50,  0.12, 15.20, 18.80, yF, yC1, [[16.40,17.25,0,1],[17.85,18.62,0,0]]);
+        partWall('X', 7.50,  0.12, 15.20, 18.80, yF, yC1, [[17.85,18.62,0,0]]);
         partWall('Z', 17.65, 0.12, 7.50, 11.32, yF, yC1, []);
         partWall('X', 8.15,  0.10, 17.65, 18.80, yF, yC1, [[17.88,18.58,0,1]]);
         partWall('Z', 18.80, 0.12, 7.50, 11.32, yF, yC1, [], cream, 2.10, false);
@@ -3053,7 +3053,7 @@
           m.poly([[7.50,15.20],[11.40,15.20],[11.40,17.65],[7.50,17.65]], yF, 'porcelain', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Utility/Boot Rm
           m.poly([[8.15,17.65],[11.40,17.65],[11.40,18.80],[8.15,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1); // Cloakroom WC
           m.wallGap('Z', 15.20, 0.12, 7.50, 11.32, yF, yW, [[7.75,8.50]], 'solid', cream); // Study <-> Utility door
-          m.wallGap('X', 7.50, 0.12, 15.20, 18.80, yF, yW, [[16.45,17.25],[17.85,18.58]], 'solid', cream); // Hall <-> Utility & Lobby
+          m.wallGap('X', 7.50, 0.12, 15.20, 18.80, yF, yW, [[17.85,18.58]], 'solid', cream); // Hall <-> Utility & Lobby
           m.wallGap('Z', 17.65, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // Utility / WC wall
           m.wallGap('X', 8.15, 0.10, 17.65, 18.80, yF, yW, [[17.88,18.55]], 'solid', cream); // WC door off Inner Lobby
           m.wallGap('Z', 18.80, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // WC / Kitchen tall bank back wall
@@ -3552,7 +3552,7 @@
         if (hasVault) {
           addSegs('Z', 26.54, 0.18, 3.55, 11.45, [[4.76,10.24]]); // Open 7.3m Bi-Fold walkway!
           addSegs('Z', 15.20, 0.12, 7.50, 11.34, [[7.72,8.58]]);
-          addSegs('X', 7.50,  0.12, 15.20, 18.80, [[16.38,17.28],[17.82,18.64]]);
+          addSegs('X', 7.50,  0.12, 15.20, 18.80, [[17.82,18.64]]);
           addSegs('Z', 17.65, 0.12, 7.50, 11.34, []);
           addSegs('X', 8.15,  0.10, 17.65, 18.80, [[17.86,18.60]]);
           addSegs('Z', 18.80, 0.12, 7.50, 11.34, []);
@@ -4117,7 +4117,6 @@
         o += cadDoor('H', 5.2, 3.30, 0.78, -1, 1); // Hall <-> Front Lounge door!
         if (isOpen) {
           o += cadDoor('H', 3.4, 7.05, 0.74, 1, 1);  // Study <-> Utility door
-          o += cadDoor('V', 6.8, 4.70, 0.76, 1, 1);  // Hall <-> Utility door
           o += cadDoor('V', 7.45, 6.08, 0.66, 1, 1); // Inner Lobby <-> WC door
           o += cadDoor('H', 7.4, 6.02, 0.78, 1, 1);  // Hall -> Open-Plan Vaulted Hub doorway!
           // Extension Roof / Ceiling Overlay (2× Skylights in Flat mode | Steel RSJ in 2-Storey mode | Purple Vaulted Ridge in 1-Storey Vaulted!)
