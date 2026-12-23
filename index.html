@@ -338,7 +338,7 @@
         <button id="wp-landing" onclick="enterWalk('landing')">Upstairs Landing</button>
         <button id="wp-master" class="hidden" onclick="enterWalk('master')">🛏 Master Vaulted Suite</button>
         <button id="wp-bifold" onclick="enterWalk('bifold')">Patio Looking Back</button>
-        <button id="wp-gardenrm" onclick="enterWalk('gardenrm')">Garden Room</button>
+        <button id="wp-gardenrm" onclick="enterWalk('gardenrm')">Kids Playroom</button>
         <button id="wp-street" onclick="enterWalk('street')">Street Front</button>
         <span class="bar-sep"></span>
         <button id="btn-fly" onclick="toggleFly()">✈ Fly: OFF</button>
@@ -2788,16 +2788,83 @@
       // 4. SIDE-REAR GARAGE (Existing vs Blended matching active architectural palette!)
       if (showGar) {
         if (blendGar) {
-          m.box(0.65, 0.0, 19.2, 3.56, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+          if (cutawayMode === 3) {
+            // CONVERTED GARAGE -> HOLLOW WALKABLE INSULATED HOME OFFICE (X=0.65..3.56, Z=19.20..26.44)
+            m.poly([[0.78,19.34],[3.42,19.34],[3.42,26.32],[0.78,26.32]], 0.10, 'oakFloor', '#ffffff', [0.65,0.65], 1, 0, 1);
+            m.poly([[1.08,19.85],[3.12,19.85],[3.12,24.45],[1.08,24.45]], 0.112, 'fabric', '#d8d2c6', [1.4,1.4], 1, 0, 1);
+            // Outer clad shell + cream inner plaster lining + crisp white skirting (open South patio doorway X=1.08..3.12!)
+            m.box(0.65, 0.0, 19.20, 0.80, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+            m.box(3.41, 0.0, 19.20, 3.56, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+            m.box(0.65, 0.0, 19.20, 3.56, 2.40, 19.36, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+            m.box(0.65, 0.0, 26.30, 1.08, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+            m.box(3.12, 0.0, 26.30, 3.56, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+            m.box(1.08, 2.18, 26.30, 3.12, 2.40, 26.44, 'solid', pal.trim);
+            // Inner cream plaster + skirting
+            m.box(0.79, 0.10, 19.36, 0.82, 2.38, 26.30, 'solid', '#f5f2eb', { indoor:1 });
+            m.box(3.38, 0.10, 19.36, 3.41, 2.38, 26.30, 'solid', '#f5f2eb', { indoor:1 });
+            m.box(0.79, 0.10, 19.36, 3.41, 2.38, 19.39, 'solid', '#f5f2eb', { indoor:1 });
+            m.box(0.81, 0.10, 19.38, 0.83, 0.20, 26.28, 'solid', '#ffffff', { indoor:1 });
+            m.box(3.37, 0.10, 19.38, 3.39, 0.20, 26.28, 'solid', '#ffffff', { indoor:1 });
+            m.box(0.81, 0.10, 19.38, 3.39, 0.20, 19.40, 'solid', '#ffffff', { indoor:1 });
+            // Smooth office ceiling + 4 warm recessed LED downlights
+            m.box(0.79, 2.34, 19.36, 3.41, 2.40, 26.30, 'solid', '#f8fafc', { indoor:1 });
+            for (const lz of [20.6, 22.8, 24.9]) {
+              for (const lx of [1.55, 2.65]) m.box(lx-0.06, 2.325, lz-0.06, lx+0.06, 2.35, lz+0.06, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
+            }
+            // Parked glazed patio door leaf on West edge of doorway
+            m.box(1.08, 0.08, 26.34, 3.12, 0.10, 26.42, 'solid', pal.trim);
+            m.box(1.10, 0.10, 26.36, 1.78, 2.18, 26.40, 'solid', pal.trim);
+            m.box(1.15, 0.16, 26.37, 1.73, 2.12, 26.39, 'solid', '#bae6fd', { alpha:0.30, shiny:0.88 });
+            // Acoustic oak slat feature wall behind executive desk on North wall
+            m.box(0.84, 0.10, 19.39, 2.86, 2.34, 19.44, 'cedar', '#ffffff', { ts:[1.2,1.2], indoor:1 });
+            // Executive Oak Desk + Black Steel Legs + Dual Monitors + Keyboard + Desk Lamp + Swivel Studio Chair!
+            m.box(0.92, 0.80, 19.50, 2.74, 0.85, 20.22, 'wood', '#b67d46', { shiny:0.22, indoor:1 });
+            for (const [lx,lz] of [[0.98,19.56],[2.64,19.56],[0.98,20.12],[2.64,20.12]]) m.box(lx, 0.10, lz, lx+0.05, 0.80, lz+0.05, 'solid', '#1e2530', { indoor:1 });
+            // L-return wing along West wall
+            m.box(0.84, 0.80, 20.22, 1.44, 0.85, 21.38, 'wood', '#b67d46', { shiny:0.22, indoor:1 });
+            m.box(0.88, 0.10, 21.28, 0.93, 0.80, 21.33, 'solid', '#1e2530', { indoor:1 });
+            m.box(1.36, 0.10, 21.28, 1.41, 0.80, 21.33, 'solid', '#1e2530', { indoor:1 });
+            // Dual ultrawide monitors + keyboard + lamp
+            m.box(1.18, 0.95, 19.62, 1.82, 1.32, 19.66, 'solid', '#0f172a', { shiny:0.88, indoor:1 });
+            m.box(1.86, 0.95, 19.62, 2.50, 1.32, 19.66, 'solid', '#0f172a', { shiny:0.88, indoor:1 });
+            m.box(1.48, 0.85, 19.64, 1.54, 0.97, 19.68, 'solid', '#1e2530', { indoor:1 });
+            m.box(2.14, 0.85, 19.64, 2.20, 0.97, 19.68, 'solid', '#1e2530', { indoor:1 });
+            m.box(1.62, 0.85, 19.90, 2.08, 0.87, 20.04, 'solid', '#cbd5e1', { indoor:1 });
+            m.box(1.00, 0.85, 19.64, 1.06, 1.18, 19.70, 'solid', '#1e2530', { indoor:1 });
+            m.box(0.96, 1.16, 19.60, 1.12, 1.24, 19.74, 'solid', '#fde68a', { unlit:0.95, indoor:1 });
+            // Swivel executive chair facing North desk
+            m.box(1.60, 0.10, 20.56, 2.10, 0.14, 20.60, 'solid', '#1e2530', { indoor:1 });
+            m.box(1.83, 0.10, 20.33, 1.87, 0.14, 20.83, 'solid', '#1e2530', { indoor:1 });
+            m.box(1.82, 0.14, 20.55, 1.88, 0.46, 20.61, 'solid', '#1e2530', { indoor:1 });
+            m.box(1.62, 0.46, 20.36, 2.08, 0.53, 20.78, 'fabric', '#334155', { indoor:1 });
+            m.box(1.64, 0.56, 20.72, 2.06, 1.04, 20.79, 'fabric', '#1e293b', { indoor:1 });
+            // Built-in East wall oak shelving / bookcase w/ recessed back revealing styled books & boxes
+            m.box(3.33, 0.10, 21.10, 3.37, 2.16, 23.60, 'wood', '#5c3b20', { indoor:1 });
+            for (const sy of [0.16, 0.64, 1.10, 1.56, 2.02]) m.box(3.00, sy, 21.10, 3.37, sy+0.04, 23.60, 'wood', '#a8723e', { indoor:1 });
+            for (const [bz, by, bc] of [[21.25,0.68,'#3b4758'],[21.65,1.14,'#c27852'],[22.10,0.68,'#ebe5d8'],[22.65,1.60,'#748a7e'],[23.05,1.14,'#64748b']]) {
+              m.box(3.04, by, bz, 3.30, by+0.26, bz+0.28, 'solid', bc, { indoor:1 });
+            }
+            // Cozy breakout armchair + round oak side table near South patio doors overlooking garden!
+            m.box(1.04, 0.10, 24.55, 1.72, 0.48, 25.25, 'fabric', '#ede7dd', { ts:[1.6,1.6], indoor:1 });
+            m.box(0.96, 0.48, 24.55, 1.12, 0.88, 25.25, 'fabric', '#e2dbd0', { ts:[1.6,1.6], indoor:1 });
+            m.box(1.22, 0.48, 24.75, 1.50, 0.72, 25.05, 'fabric', '#748a7e', { ts:[2,2], indoor:1 });
+            m.box(1.94, 0.10, 24.72, 2.34, 0.56, 25.12, 'wood', '#ba7e42', { shiny:0.2, indoor:1 });
+            // Framed architectural print on West wall
+            m.box(0.82, 1.24, 22.10, 0.85, 1.90, 23.10, 'wood', '#5c3b20', { indoor:1 });
+            m.box(0.84, 1.29, 22.16, 0.86, 1.84, 23.04, 'solid', '#ebe5d8', { indoor:1 });
+            m.box(0.85, 1.38, 22.30, 0.87, 1.75, 22.90, 'solid', '#4b6577', { indoor:1 });
+          } else {
+            m.box(0.65, 0.0, 19.2, 3.56, 2.40, 26.44, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
+            m.win('S', 26.45, 1.05, 3.15, 0.14, 2.20, 2, null, pal.frame);
+          }
           m.box(0.58, 2.38, 19.12, 3.60, 2.56, 26.52, 'solid', pal.trim, { noTop:true });
           m.poly([[0.58,19.12],[3.60,19.12],[3.60,26.52],[0.58,26.52]], 2.56, 'felt', rf.flat, [0.5,0.5]);
-          // Sleek sectional horizontal-ribbed anthracite garage door on North drive face
-          m.box(0.95, 0.05, 19.16, 3.18, 2.15, 19.22, 'solid', pal.trim);
-          for (const gy of [0.55, 1.05, 1.55]) m.box(0.96, gy, 19.14, 3.17, gy+0.025, 19.18, 'solid', '#0b1018');
-          m.win('S', 26.45, 1.05, 3.15, 0.14, 2.20, 2, null, pal.frame);
+          // Insulated office North facade w/ modern anthracite picture window (replaces old garage door!)
+          m.box(0.95, 0.05, 19.16, 3.18, 2.15, 19.22, pal.cladTex, pal.cladCol, { ts:[0.72,0.72] });
+          m.win('N', 19.14, 1.15, 2.98, 0.88, 2.02, 2, null, pal.frame);
           m.sconce(0.84, 1.72, 26.47, 'S');
           m.sconce(3.36, 1.72, 26.47, 'S');
-          // Garage rear gutter + downpipe + gully + abutment lead flashing + threshold ACO drain
+          // Rear gutter + downpipe + gully + abutment lead flashing + threshold ACO drain
           m.box(0.56, 2.48, 26.48, 3.60, 2.57, 26.58, 'solid', pal.trim);
           m.box(0.60, 0.04, 26.48, 0.68, 2.50, 26.56, 'solid', pal.trim);
           m.box(0.54, 0.02, 26.44, 0.74, 0.045, 26.64, 'solid', '#0f172a');
@@ -2822,9 +2889,16 @@
         m.box(gx0 - 0.12, 0.0, gz0 - 1.17, gx1 + 0.12, 0.09, gz0 - 1.14, 'solid', '#1e2530');
         m.box(gx0 + 0.12, 0.045, gz0 - 1.18, gx1 - 0.12, 0.068, gz0 - 1.165, 'solid', '#fef08a', { unlit: moodMode==='day' ? 0.0 : 0.90 });
         if (cutawayMode === 3) {
-          // Hollow walkable cedar garden studio w/ oak floor, rug, slatted trestle desk, monitor, chair, warm lamp, art & corner plant!
+          // Hollow walkable KIDS PLAYROOM & OUTDOOR PLAY AREA (foam mat, teepee, toy storage, Montessori book rack, activity table & prints!)
           m.poly([[gx0+0.12,gz0+0.10],[gx1-0.12,gz0+0.10],[gx1-0.12,gz1-0.12],[gx0+0.12,gz1-0.12]], 0.10, 'oakFloor', '#ffffff', [0.65,0.65], 1, 0, 1);
-          m.poly([[gx0+0.72,gz0+0.52],[gx1-0.72,gz0+0.52],[gx1-0.72,gz1-0.96],[gx0+0.72,gz1-0.96]], 0.112, 'fabric', '#dcd4c6', [1.4,1.4], 1, 0, 1);
+          // Interlocking oatmeal & muted sage cushioned play mat covering the playroom floor!
+          const mW = (gW - 0.56) / 4, mD = (gD - 0.52) / 4;
+          for (let ix = 0; ix < 4; ix++) {
+            for (let iz = 0; iz < 4; iz++) {
+              const tc = ((ix + iz) % 2 === 0) ? '#e8e2d4' : '#b7c7b4';
+              m.poly([[gx0+0.28+ix*mW, gz0+0.24+iz*mD],[gx0+0.28+(ix+1)*mW, gz0+0.24+iz*mD],[gx0+0.28+(ix+1)*mW, gz0+0.24+(iz+1)*mD],[gx0+0.28+ix*mW, gz0+0.24+(iz+1)*mD]], 0.114, 'fabric', tc, [1.8,1.8], 1, 0, 1);
+            }
+          }
           m.box(gx0, 0.04, gz0, gx0+0.14, 2.36, gz1, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
           m.box(gx1-0.14, 0.04, gz0, gx1, 2.36, gz1, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
           m.box(gx0, 0.04, gz1-0.14, gx1, 2.36, gz1, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
@@ -2842,30 +2916,56 @@
           m.box(gx0+0.42, 0.08, gz0+0.04, gx1-0.42, 0.10, gz0+0.12, 'solid', pal.trim);
           m.box(gx0+0.44, 0.10, gz0+0.06, gx0+1.16, 2.18, gz0+0.10, 'solid', pal.trim);
           m.box(gx0+0.49, 0.16, gz0+0.07, gx0+1.11, 2.12, gz0+0.09, 'solid', '#bae6fd', { alpha:0.30, shiny:0.88 });
-          // Realistic Studio Oak Desk on black steel legs + Ultrawide Monitor + Chair + Warm Desk Lamp + Framed Art + Plant!
-          const dx0 = gx0 + 0.58, dx1 = gx1 - 0.92, dz0 = gz1 - 0.90, dz1 = gz1 - 0.24;
-          m.box(dx0, 0.80, dz0, dx1, 0.85, dz1, 'wood', '#b67d46', { shiny:0.22, indoor:1 });
-          for (const [lx,lz] of [[dx0+0.05,dz0+0.05],[dx1-0.09,dz0+0.05],[dx0+0.05,dz1-0.09],[dx1-0.09,dz1-0.09]]) m.box(lx, 0.10, lz, lx+0.045, 0.80, lz+0.045, 'solid', '#1e2530', { indoor:1 });
-          const mx = (dx0 + dx1) * 0.5;
-          m.box(mx-0.04, 0.85, dz1-0.16, mx+0.04, 0.98, dz1-0.12, 'solid', '#1e2530', { indoor:1 });
-          m.box(mx-0.36, 0.96, dz1-0.18, mx+0.36, 1.32, dz1-0.14, 'solid', '#0f172a', { shiny:0.88, indoor:1 }); // Ultrawide monitor
-          m.box(dx0+0.12, 0.85, dz1-0.22, dx0+0.20, 1.18, dz1-0.14, 'solid', '#1e2530', { indoor:1 }); // Desk lamp neck
-          m.box(dx0+0.08, 1.16, dz1-0.26, dx0+0.26, 1.24, dz1-0.10, 'solid', '#fde68a', { unlit:0.95, indoor:1 }); // Warm lamp shade
-          m.box(mx-0.22, 0.85, dz0+0.14, mx+0.22, 0.87, dz0+0.28, 'solid', '#cbd5e1', { indoor:1 }); // Keyboard
-          m.box(mx-0.24, 0.10, dz0-0.31, mx+0.24, 0.14, dz0-0.27, 'solid', '#1e2530', { indoor:1 }); // Swivel base X
-          m.box(mx-0.02, 0.10, dz0-0.51, mx+0.02, 0.14, dz0-0.07, 'solid', '#1e2530', { indoor:1 }); // Swivel base Z
-          m.box(mx-0.03, 0.14, dz0-0.32, mx+0.03, 0.46, dz0-0.26, 'solid', '#1e2530', { indoor:1 }); // Chrome/black stem
-          m.box(mx-0.23, 0.46, dz0-0.50, mx+0.23, 0.53, dz0-0.08, 'fabric', '#475569', { indoor:1 }); // Studio chair seat
-          m.box(mx-0.21, 0.56, dz0-0.52, mx+0.21, 0.98, dz0-0.46, 'fabric', '#334155', { indoor:1 }); // Studio chair back
-          m.box(mx-0.26, 0.62, dz0-0.44, mx-0.22, 0.66, dz0-0.16, 'solid', '#1e2530', { indoor:1 }); // Left armrest
-          m.box(mx+0.22, 0.62, dz0-0.44, mx+0.26, 0.66, dz0-0.16, 'solid', '#1e2530', { indoor:1 }); // Right armrest
-          // Minimalist framed artwork on back plaster wall
-          m.box(mx-0.44, 1.44, gz1-0.20, mx+0.44, 1.98, gz1-0.17, 'wood', '#5c3b20', { indoor:1 });
-          m.box(mx-0.39, 1.49, gz1-0.205, mx+0.39, 1.93, gz1-0.18, 'solid', '#d6c5b3', { indoor:1 });
-          m.box(mx-0.24, 1.56, gz1-0.208, mx+0.08, 1.82, gz1-0.185, 'solid', '#3b5266', { indoor:1 });
-          // Potted corner olive/plant in East rear corner
-          m.box(gx1-0.68, 0.10, gz1-0.68, gx1-0.26, 0.44, gz1-0.26, 'solid', '#d6cfc4', { indoor:1 });
-          m.shrub(gx1-0.47, gz1-0.47, 0.24, 0.42, '#6cc474', 0.42);
+          // Low 6-Cube Oak Toy Storage Unit along South back wall + woven baskets + wooden rainbow stacker
+          const tsX0 = gx0 + 1.25, tsX1 = gx1 - 0.35, tsZ0 = gz1 - 0.56, tsZ1 = gz1 - 0.20;
+          m.box(tsX0, 0.10, tsZ0, tsX1, 0.88, tsZ1, 'wood', '#c6935c', { indoor:1 });
+          m.box(tsX0-0.02, 0.88, tsZ0-0.02, tsX1+0.02, 0.92, tsZ1+0.02, 'wood', '#d4a36a', { indoor:1 });
+          const cStep = (tsX1 - tsX0 - 0.12) / 3;
+          for (let c = 0; c < 3; c++) {
+            const cx0 = tsX0 + 0.06 + c * cStep;
+            m.box(cx0, 0.18, tsZ0-0.01, cx0 + cStep - 0.06, 0.48, tsZ1-0.04, 'fabric', c===1 ? '#8da393' : '#d6c19e', { ts:[2,2], indoor:1 });
+            m.box(cx0, 0.53, tsZ0-0.01, cx0 + cStep - 0.06, 0.83, tsZ1-0.04, 'fabric', c===0 ? '#d8cfc0' : (c===2 ? '#c9886e' : '#ede7dc'), { ts:[2,2], indoor:1 });
+          }
+          for (const [rw, rh, rc] of [[0.24,0.12,'#c9886e'],[0.18,0.09,'#e5b869'],[0.12,0.06,'#8da393']]) {
+            const rxm = (tsX0 + tsX1) * 0.5 - 0.28;
+            m.box(rxm-rw*0.5, 0.92, tsZ0+0.12, rxm+rw*0.5, 0.92+rh, tsZ0+0.20, 'solid', rc, { indoor:1 });
+          }
+          // Twin framed nursery rainbow/botanical prints on back plaster wall
+          for (const [ox, pCol] of [[tsX0+0.22, '#c9886e'], [tsX0+0.92, '#8da393']]) {
+            m.box(ox, 1.38, gz1-0.21, ox+0.54, 1.92, gz1-0.18, 'wood', '#a87642', { indoor:1 });
+            m.box(ox+0.04, 1.42, gz1-0.215, ox+0.50, 1.88, gz1-0.19, 'solid', '#f8f5ef', { indoor:1 });
+            m.box(ox+0.12, 1.52, gz1-0.22, ox+0.42, 1.78, gz1-0.195, 'solid', pCol, { indoor:1 });
+          }
+          // Cozy Scandinavian Canvas Play Teepee Tent in SW corner (birch poles + open cream canvas + cushions!)
+          const tpX = gx0 + 0.68, tpZ = gz1 - 0.72, tpR = 0.44, tpPeakY = 1.62;
+          const tpM = m.get('fabric', [1.8,1.8], '#f3ede2', 1, 0, 0, 1);
+          const tpI = m.get('fabric', [1.8,1.8], '#ddd4c5', 1, 0, 0, 1);
+          m.tri(tpM, [tpX-tpR,0.12,tpZ-tpR], [tpX-tpR,0.12,tpZ+tpR], [tpX,tpPeakY,tpZ], [0,0],[1,0],[0.5,1]);
+          m.tri(tpM, [tpX-tpR,0.12,tpZ+tpR], [tpX+tpR,0.12,tpZ+tpR], [tpX,tpPeakY,tpZ], [0,0],[1,0],[0.5,1]);
+          m.tri(tpM, [tpX+tpR,0.12,tpZ+tpR], [tpX+tpR,0.12,tpZ-tpR], [tpX,tpPeakY,tpZ], [0,0],[1,0],[0.5,1]);
+          m.tri(tpI, [tpX-tpR,0.12,tpZ-tpR], [tpX-0.20,0.12,tpZ-tpR], [tpX,tpPeakY,tpZ], [0,0],[1,0],[0.5,1]);
+          m.tri(tpI, [tpX+0.20,0.12,tpZ-tpR], [tpX+tpR,0.12,tpZ-tpR], [tpX,tpPeakY,tpZ], [0,0],[1,0],[0.5,1]);
+          for (const [dx,dz] of [[-0.08,-0.08],[0.08,-0.08],[-0.08,0.08],[0.08,0.08]]) m.box(tpX+dx-0.016, tpPeakY-0.14, tpZ+dz-0.016, tpX+dx+0.016, tpPeakY+0.20, tpZ+dz+0.016, 'wood', '#d4b48a', { indoor:1 });
+          m.box(tpX-0.34, 0.12, tpZ-0.32, tpX+0.34, 0.21, tpZ+0.34, 'fabric', '#d6c5b3', { ts:[2,2], indoor:1 });
+          m.box(tpX-0.16, 0.21, tpZ+0.04, tpX+0.16, 0.42, tpZ+0.22, 'fabric', '#c9886e', { ts:[2,2], indoor:1 });
+          // Child-Sized Oak Activity Table + 2 Little Chairs + Pastel Blocks
+          const ktX = (gx0 + gx1) * 0.5 + 0.12, ktZ = gz0 + 1.15;
+          m.box(ktX-0.38, 0.56, ktZ-0.38, ktX+0.38, 0.60, ktZ+0.38, 'wood', '#d4a36a', { shiny:0.18, indoor:1 });
+          for (const [lx,lz] of [[-0.32,-0.32],[0.28,-0.32],[-0.32,0.28],[0.28,0.28]]) m.box(ktX+lx, 0.10, ktZ+lz, ktX+lx+0.04, 0.56, ktZ+lz+0.04, 'wood', '#c6935c', { indoor:1 });
+          m.box(ktX-0.22, 0.60, ktZ-0.16, ktX+0.06, 0.615, ktZ+0.06, 'solid', '#f8fafc', { indoor:1 });
+          m.box(ktX+0.12, 0.60, ktZ-0.10, ktX+0.22, 0.69, ktZ, 'solid', '#c9886e', { indoor:1 });
+          m.box(ktX+0.13, 0.69, ktZ-0.09, ktX+0.21, 0.76, ktZ-0.01, 'solid', '#8da393', { indoor:1 });
+          for (const [chX, chZ, col] of [[ktX-0.58, ktZ, '#8da393'], [ktX+0.58, ktZ, '#c9886e']]) {
+            m.box(chX-0.12, 0.36, chZ-0.12, chX+0.12, 0.40, chZ+0.12, 'wood', '#d4a36a', { indoor:1 });
+            for (const [lx,lz] of [[-0.10,-0.10],[0.07,-0.10],[-0.10,0.07],[0.07,0.07]]) m.box(chX+lx, 0.10, chZ+lz, chX+lx+0.03, 0.36, chZ+lz+0.03, 'wood', '#c6935c', { indoor:1 });
+            const bx = chX < ktX ? chX-0.12 : chX+0.09;
+            m.box(bx, 0.40, chZ-0.12, bx+0.03, 0.62, chZ+0.12, 'solid', col, { indoor:1 });
+          }
+          // Low Montessori Front-Facing Oak Book Rack along East wall
+          m.box(gx1-0.34, 0.10, gz0+0.68, gx1-0.17, 0.78, gz0+1.52, 'wood', '#c6935c', { indoor:1 });
+          for (const [bz, by, bc] of [[0.74,0.22,'#8da393'],[0.98,0.22,'#c9886e'],[1.22,0.22,'#7fa0b5'],[0.76,0.50,'#e5b869'],[1.02,0.50,'#a68ea8'],[1.26,0.50,'#ebe5d8']]) {
+            m.box(gx1-0.36, by, gz0+bz, gx1-0.26, by+0.22, gz0+bz+0.18, 'solid', bc, { indoor:1 });
+          }
           // Smooth white ceiling + twin warm recessed LED downlights
           m.box(gx0+0.14, 2.30, gz0+0.12, gx1-0.14, 2.36, gz1-0.14, 'solid', '#f8fafc', { indoor:1 });
           for (const lx of [gx0+1.1, gx1-1.1]) m.box(lx-0.06, 2.285, gz0+1.25, lx+0.06, 2.31, gz0+1.37, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
@@ -2873,6 +2973,13 @@
           m.box(gx0, 0.04, gz0, gx1, 2.36, gz1, pal.cladTex, pal.cladCol, { ts:[0.72,0.72], noTop:true });
           m.win('N', gz0 - 0.02, gx0 + 0.35, gx1 - 0.35, 0.16, 2.22, 3, null, pal.frame);
         }
+        // OUTDOOR KIDS PLAY DECK EXTRAS: Cedar Mud Kitchen Bench + Outdoor Chalkboard Easel!
+        m.box(gx0+0.08, 0.08, gz0-0.96, gx0+0.96, 0.56, gz0-0.54, 'wood', '#b8824c'); // Mud kitchen work bench
+        m.box(gx0+0.12, 0.56, gz0-0.94, gx0+0.92, 1.06, gz0-0.88, 'wood', '#9c6838'); // Mud kitchen backboard
+        m.box(gx0+0.22, 0.52, gz0-0.82, gx0+0.46, 0.58, gz0-0.60, 'solid', '#cbd5e1', { shiny:0.75 }); // Stainless play bowl
+        m.box(gx0+0.58, 0.52, gz0-0.82, gx0+0.82, 0.58, gz0-0.60, 'solid', '#cbd5e1', { shiny:0.75 });
+        m.box(gx1-0.68, 0.08, gz0-0.86, gx1-0.14, 1.08, gz0-0.80, 'wood', '#a87642'); // Chalkboard easel frame
+        m.box(gx1-0.64, 0.42, gz0-0.88, gx1-0.18, 1.02, gz0-0.78, 'solid', '#1e2530'); // Matte chalkboard surface
         m.box(gx0 - 0.12, 2.36, gz0 - 0.45, gx1 + 0.12, 2.56, gz1 + 0.12, 'solid', pal.trim);
         // Warm recessed LED soffit strip under cantilevered front canopy
         m.box(gx0 + 0.18, 2.33, gz0 - 0.26, gx1 - 0.18, 2.365, gz0 - 0.19, 'solid', '#fef08a', { unlit: moodMode==='day' ? 0.0 : 0.95 });
@@ -3335,21 +3442,21 @@
         } else if (scenario==='vault') {
           lbl([7.5,5.9,26.4],'Vaulted Triangle (5.73m peak)','Same 39.6° pitch as main roof','#a855f7');
           lbl([7.5,1.2,27.0],'7.3m Bi-Fold Doors','Full-width garden opening','#0ea5e9');
-          lbl([2.1,2.9,22.8],'Blended Garage','Cedar clad + patio doors','#f59e0b');
-          lbl([2.5,2.7,32.9],'Cedar Garden Rm','3.6×2.8m (10 m²)','#22c55e');
+          lbl([2.1,2.9,22.8],'Garage → Home Office','Insulated · dual screens + patio doors','#f59e0b');
+          lbl([2.5,2.7,32.9],'Kids Playroom & Deck','3.6×2.8m · mud kitchen + teepee','#22c55e');
           lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','Still bigger than Furzeland!','#22c55e');
         } else if (scenario==='two') {
           lbl([7.5,5.8,26.4],'Floor-to-Ceiling Triangular Windows','Vaulted Master Suite + Glass Juliet!','#a855f7');
           lbl([7.5,1.2,27.0],'7.3m Bi-Fold Doors','2.5m flat kitchen/living below','#0ea5e9');
-          lbl([2.1,2.9,22.8],'Blended Garage','Cedar clad + patio doors','#f59e0b');
-          lbl([2.5,2.7,32.9],'Cedar Garden Rm','3.6×2.8m (10 m²)','#22c55e');
+          lbl([2.1,2.9,22.8],'Garage → Home Office','Insulated · dual screens + patio doors','#f59e0b');
+          lbl([2.5,2.7,32.9],'Kids Playroom & Deck','3.6×2.8m · mud kitchen + teepee','#22c55e');
           lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','~188 m² total 5-Bed · 2.5-Bath!','#22c55e');
         } else if (scenario==='flat') {
           lbl([7.5,4.1,24.4],'Twin Pyramid Skylight Lanterns','Saves ~£18k–£25k · PD eligible!','#15803d');
           lbl([7.5,4.8,22.4],'Bed 2 Window Clear!','Flat roof clears sill by 0.5m','#0284c7');
           lbl([7.5,1.2,27.0],'7.3m Bi-Fold Doors','Canopy LED soffit + patio','#0ea5e9');
-          lbl([2.1,2.9,22.8],'Seamless Flat Garage','Matches 3.1m parapet line','#f59e0b');
-          lbl([2.5,2.7,32.9],'Cedar Garden Rm','3.6×2.8m (10 m²)','#22c55e');
+          lbl([2.1,2.9,22.8],'Garage → Home Office','Matches 3.1m parapet line','#f59e0b');
+          lbl([2.5,2.7,32.9],'Kids Playroom & Deck','3.6×2.8m · mud kitchen + teepee','#22c55e');
           lbl([8.4,0.6,31.6],'Open Lawn Left: ~99 m²','Flat ext. + garden room','#22c55e');
         } else if (scenario==='nogar') {
           lbl([7.5,5.9,26.4],'Vaulted Triangle (5.73m peak)','Same 39.6° pitch as main roof','#a855f7');
@@ -3500,6 +3607,7 @@
       // Ground Floor interior & Garden Room interior
       if (inMain || inExt) return 0.12;
       if (hasVault) {
+        if (scenario !== 'nogar' && x >= 0.72 && x <= 3.48 && z >= 19.30 && z <= 26.38) return 0.10;
         const gW = scenario === 'nogar' ? 4.2 : 3.6, gD = scenario === 'nogar' ? 3.0 : 2.8;
         if (x >= 0.78 && x <= 0.72+gW-0.06 && z >= 34.40-gD+0.06 && z <= 34.34) return 0.10;
       }
@@ -3557,7 +3665,11 @@
           addSegs('X', 8.15,  0.10, 17.65, 18.80, [[17.86,18.60]]);
           addSegs('Z', 18.80, 0.12, 7.50, 11.34, []);
           addSegs('Z', 19.20, 0.12, 3.66, 7.50, [[6.60,7.50]]); // Hall -> Open-Plan Hub!
-          if (scenario !== 'nogar') w.push([0.62,19.16,3.56,26.46]); // Garage exterior mass
+          if (scenario !== 'nogar') {
+            // Walkable Garage-to-Office shell w/ wide open South patio doors!
+            w.push([0.62,19.16,0.82,26.46], [3.38,19.16,3.56,26.46], [0.62,19.16,3.56,19.38]);
+            addSegs('Z', 26.38, 0.16, 0.62, 3.56, [[1.08, 3.12]]);
+          }
           const gW = scenario==='nogar'?4.2:3.6, gD = scenario==='nogar'?3.0:2.8, gx0=0.72, gx1=gx0+gW, gz1=34.40, gz0=gz1-gD;
           w.push([gx0,gz0,gx0+0.16,gz1], [gx1-0.16,gz0,gx1,gz1], [gx0,gz1-0.16,gx1,gz1]);
           addSegs('Z', gz0+0.06, 0.14, gx0, gx1, [[gx0+0.42, gx1-0.42]]); // Open Garden Room sliding door!
@@ -3619,9 +3731,11 @@
         }
       }
       if (hasVault) {
+        if (scenario !== 'nogar' && x >= 0.72 && x <= 3.48 && z >= 19.30 && z <= 26.38) return 'Converted Garage Home Office';
         const gW = scenario === 'nogar' ? 4.2 : 3.6, gD = scenario === 'nogar' ? 3.0 : 2.8;
         const gx0 = 0.72, gx1 = gx0 + gW, gz0 = 34.40 - gD;
-        if (x >= gx0 && x <= gx1 && z >= gz0 && z <= 34.40) return 'Cedar Garden Room';
+        if (x >= gx0 && x <= gx1 && z >= gz0 && z <= 34.40) return 'Kids Playroom (Garden Room)';
+        if (x >= gx0 - 0.1 && x <= gx1 + 0.1 && z >= gz0 - 1.15 && z < gz0) return 'Kids Outdoor Play Deck';
       }
       const rearZ = hasVault ? 26.55 : 22.42;
       if (z > rearZ && z < rearZ + 3.10 && x >= 3.4) return 'Porcelain Patio Terrace';
@@ -3856,7 +3970,7 @@
           ...gfCore,
           { id:'util', floor:'gf', name:'Utility / Boot Room (Old Kitchen N)', short:'Utility / Boot', dimM:'~3.4×2.4m', dimFt:"~11'2×7'10", area:'~8.2 m²', color:'#7e8fa3', x:6.8, y:3.4, w:3.9, h:2.45, lx:8.75, ly:4.62, note:'Reuses the North half of the existing mid-East Kitchen & East exterior side door as a hidden laundry, pantry & muddy-boots entrance!' },
           { id:'wc',   floor:'gf', name:'Cloakroom WC', short:'WC', dimM:'~2.5×1.15m', dimFt:"~8'2×3'9", area:'~2.9 m²', color:'#2ca6a4', x:7.45, y:5.85, w:3.25, h:1.15, lx:9.08, ly:6.50, note:'Reuses existing mid-East soil stack directly behind new Kitchen tall oven/fridge bank, accessed via Inner Lobby.' },
-          { id:'gar',  floor:'gf', name:'Blended Garage', short:'Garage', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#b87a3b', x:0.00, y:7.4, w:2.82, h:7.22, lx:1.41, ly:11.01, note:'Keep shell, DIY clad in cedar/composite + dark fascia; ideal dry NW wall for future 13.5 kWh battery!' },
+          { id:'gar',  floor:'gf', name:'Converted Garage Home Office', short:'Home Office', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#b87a3b', x:0.00, y:7.4, w:2.82, h:7.22, lx:1.41, ly:11.01, note:'Insulated garage-to-office conversion w/ dual monitors, acoustic slat wall, built-in bookcase, North picture window & South patio doors onto terrace.' },
           { id:'hub',  floor:'gf', name:'Open-Plan Vaulted Kitchen / Living Hub', short:'Vaulted Kitchen / Living Hub', dimM:'7.8×7.4m', dimFt:"25'7×24'3", area:'~58 m²', color:'#2e8bc0', x:2.9, y:7.4, w:7.8, h:7.2, lx:6.80, ly:13.75, note:'Knocks out the old rear GF Bed 3 & Bed 4 into the separate 7.8×4.0m vaulted gable extension (2.5m island, 8-seat dining, sofa/media wall & 7.3m bi-folds to South lawn) while keeping the Front Lounge untouched!' },
           ...ff
         ];
