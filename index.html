@@ -301,7 +301,7 @@
         <div class="ctrl-group">
           <span class="ctrl-label">Design:</span>
           <button id="sc-vault" class="active" onclick="setScenario('vault')">1-St Vaulted</button>
-          <button id="sc-two" onclick="setScenario('two')">2-St Vaulted Master</button>
+          <button id="sc-two" onclick="setScenario('two')">2-St Master (4 Beds Up)</button>
           <button id="sc-flat" onclick="setScenario('flat')">Flat + Skylights</button>
           <button id="sc-nogar" onclick="setScenario('nogar')">Vaulted (No Gar.)</button>
           <button id="sc-now" onclick="setScenario('now')">As-Is</button>
@@ -1345,7 +1345,7 @@
       };
       const stairFlight = (x0, z0, z1, y0, y1, steps=13, withRail=false) => {
         // Real bespoke oak & white-riser staircase climbing West (x0) -> East (x0 + 2.55m) w/ flared bullnose bottom step & smooth sloped 3D handrails!
-        const run = 2.55, tw = run / steps, rise = (y1 - y0) / steps;
+        const run = 2.08, tw = run / steps, rise = (y1 - y0) / steps;
         const bStr = get('wood', [0.8, 0.8], '#7c4820', 1, 0, 0, 1);
         // Helper: true smooth continuous 6-face sloped 3D beam (ZERO stepped boxes!)
         const slopedRail = (xA, yA, xB, yB, zA, zB, h=0.055) => {
@@ -2292,7 +2292,7 @@
       m.box(5.25, yF, 17.07, 6.45, yF+0.78, 17.34, 'wood', '#9c6634', { indoor:1 });
       m.box(3.69, yF+1.02, 18.38, 3.72, yF+1.68, 18.90, 'wood', '#7c4e24', { indoor:1 });
       m.box(3.71, yF+1.06, 18.42, 3.73, yF+1.64, 18.86, 'solid', '#dbeafe', { shiny:0.94, indoor:1 });
-      m.stairFlight(4.05, 18.26, 19.06, yF, yF2, 13, true);
+      m.stairFlight(4.52, 18.26, 19.06, yF, yF2, 13, true);
       // Continuous Full-Height Plastered Stairwell South Spine Wall (X=3.68..6.62, Z=19.14..19.24 — zero bleed-through!)
       m.box(3.68, yF, 19.14, 6.62, yDorm, 19.24, 'solid', cream, { indoor:1 });
 
@@ -2317,13 +2317,13 @@
         const bk = [[12.68,0.60,'#3b4758',0.24],[12.82,1.04,'#c27852',0.22],[13.05,1.04,'#ebe5d8',0.26],[13.78,0.60,'#64748b',0.25],[14.08,1.48,'#748a7e',0.24],[13.15,1.48,'#334155',0.26],[14.22,1.04,'#d6cfc4',0.22]];
         for (const [bz, by, bc, bh] of bk) m.box(10.90, yF+by, bz, 11.18, yF+by+bh, bz+0.26, 'solid', bc, { indoor:1 });
 
-        // Utility / Boot Room (Z=15.20..17.65) & Cloakroom WC (Z=17.65..18.80)
+        // Utility / Boot Room (Z=15.20..17.65) -> opens cleanly to Inner Lobby (Z=17.65, X=7.54..8.30), ZERO muddy boots in Study!
         m.poly([[7.50,15.20],[11.32,15.20],[11.32,17.65],[7.50,17.65]], yF, 'porcelain', '#e2e8f0', [0.8,0.8], 1, 0, 1);
-        m.poly([[8.15,17.65],[11.32,17.65],[11.32,18.80],[8.15,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1);
-        partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, [[7.75,8.55,0,1]]);
+        m.poly([[8.32,17.65],[11.32,17.65],[11.32,18.80],[8.32,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1);
+        partWall('Z', 15.20, 0.12, 7.50, 11.32, yF, yC1, []); // Solid acoustic wall: Study completely private from Boot Room!
         partWall('X', 7.50,  0.12, 15.20, 18.80, yF, yC1, [[17.85,18.62,0,0]]);
-        partWall('Z', 17.65, 0.12, 7.50, 11.32, yF, yC1, []);
-        partWall('X', 8.15,  0.10, 17.65, 18.80, yF, yC1, [[17.88,18.58,0,1]]);
+        partWall('Z', 17.65, 0.12, 7.50, 11.32, yF, yC1, [[7.54,8.30,0,0]]); // Direct Utility <-> Inner Lobby walkway!
+        partWall('X', 8.32,  0.10, 17.65, 18.80, yF, yC1, [[17.88,18.58,0,1]]);
         partWall('Z', 18.80, 0.12, 7.50, 11.32, yF, yC1, [], cream, 2.10, false);
         partWall('Z', 19.18, 0.12, 6.62, 7.50,  yF, yC1, [[6.64,7.48,1,1,'#c89b6e']]); // Hall -> Open-Plan Hub walk-through doorway!
 
@@ -2535,13 +2535,13 @@
         m.poly([[6.65,19.95],[7.55,19.95],[7.55,22.34],[6.65,22.34]], yF2, 'oakFloor', '#ffffff', [0.7,0.7], 1, 0, 1);
       }
 
-      // Enclosed Landing Linen / Airing Cupboard at West end of Stairwell (X=3.80..4.06, Z=18.25..19.16) — zero dead pit!
-      m.box(3.80, yF2, 18.24, 4.06, yDorm, 19.16, 'solid', cream, { indoor:1 });
-      m.box(3.84, yF2+0.08, 18.225, 4.02, yF2+2.00, 18.245, 'solid', '#ffffff', { indoor:1 }); // Cupboard door
+      // Enclosed Landing Linen / Airing Cupboard at West end of Stairwell (X=3.80..4.54, Z=18.25..19.16) — zero dead pit!
+      m.box(3.80, yF2, 18.24, 4.54, yDorm, 19.16, 'solid', cream, { indoor:1 });
+      m.box(3.88, yF2+0.08, 18.225, 4.46, yF2+2.00, 18.245, 'solid', '#ffffff', { indoor:1 }); // Cupboard door
       // Architectural 1st-Floor Landing Stairwell Balustrade (Oak shoe rail + vertical black steel spindles + oak top handrail!)
-      m.box(4.04, yF2, 18.21, 6.62, yF2+0.06, 18.27, 'wood', '#7c4820', { indoor:1 });
-      m.box(4.04, yF2+0.88, 18.20, 6.64, yF2+0.95, 18.28, 'wood', '#7c4820', { indoor:1 });
-      for (let sx = 4.20; sx < 6.52; sx += 0.16) {
+      m.box(4.52, yF2, 18.21, 6.62, yF2+0.06, 18.27, 'wood', '#7c4820', { indoor:1 });
+      m.box(4.52, yF2+0.88, 18.20, 6.64, yF2+0.95, 18.28, 'wood', '#7c4820', { indoor:1 });
+      for (let sx = 4.66; sx < 6.52; sx += 0.16) {
         m.box(sx-0.013, yF2+0.06, 18.225, sx+0.013, yF2+0.88, 18.255, 'solid', '#1e2530', { indoor:1 });
       }
 
@@ -3165,21 +3165,20 @@
         m.box(4.78, yF, 14.25, 5.45, yF+0.38, 15.15, 'wood', '#a66d38', { indoor:1 }); // Coffee table
 
         // Real Open-Tread Oak Staircase climbing West -> East along South side of Hallway (EXACT match to 1st-Floor stairwell!)
-        m.stairFlight(4.05, 18.25, 19.15, yF, 2.55, 13);
+        m.stairFlight(4.52, 18.25, 19.15, yF, 2.55, 13);
 
         if (hasVault) {
           // PROPOSED: Front Dining becomes Study/Playroom; Mid-East becomes Utility/Boot Room + Cloakroom WC; Rear knocked out into Vaulted Hub!
           m.box(8.85, yF, 12.55, 10.45, yF+0.74, 13.25, 'wood', '#a66d38', { indoor:1 }); // Study desk under N window
           m.poly([[7.50,15.20],[11.40,15.20],[11.40,17.65],[7.50,17.65]], yF, 'porcelain', '#e2e8f0', [0.8,0.8], 1, 0, 1); // Utility/Boot Rm
-          m.poly([[8.15,17.65],[11.40,17.65],[11.40,18.80],[8.15,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1); // Cloakroom WC
-          m.wallGap('Z', 15.20, 0.12, 7.50, 11.32, yF, yW, [[7.75,8.50]], 'solid', cream); // Study <-> Utility door
-          m.wallGap('X', 7.50, 0.12, 15.20, 18.80, yF, yW, [[17.85,18.58]], 'solid', cream); // Hall <-> Utility & Lobby
-          m.wallGap('Z', 17.65, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // Utility / WC wall
-          m.wallGap('X', 8.15, 0.10, 17.65, 18.80, yF, yW, [[17.88,18.55]], 'solid', cream); // WC door off Inner Lobby
+          m.poly([[8.32,17.65],[11.40,17.65],[11.40,18.80],[8.32,18.80]], yF, 'porcelain', '#cbd5e1', [0.8,0.8], 1, 0, 1); // Cloakroom WC
+          m.wallGap('Z', 15.20, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // Solid wall: Study private from Boot Room!
+          m.wallGap('X', 7.50, 0.12, 15.20, 18.80, yF, yW, [[17.85,18.58]], 'solid', cream); // Hall <-> Inner Lobby
+          m.wallGap('Z', 17.65, 0.12, 7.50, 11.32, yF, yW, [[7.54,8.30]], 'solid', cream); // Utility <-> Inner Lobby walkway!
+          m.wallGap('X', 8.32, 0.10, 17.65, 18.80, yF, yW, [[17.88,18.55]], 'solid', cream); // WC door off Inner Lobby
           m.wallGap('Z', 18.80, 0.12, 7.50, 11.32, yF, yW, [], 'solid', cream); // WC / Kitchen tall bank back wall
           m.wallGap('Z', 19.20, 0.12, 3.68, 7.50, yF, yW, [[6.65,7.48]], 'solid', cream); // Hall -> Open-Plan Hub wide doorway!
-          m.doorLeaf('X', 7.55, 16.48, yF, 0.72, yW, 1, '#c89b6e'); // Utility door
-          m.doorLeaf('X', 8.20, 17.90, yF, 0.64, yW, 1, '#f8fafc'); // WC door
+          m.doorLeaf('X', 8.37, 17.90, yF, 0.64, yW, 1, '#f8fafc'); // WC door
           m.doorLeaf('Z', 19.25, 6.70, yF, 0.76, yW, 1, '#c89b6e'); // Hub door
           m.box(10.68, yF, 16.35, 11.28, yF+0.88, 17.55, 'solid', '#475569', { indoor:1 }); // Utility counter + washer
           m.box(10.72, yF, 17.92, 11.28, yF+0.42, 18.38, 'solid', '#ffffff', { indoor:1 }); // WC bowl
@@ -3254,7 +3253,7 @@
         m.poly([[3.75,18.25],[4.05,18.25],[4.05,19.15],[3.75,19.15]], yF, 'wood', '#9a846e', [0.8,0.8], 1, 0, 1);   // Airing/Boiler cupboard beside stairs
         // Visible bright Ground-Floor hallway landing at bottom of stairwell pit + ACTUAL 10 OAK TREADS descending down into Ground Floor!
         m.poly([[4.05,18.25],[6.65,18.25],[6.65,19.15],[4.05,19.15]], 1.45, 'oakFloor', '#c9b59c', [0.7,0.7], 1, 0, 1);
-        m.stairFlight(4.05, 18.25, 19.15, 1.45, 2.72, 10);
+        m.stairFlight(4.52, 18.25, 19.15, 1.45, 2.72, 13);
         // Oak stairwell balustrade around the North & West open edges of the stairwell void!
         m.box(4.05, yF, 18.20, 6.68, yF+0.92, 18.27, 'wood', '#7c4820', { indoor:1 });
         m.box(4.02, yF, 18.20, 4.09, yF+0.92, 19.15, 'wood', '#7c4820', { indoor:1 });
@@ -3573,7 +3572,7 @@
         ctx.fillStyle = 'rgba(248,250,252,0.16)';
         ctx.fillRect(px(3.75), py(12.25), 7.5*sc, (isTwo?14.35:10.15)*sc);
         ctx.fillStyle = 'rgba(56,189,248,0.22)';
-        ctx.fillRect(px(4.05), py(18.25), 2.55*sc, 0.90*sc); // Open stairwell
+        ctx.fillRect(px(4.52), py(18.25), 2.08*sc, 0.90*sc); // Open stairwell
       }
       // Actual walkable walls from collision engine (guaranteed 1:1!)
       ctx.strokeStyle = 'rgba(248,250,252,0.78)';
@@ -3604,10 +3603,10 @@
       const inMain = (x >= 3.55 && x <= 11.45 && z >= 12.18 && z <= 22.42);
       const inExt  = hasVault && (x >= 3.55 && x <= 11.45 && z > 22.42 && z <= 26.60);
       // Real 13-tread oak staircase ramp (X=4.00..6.65, Z=18.22..19.18) smoothly connects Ground (0.12) <-> 1st Floor (2.725)!
-      if (x >= 3.96 && x <= 6.72 && z >= 18.20 && z <= 19.20) {
-        const t = Math.max(0, Math.min(1, (x - 4.05) / 2.55));
+      if (x >= 4.44 && x <= 6.72 && z >= 18.20 && z <= 19.20) {
+        const t = Math.max(0, Math.min(1, (x - 4.52) / 2.08));
         const stY = 0.12 + t * (2.725 - 0.12);
-        if (Math.abs(curFeetY - stY) < 0.65 || (curFeetY > 2.0 && x >= 6.05) || (curFeetY < 0.6 && x <= 4.42)) return stY;
+        if (Math.abs(curFeetY - stY) < 0.65 || (curFeetY > 2.0 && x >= 6.05) || (curFeetY < 0.6 && x <= 4.86)) return stY;
       }
       // First Floor & 2-Storey Vaulted Master Suite deck (100% flush 2.725m!)
       if (curFeetY >= 1.95) {
@@ -3654,7 +3653,7 @@
         addSegs('X', 7.55,  0.12, 19.16, 19.95, [[19.18,19.96]]);
         addSegs('Z', 19.95, 0.12, 6.65, 7.55, []);
         // Stairwell balustrade & airing cupboard (keep open at East top X=6.62 so player walks straight down!)
-        w.push([4.02,18.18,6.60,18.25], [3.80,18.22,4.08,19.16]);
+        w.push([4.50,18.18,6.60,18.25], [3.80,18.22,4.54,19.16]);
         if (isTwo) {
           addSegs('X', 8.25, 0.10, 19.16, 21.05, []);
           addSegs('Z', 21.05, 0.10, 8.25, 10.05, [[8.34,9.08]]);
@@ -3672,10 +3671,10 @@
         addSegs('X', 11.40, 0.18, 12.20, hasVault?26.58:22.40, [[15.32,16.28]]);
         if (hasVault) {
           addSegs('Z', 26.54, 0.18, 3.55, 11.45, [[4.76,10.24]]); // Open 7.3m Bi-Fold walkway!
-          addSegs('Z', 15.20, 0.12, 7.50, 11.34, [[7.72,8.58]]);
+          addSegs('Z', 15.20, 0.12, 7.50, 11.34, []); // Solid wall: Study private from Boot Room!
           addSegs('X', 7.50,  0.12, 15.20, 18.80, [[17.82,18.64]]);
-          addSegs('Z', 17.65, 0.12, 7.50, 11.34, []);
-          addSegs('X', 8.15,  0.10, 17.65, 18.80, [[17.86,18.60]]);
+          addSegs('Z', 17.65, 0.12, 7.50, 11.34, [[7.52,8.32]]); // Direct Utility <-> Inner Lobby walkway!
+          addSegs('X', 8.32,  0.10, 17.65, 18.80, [[17.86,18.60]]);
           addSegs('Z', 18.80, 0.12, 7.50, 11.34, []);
           addSegs('Z', 19.20, 0.12, 3.66, 7.50, [[6.60,7.50]]); // Hall -> Open-Plan Hub!
           if (scenario !== 'nogar') {
@@ -3982,7 +3981,7 @@
         return [
           ...gfCore,
           { id:'util', floor:'gf', name:'Utility / Boot Room (Old Kitchen N)', short:'Utility / Boot', dimM:'~3.4×2.4m', dimFt:"~11'2×7'10", area:'~8.2 m²', color:'#7e8fa3', x:6.8, y:3.4, w:3.9, h:2.45, lx:8.75, ly:4.62, note:'Reuses the North half of the existing mid-East Kitchen & East exterior side door as a hidden laundry, pantry & muddy-boots entrance!' },
-          { id:'wc',   floor:'gf', name:'Cloakroom WC', short:'WC', dimM:'~2.5×1.15m', dimFt:"~8'2×3'9", area:'~2.9 m²', color:'#2ca6a4', x:7.45, y:5.85, w:3.25, h:1.15, lx:9.08, ly:6.50, note:'Reuses existing mid-East soil stack directly behind new Kitchen tall oven/fridge bank, accessed via Inner Lobby.' },
+          { id:'wc',   floor:'gf', name:'Cloakroom WC', short:'WC', dimM:'~2.3×1.15m', dimFt:"~7'7×3'9", area:'~2.7 m²', color:'#2ca6a4', x:7.62, y:5.85, w:3.08, h:1.15, lx:9.16, ly:6.50, note:'Reuses existing mid-East soil stack directly behind new Kitchen tall oven/fridge bank, accessed via Inner Lobby.' },
           { id:'gar',  floor:'gf', name:'Converted Garage Home Office', short:'Home Office', dimM:'~2.8×7.2m', dimFt:"~9'2×23'7", area:'~20.3 m²', color:'#b87a3b', x:0.00, y:7.4, w:2.82, h:7.22, lx:1.41, ly:11.01, note:'Insulated garage-to-office conversion w/ dual monitors, acoustic slat wall, built-in bookcase, North picture window & South patio doors onto terrace.' },
           { id:'hub',  floor:'gf', name:'Open-Plan Vaulted Kitchen / Living Hub', short:'Vaulted Kitchen / Living Hub', dimM:'7.8×7.4m', dimFt:"25'7×24'3", area:'~58 m²', color:'#2e8bc0', x:2.9, y:7.4, w:7.8, h:7.2, lx:6.80, ly:13.75, note:'Knocks out the old rear GF Bed 3 & Bed 4 into the separate 7.8×4.0m vaulted gable extension (2.5m island, 8-seat dining, sofa/media wall & 7.3m bi-folds to South lawn) while keeping the Front Lounge untouched!' },
           ...ff
@@ -4094,7 +4093,7 @@
       }
 
       // EXACT 1:1 OPEN-TREAD STAIRCASE FLIGHT (x=3.35..5.90, y=6.45..7.35 on BOTH Ground Floor & First Floor!)
-      const stX0 = 3.35, stW = 2.55, stY0 = 6.45, stH = 0.90;
+      const stX0 = 3.82, stW = 2.08, stY0 = 6.45, stH = 0.90;
       o+=`<g pointer-events="none">`;
       o+=`<rect x="${X(stX0)}" y="${Y(stY0)}" width="${S(stW)}" height="${S(stH)}" fill="${floor==='ff'?(l?'#eef2f6':'#1e293b'):cardBg}" stroke="${wCol}" stroke-width="${floor==='ff'?1.8:1.2}"/>`;
       for (let i=1;i<13;i++) o+=`<line x1="${X(stX0+i*(stW/13))}" y1="${Y(stY0)}" x2="${X(stX0+i*(stW/13))}" y2="${Y(stY0+stH)}" stroke="${sCol}" stroke-width="0.85"/>`;
@@ -4253,8 +4252,8 @@
         // Internal Ground-Floor Doors
         o += cadDoor('H', 5.2, 3.30, 0.78, -1, 1); // Hall <-> Front Lounge door!
         if (isOpen) {
-          o += cadDoor('H', 3.4, 7.05, 0.74, 1, 1);  // Study <-> Utility door
-          o += cadDoor('V', 7.45, 6.08, 0.66, 1, 1); // Inner Lobby <-> WC door
+          o += cadDoor('H', 5.85, 6.84, 0.74, -1, 1); // Direct Utility <-> Inner Lobby door (no muddy boots in Study!)
+          o += cadDoor('V', 7.62, 6.08, 0.66, 1, 1);  // Inner Lobby <-> WC door
           o += cadDoor('H', 7.4, 6.02, 0.78, 1, 1);  // Hall -> Open-Plan Vaulted Hub doorway!
           // Extension Roof / Ceiling Overlay (2× Skylights in Flat mode | Steel RSJ in 2-Storey mode | Purple Vaulted Ridge in 1-Storey Vaulted!)
           o+=`<line x1="${X(2.9)}" y1="${Y(10.6)}" x2="${X(10.7)}" y2="${Y(10.6)}" stroke="${sCol}" stroke-dasharray="4,3" stroke-width="1.3"/>`;
