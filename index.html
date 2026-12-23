@@ -2563,24 +2563,32 @@
       partWall('X', 7.55, 0.12, 19.16, 19.95, yF2, yCeil(7.55), [[19.20,19.94,1,1]]);
       slopedWallZ(19.95, 0.12, 6.65, 7.55, []);
 
-      // Complete Bedroom Furnishings (Beds, Bedside Lamps, Wardrobes, Desks & Rugs!)
-      // Bed 1 (North Gable)
-      m.poly([[7.20,13.10],[9.65,13.10],[9.65,15.35],[7.20,15.35]], yF2+0.008, 'fabric', '#dcd4c8', [1.4,1.4], 1, 0, 1);
-      m.bed(8.94, yF2, 14.25, 1.52, 2.02, 'E', '#5c2c16', '#e2c07d');
-      for (const bz of [13.00, 15.48]) {
-        m.box(9.55, yF2, bz-0.20, 9.95, yF2+0.48, bz+0.20, 'wood', '#6e3b1e', { indoor:1 });
-        m.box(9.70, yF2+0.48, bz-0.06, 9.82, yF2+0.68, bz+0.06, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
-      }
-      m.box(6.72, yF2, 12.90, 7.24, yF2+2.12, 14.85, 'solid', '#ebe6dc', { indoor:1 }); // Bed 1 fitted wardrobe
-      // Bed 3 (West Dormer N)
-      m.bed(4.82, yF2, 13.85, 1.15, 1.92, 'W', '#1e293b', '#e2a3b7');
-      m.box(3.88, yF2, 14.62, 4.26, yF2+0.48, 15.02, 'wood', '#334155', { indoor:1 });
-      m.box(4.02, yF2+0.48, 14.76, 4.14, yF2+0.68, 14.88, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
-      m.box(5.98, yF2, 12.74, 6.56, yF2+2.08, 14.15, 'solid', '#f1eee8', { indoor:1 }); // Bed 3 wardrobe
-      // Bed 4 (West Dormer S)
-      m.bed(4.88, yF2, 20.55, 1.32, 1.94, 'W', '#334155', '#7dd3fc');
-      m.box(3.88, yF2, 19.38, 4.26, yF2+0.48, 19.76, 'wood', '#334155', { indoor:1 });
-      m.box(4.02, yF2+0.48, 19.50, 4.14, yF2+0.68, 19.62, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      // Complete Single Bedroom Furnishings (UK Single Beds + Wardrobes + Chests of Drawers + Study Desks & Chairs!)
+      // Bed 1 (North Gable): Single bed + bedside + double wardrobe + chest of drawers + study desk under N gable window!
+      m.poly([[7.30,13.35],[9.65,13.35],[9.65,15.30],[7.30,15.30]], yF2+0.008, 'fabric', '#dcd4c8', [1.4,1.4], 1, 0, 1);
+      m.bed(8.98, yF2, 14.32, 0.94, 1.94, 'E', '#5c2c16', '#e2c07d');
+      m.box(9.55, yF2, 13.36, 9.95, yF2+0.48, 13.76, 'wood', '#6e3b1e', { indoor:1 });
+      m.box(9.70, yF2+0.48, 13.50, 9.82, yF2+0.68, 13.62, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      m.box(6.72, yF2, 12.90, 7.24, yF2+2.12, 14.70, 'solid', '#ebe6dc', { indoor:1 }); // Fitted wardrobe
+      m.box(9.38, yF2, 15.10, 9.95, yF2+0.84, 15.96, 'wood', '#a67242', { indoor:1 }); // Chest of drawers
+      m.box(7.36, yF2+0.72, 12.40, 8.70, yF2+0.76, 12.92, 'wood', '#b67d46', { shiny:0.18, indoor:1 }); // Study desk under N win
+      for (const lx of [7.42, 8.60]) m.box(lx, yF2, 12.46, lx+0.045, yF2+0.72, 12.86, 'solid', '#1e2530', { indoor:1 });
+      m.box(7.82, yF2, 13.02, 8.24, yF2+0.44, 13.42, 'fabric', '#475569', { indoor:1 }); // Desk chair
+      // Bed 3 (West Dormer N): Single bed + bedside + wardrobe + chest of drawers + study desk under W dormer window!
+      m.bed(4.78, yF2, 13.48, 0.94, 1.92, 'W', '#1e293b', '#e2a3b7');
+      m.box(3.88, yF2, 14.08, 4.26, yF2+0.48, 14.46, 'wood', '#334155', { indoor:1 });
+      m.box(4.02, yF2+0.48, 14.22, 4.14, yF2+0.68, 14.34, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      m.box(5.98, yF2, 12.74, 6.56, yF2+2.08, 14.12, 'solid', '#f1eee8', { indoor:1 }); // Wardrobe
+      m.box(5.98, yF2, 14.30, 6.56, yF2+0.84, 15.10, 'wood', '#9c6838', { indoor:1 }); // Chest of drawers
+      m.box(3.88, yF2+0.72, 14.68, 4.44, yF2+0.76, 15.72, 'wood', '#b67d46', { shiny:0.18, indoor:1 }); // Study desk under W win
+      for (const lz of [14.74, 15.62]) m.box(3.94, yF2, lz, 4.38, yF2+0.72, lz+0.045, 'solid', '#1e2530', { indoor:1 });
+      m.box(4.56, yF2, 14.98, 4.96, yF2+0.44, 15.40, 'fabric', '#475569', { indoor:1 }); // Desk chair
+      // Bed 4 (West Dormer S): Single bed + bedside + fitted wardrobe + chest of drawers!
+      m.bed(4.78, yF2, 20.92, 0.94, 1.92, 'W', '#334155', '#7dd3fc');
+      m.box(3.88, yF2, 19.98, 4.26, yF2+0.48, 20.36, 'wood', '#334155', { indoor:1 });
+      m.box(4.02, yF2+0.48, 20.12, 4.14, yF2+0.68, 20.24, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+      m.box(5.98, yF2, 20.12, 6.56, yF2+2.08, 21.48, 'solid', '#f1eee8', { indoor:1 }); // Fitted wardrobe
+      m.box(5.98, yF2, 19.26, 6.56, yF2+0.84, 19.98, 'wood', '#9c6838', { indoor:1 }); // Chest of drawers
 
       // Central East Dormer Family Bathroom: Tiled Walls, Panelled Bath + Dark Chrome Shower + Screen, Vanity + Mirror, WC & Towel Rail!
       m.box(8.80, yF2, 16.24, 8.83, yBathC, 17.12, 'porcelain', tileCol, { indoor:1 });
@@ -2635,9 +2643,14 @@
         m.box(9.48, yF2, 20.28, 9.96, yF2+0.42, 20.72, 'solid', '#ffffff', { indoor:1 });
         m.box(9.72, yF2+0.42, 20.28, 9.98, yF2+0.82, 20.72, 'solid', '#ffffff', { indoor:1 });
       } else {
-        m.bed(8.94, yF2, 20.85, 1.44, 1.98, 'E', '#b46927', '#f1f5f9');
-        m.box(9.55, yF2, 19.72, 9.95, yF2+0.48, 20.10, 'wood', '#8c5a32', { indoor:1 });
-        m.box(9.70, yF2+0.48, 19.86, 9.82, yF2+0.68, 19.98, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+        // Bed 2 (South Gable single room): Single bed + bedside + wardrobe + chest of drawers + study desk!
+        m.bed(8.98, yF2, 20.75, 0.94, 1.94, 'E', '#b46927', '#f1f5f9');
+        m.box(9.55, yF2, 19.78, 9.95, yF2+0.48, 20.16, 'wood', '#8c5a32', { indoor:1 });
+        m.box(9.70, yF2+0.48, 19.92, 9.82, yF2+0.68, 20.04, 'solid', '#fde68a', { unlit:0.9, indoor:1 });
+        m.box(6.72, yF2, 20.10, 7.24, yF2+2.08, 21.48, 'solid', '#ebe6dc', { indoor:1 }); // Wardrobe
+        m.box(9.38, yF2, 21.42, 9.95, yF2+0.84, 22.22, 'wood', '#a67242', { indoor:1 }); // Chest of drawers
+        m.box(7.42, yF2+0.72, 21.74, 8.68, yF2+0.76, 22.24, 'wood', '#b67d46', { shiny:0.18, indoor:1 }); // Study desk
+        for (const lx of [7.48, 8.58]) m.box(lx, yF2, 21.80, lx+0.045, yF2+0.72, 22.18, 'solid', '#1e2530', { indoor:1 });
       }
       for (const [dx, dz, dy] of [[5.2,14.5,yDorm],[7.8,14.5,yCeil(7.8)],[6.0,17.4,yDorm],[9.8,17.4,yBathC],[5.2,20.5,yDorm],[7.8,21.5,yCeil(7.8)]]) {
         m.box(dx-0.06, dy-0.015, dz-0.06, dx+0.06, dy+0.005, dz+0.06, 'solid', '#fef3c7', { unlit:0.95, indoor:1 });
@@ -4193,9 +4206,17 @@
             o+=`<rect x="${X(5.95)}" y="${Y(0.75)}" width="${S(1.70)}" height="${S(2.00)}" rx="2"/>`;
             o+=`<rect x="${X(5.95)}" y="${Y(8.15)}" width="${S(1.65)}" height="${S(2.00)}" rx="2"/>`;
           } else {
-            o+=`<rect x="${X(7.40)}" y="${Y(1.10)}" width="${S(1.85)}" height="${S(1.48)}" rx="2"/>`; // Bed 1 (head E knee wall)
-            o+=`<rect x="${X(3.08)}" y="${Y(0.85)}" width="${S(1.15)}" height="${S(1.90)}" rx="2"/>`; // Bed 3 (W dormer)
-            o+=`<rect x="${X(3.08)}" y="${Y(8.45)}" width="${S(1.30)}" height="${S(1.90)}" rx="2"/>`; // Bed 4 (W dormer)
+            // Single Beds (0.94×1.92m) + Wardrobes + Chests of Drawers + Study Desks!
+            o+=`<rect x="${X(7.35)}" y="${Y(1.90)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 1 single
+            o+=`<rect x="${X(6.02)}" y="${Y(1.05)}" width="${S(0.54)}" height="${S(1.75)}"/>`; // Bed 1 wardrobe
+            o+=`<rect x="${X(6.66)}" y="${Y(0.55)}" width="${S(1.30)}" height="${S(0.52)}"/>`; // Bed 1 desk
+            o+=`<rect x="${X(8.68)}" y="${Y(3.22)}" width="${S(0.58)}" height="${S(0.84)}"/>`; // Bed 1 drawers
+            o+=`<rect x="${X(3.08)}" y="${Y(1.18)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 3 single
+            o+=`<rect x="${X(5.28)}" y="${Y(0.88)}" width="${S(0.58)}" height="${S(1.38)}"/>`; // Bed 3 wardrobe
+            o+=`<rect x="${X(3.08)}" y="${Y(2.85)}" width="${S(0.56)}" height="${S(1.04)}"/>`; // Bed 3 desk
+            o+=`<rect x="${X(3.08)}" y="${Y(8.68)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 4 single
+            o+=`<rect x="${X(5.28)}" y="${Y(8.30)}" width="${S(0.58)}" height="${S(1.36)}"/>`; // Bed 4 wardrobe
+            o+=`<rect x="${X(5.28)}" y="${Y(7.46)}" width="${S(0.58)}" height="${S(0.72)}"/>`; // Bed 4 drawers
             if (isTwo2D) {
               // Master Dressing fitted wardrobes + En-Suite shower/WC/vanity + Vaulted Master King Bed facing South glass + reading chair!
               o+=`<rect x="${X(6.02)}" y="${Y(8.25)}" width="${S(0.54)}" height="${S(2.22)}"/>`; // Dressing wardrobes W wall
@@ -4209,7 +4230,9 @@
               o+=`<rect x="${X(7.04)}" y="${Y(10.85)}" width="${S(0.40)}" height="${S(0.42)}" rx="1"/>`; // Right bedside
               o+=`<rect x="${X(8.35)}" y="${Y(13.15)}" width="${S(0.72)}" height="${S(0.72)}" rx="3"/>`; // Reading chair
             } else {
-              o+=`<rect x="${X(7.40)}" y="${Y(8.55)}" width="${S(1.85)}" height="${S(1.42)}" rx="2"/>`; // Bed 2 (head E knee wall)
+              o+=`<rect x="${X(7.35)}" y="${Y(8.50)}" width="${S(1.90)}" height="${S(0.94)}" rx="2"/>`; // Bed 2 single
+              o+=`<rect x="${X(6.02)}" y="${Y(8.30)}" width="${S(0.52)}" height="${S(1.38)}"/>`; // Bed 2 wardrobe
+              o+=`<rect x="${X(6.72)}" y="${Y(9.94)}" width="${S(1.26)}" height="${S(0.50)}"/>`; // Bed 2 desk
             }
           }
         }
