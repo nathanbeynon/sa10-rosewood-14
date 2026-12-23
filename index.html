@@ -1344,34 +1344,48 @@
         }
       };
       const stairFlight = (x0, z0, z1, y0, y1, steps=13, withRail=false) => {
-        // Real open-tread oak staircase climbing West (x0) -> East (x0 + 2.55m) aligning 1:1 between Ground Floor & 1st Floor!
+        // Real bespoke oak & white-riser staircase climbing West (x0) -> East (x0 + 2.55m) w/ flared bullnose bottom step & smooth sloped 3D handrails!
         const run = 2.55, tw = run / steps, rise = (y1 - y0) / steps;
+        const bStr = get('wood', [0.8, 0.8], '#7c4820', 1, 0, 0, 1);
+        // Helper: true smooth continuous 6-face sloped 3D beam (ZERO stepped boxes!)
+        const slopedRail = (xA, yA, xB, yB, zA, zB, h=0.055) => {
+          quad(bStr, [xA,yA+h,zA], [xB,yB+h,zA], [xB,yB+h,zB], [xA,yA+h,zB], 2.6, 0.08); // Top
+          quad(bStr, [xA,yA,zB],   [xB,yB,zB],   [xB,yB,zA],   [xA,yA,zA],   2.6, 0.08); // Bottom
+          quad(bStr, [xA,yA,zA],   [xB,yB,zA],   [xB,yB+h,zA], [xA,yA+h,zA], 2.6, 0.08); // North side
+          quad(bStr, [xB,yB,zB],   [xA,yA,zB],   [xA,yA+h,zB], [xB,yB+h,zB], 2.6, 0.08); // South side
+          quad(bStr, [xA,yA,zB],   [xA,yA,zA],   [xA,yA+h,zA], [xA,yA+h,zB], 0.08, 0.08); // West cap
+          quad(bStr, [xB,yB,zA],   [xB,yB,zB],   [xB,yB+h,zB], [xB,yB+h,zA], 0.08, 0.08); // East cap
+        };
         for (let i = 0; i < steps; i++) {
           const sx0 = x0 + i * tw, sy = y0 + (i + 0.5) * rise;
-          box(sx0, sy, z0 + 0.04, sx0 + tw + 0.035, sy + 0.052, z1 - 0.04, 'wood', '#b87436', { indoor:1 });
+          // Solid white painted riser + overhanging warm oak bullnose tread
+          box(sx0, Math.max(y0, sy - rise), z0 + 0.05, sx0 + 0.025, sy, z1 - 0.05, 'solid', '#f5f2eb', { indoor:1 });
+          box(sx0 - 0.025, sy, z0 + 0.035, sx0 + tw + 0.025, sy + 0.048, z1 - 0.035, 'wood', '#b87436', { indoor:1 });
           if (withRail) {
-            for (const frac of [0.25, 0.75]) {
+            for (const frac of [0.28, 0.76]) {
               const spX = sx0 + tw * frac;
-              box(spX-0.011, sy+0.05, z0+0.049, spX+0.011, sy+0.92, z0+0.071, 'solid', '#1e2530', { indoor:1 });
+              const topY = y0 + 0.94 + (y1 - y0 - 0.04) * ((spX - x0) / run);
+              box(spX-0.011, sy+0.045, z0+0.049, spX+0.011, topY, z0+0.071, 'solid', '#1e2530', { indoor:1 });
             }
           }
         }
-        // Angled oak stringers on North & South sides (+ solid capped handrails when full-height!)
-        const bStr = get('wood', [0.8, 0.8], '#7c4820', 1, 0, 0, 1);
-        for (const sz of [z0 + 0.03, z1 - 0.03]) {
-          quad(bStr, [x0,y0,sz], [x0+run,y1-0.08,sz], [x0+run,y1+0.10,sz], [x0,y0+0.18,sz], 2.6, 0.25);
-        }
+        // Generous flared bottom bullnose starter step opening into the wide Entrance Hall!
         if (withRail) {
-          box(x0-0.03, y0, z0+0.02, x0+0.05, y0+1.02, z0+0.10, 'wood', '#7c4820', { indoor:1 });
-          box(x0+run-0.04, y1-0.18, z0+0.02, x0+run+0.04, y1+0.96, z0+0.10, 'wood', '#7c4820', { indoor:1 });
-          const hSteps = 12;
-          for (let k = 0; k < hSteps; k++) {
-            const t0 = k/hSteps, t1 = (k+1)/hSteps;
-            const rx0 = x0 + run*t0, rx1 = x0 + run*t1;
-            const ry0 = y0 + 0.94 + (y1 - y0 - 0.04)*t0, ry1 = y0 + 0.94 + (y1 - y0 - 0.04)*t1;
-            box(rx0, Math.min(ry0,ry1)-0.025, z0+0.035, rx1+0.01, Math.max(ry0,ry1)+0.025, z0+0.085, 'wood', '#7c4820', { indoor:1 });
-            box(rx0, Math.min(ry0,ry1)-0.05,  z1-0.065, rx1+0.01, Math.max(ry0,ry1),       z1-0.025, 'wood', '#7c4820', { indoor:1 });
-          }
+          box(x0 - 0.06, y0, z0 - 0.30, x0 + tw * 1.45, y0 + rise * 0.5, z0 + 0.04, 'solid', '#f5f2eb', { indoor:1 });
+          box(x0 - 0.09, y0 + rise * 0.5, z0 - 0.33, x0 + tw * 1.48, y0 + rise * 0.5 + 0.048, z0 + 0.04, 'wood', '#b87436', { indoor:1 });
+        }
+        // Solid smooth angled oak stringers (North & South)
+        slopedRail(x0, y0, x0+run, y1-0.06, z0+0.02, z0+0.06, 0.22);
+        slopedRail(x0, y0, x0+run, y1-0.06, z1-0.06, z1-0.02, 0.22);
+        if (withRail) {
+          // Bottom & top solid oak newel posts w/ pyramid caps
+          box(x0-0.04, y0, z0+0.01, x0+0.055, y0+1.03, z0+0.105, 'wood', '#7c4820', { indoor:1 });
+          box(x0-0.055, y0+1.03, z0-0.005, x0+0.07, y0+1.065, z0+0.12, 'wood', '#5c3416', { indoor:1 });
+          box(x0+run-0.045, y1-0.18, z0+0.01, x0+run+0.045, y1+0.96, z0+0.105, 'wood', '#7c4820', { indoor:1 });
+          box(x0+run-0.06, y1+0.96, z0-0.005, x0+run+0.06, y1+0.995, z0+0.12, 'wood', '#5c3416', { indoor:1 });
+          // True smooth continuous sloped 3D oak handrails (North balustrade + South wall!)
+          slopedRail(x0+0.01, y0+0.93, x0+run, y1+0.89, z0+0.032, z0+0.088, 0.055);
+          slopedRail(x0+0.10, y0+0.91, x0+run, y1+0.87, z1-0.070, z1-0.025, 0.050);
         }
       };
       const compile = () => {
