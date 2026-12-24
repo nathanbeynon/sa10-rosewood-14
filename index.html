@@ -5148,21 +5148,30 @@
     const mortState = { sale: 233000, deduct: 50000, gpCash: 50000, fees: 15000, loans: 18000, buy: 330000, rate: 4.5, term: 30, open: false, activeBp: '' };
     costState.targetBudget = 140000;
 
+    function calcMonthlyAmt(principal, years) {
+      if (principal <= 0) return 0;
+      const r = (mortState.rate / 100) / 12, n = years * 12;
+      return (r > 0) ? principal * (r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) : (principal / Math.max(1, n));
+    }
     function calcMortgage(renoCost) {
       const netDep = mortState.sale - mortState.deduct - mortState.fees - mortState.loans + mortState.gpCash;
       const baseMort = Math.max(0, mortState.buy - netDep);
       const totalMort = Math.max(0, baseMort + renoCost);
       const ltv = mortState.buy > 0 ? (totalMort / mortState.buy) * 100 : 0;
-      const r = (mortState.rate / 100) / 12, n = mortState.term * 12;
-      const monthly = (r > 0 && totalMort > 0) ? totalMort * (r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) : (totalMort / Math.max(1, n));
+      const monthly = calcMonthlyAmt(totalMort, mortState.term);
+      const mo25 = calcMonthlyAmt(totalMort, 25);
+      const mo30 = calcMonthlyAmt(totalMort, 30);
       const max85Reno = Math.max(0, Math.round(mortState.buy * 0.85 - baseMort));
-      return { netDep, baseMort, totalMort, ltv, monthly, max85Reno };
+      return { netDep, baseMort, totalMort, ltv, monthly, mo25, mo30, max85Reno };
     }
     function toggleMortDrawer() { mortState.open = !mortState.open; renderMortDrawer(); }
     function setMortField(k, v) {
       mortState[k] = Number(v);
       updateVisBudgetStrip();
       renderMortDrawer();
+      renderBudgetTab();
+      updateCostHud();
+      draw3D();
     }
     function renderMortDrawer() {
       const el = document.getElementById('mort-drawer');
@@ -5171,6 +5180,7 @@
       if (!mortState.open) return;
       const b = calcScenarioBudget(scenario);
       const mt = calcMortgage(b.grand);
+      const save30 = Math.max(0, Math.round(mt.mo25 - mt.mo30));
       const fld = (k, lbl, min, max, step, fmt) =>
         `<div class="mort-field"><label><span>${lbl}</span><strong>${fmt(mortState[k])}</strong></label>`
         + `<input type="range" min="${min}" max="${max}" step="${step}" value="${mortState[k]}" oninput="setMortField('${k}',this.value)"></div>`;
@@ -5182,10 +5192,10 @@
         fld('fees', 'LTT + Moving Fees', 5000, 25000, 1000, fmtK) +
         fld('buy', 'New House Purchase', 280000, 400000, 5000, fmtK) +
         fld('rate', 'Mortgage Rate', 3.5, 6.0, 0.1, v => v.toFixed(1)+'%') +
-        fld('term', 'Mortgage Term', 15, 35, 5, v => v+' yrs') +
+        fld('term', 'Custom Term', 15, 35, 5, v => v+' yrs') +
         `<div class="mort-summary">`
-        + `<span><strong>Net Deposit:</strong> ${fmtGBP(mt.netDep)} → <strong>Base Mortgage:</strong> ${fmtGBP(mt.baseMort)}</span>`
-        + `<span><strong>With Active Build (${fmtK(b.grand)}):</strong> <strong style="color:${mt.ltv>85?'#dc2626':(mt.ltv>75?'#d97706':'#15803d')}">${fmtGBP(mt.totalMort)} (${mt.ltv.toFixed(0)}% LTV) · ${fmtGBP(mt.monthly)}/mo</strong></span>`
+        + `<span><strong>Net Deposit:</strong> ${fmtGBP(mt.netDep)} → <strong>Base:</strong> ${fmtGBP(mt.baseMort)}</span>`
+        + `<span><strong>Total Mortgage (${mt.ltv.toFixed(0)}% LTV):</strong> <strong style="color:${mt.ltv>85?'#dc2626':(mt.ltv>75?'#d97706':'#15803d')}">${fmtGBP(mt.totalMort)}</strong> · <strong>25y:</strong> ${fmtGBP(mt.mo25)}/mo vs <strong>30y:</strong> ${fmtGBP(mt.mo30)}/mo <span style="color:#15803d;font-weight:700;">(−${fmtGBP(save30)}/mo)</span></span>`
         + `<span><strong>Max Day-1 Cash @ 85% LTV:</strong> ${fmtGBP(mt.max85Reno)}</span>`
         + `</div>`;
     }
@@ -5270,7 +5280,7 @@
         + `<div class="vis-track"><div class="vis-fill" style="width:${pct}%;background:${barCol};"></div></div>`
         + `</div>`
         + `<button class="vis-mort-btn ${ltvCls}" onclick="toggleMortDrawer()" title="Click to adjust Sale, Purchase, Cash, Rate & Term">`
-        + `🏠 ${fmtK(mt.totalMort)} (${mt.ltv.toFixed(0)}% LTV) · ${fmtGBP(mt.monthly)}/mo${ltvWarn} ▾`
+        + `🏠 ${fmtK(mt.totalMort)} (${mt.ltv.toFixed(0)}% LTV) · 25y ${fmtGBP(mt.mo25)} | 30y ${fmtGBP(mt.mo30)}/mo${ltvWarn} ▾`
         + `</button>`
         + `<div class="vis-bp-grp">`
         + `<button class="${bp==='140complete'?'bp-green':''}" onclick="applyVisualBlueprint('140complete')" title="Flat + Skylights + DIY Garden/Garage/Drive (~£135k–£142k)">★ £140k Complete</button>`
@@ -5361,8 +5371,9 @@
 
         if (pin.id === '_roof') {
           const sm = SCENARIO_META.find(s => s.id === scenario) || SCENARIO_META[0];
-          html += `<button class="pin-3d m-roof" style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;" onclick="cycle3DPin('_roof')" title="Click to switch Extension Design & compare price live!">`
-            + `<span class="p-dot"></span><span>${sm.short} · ${fmtK(b.extAllIn)}</span><span class="p-tag">↻ SWAP</span></button>`;
+          const m25 = Math.round(calcMonthlyAmt(b.extAllIn, 25)), m30 = Math.round(calcMonthlyAmt(b.extAllIn, 30));
+          html += `<button class="pin-3d m-roof" style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;" onclick="cycle3DPin('_roof')" title="Click to switch Extension Design · 25y: +£${m25}/mo vs 30y: +£${m30}/mo (@ ${mortState.rate}%)">`
+            + `<span class="p-dot"></span><span>${sm.short} · ${fmtK(b.extAllIn)} <small style="opacity:.82;">(£${m25}/£${m30}m)</small></span><span class="p-tag">↻ SWAP</span></button>`;
           continue;
         }
         const item = COST_ITEMS.find(x => x.id === pin.id);
@@ -5371,12 +5382,14 @@
         const eff = (cur === 'auto') ? (costState.labour === 'mat' ? 'mat' : 'trade') : cur;
         const isOff = (cur === 'off') || (pin.id === 'solar' && !solarOn);
         const cost = getItemCost(item, scenario);
+        const m25 = Math.round(calcMonthlyAmt(cost, 25)), m30 = Math.round(calcMonthlyAmt(cost, 30));
         const cls = isOff ? 'm-off' : (eff === 'mat' ? 'm-mat' : 'm-trade');
         const tag = isOff ? 'OFF' : (eff === 'mat' ? 'DIY MAT' : (pin.id === 'solar' ? 'ON' : 'TRADE'));
-        const priceTxt = isOff ? '£0' : (cost >= 1000 ? '£'+(cost/1000).toFixed(1)+'k' : fmtGBP(cost));
-        const tip = pin.id === 'solar'
+        const priceTxt = isOff ? '£0' : ((cost >= 1000 ? '£'+(cost/1000).toFixed(1)+'k' : fmtGBP(cost)) + ` <small style="opacity:.78;">(+£${m25}/£${m30}m)</small>`);
+        const tip = (pin.id === 'solar'
           ? 'Click to toggle Solar + Battery ON / OFF'
-          : 'Click to cycle: Trade → DIY Materials Only (free labour) → OFF (£0)';
+          : 'Click to cycle: Trade → DIY Materials Only (free labour) → OFF (£0)')
+          + (isOff ? '' : ` · Monthly @ ${mortState.rate}%: 25y +£${m25}/mo | 30y +£${m30}/mo`);
         html += `<button class="pin-3d ${cls}" style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;" onclick="cycle3DPin('${pin.id}')" title="${tip}">`
           + `<span class="p-dot"></span><span>${pin.name} ${priceTxt}</span><span class="p-tag">${tag}</span></button>`;
       }
@@ -5565,17 +5578,19 @@
           + `<span class="rv">${isOff ? 'OFF' : fmtGBP(r.cost)}</span></div>`;
       }).join('');
 
+      const mtHud = calcMortgage(b.grand);
+      const zMo25 = Math.round(calcMonthlyAmt(displayCost, 25)), zMo30 = Math.round(calcMonthlyAmt(displayCost, 30));
       card.innerHTML = `<div class="mc-cost-hd">`
         + `<span class="mc-cost-zone" title="${zn}">${zMeta.title}</span>`
         + `<span class="mc-cost-share">${key==='overview'?'100%':pct+'% of total'}</span>`
         + `</div>`
         + `<div class="mc-cost-figs">`
-        + `<div><div class="mc-cost-main">${fmtGBP(displayCost)}</div><div style="font-size:9.8px;opacity:.75;">Zone est. (incl. VAT)</div></div>`
-        + `<div class="mc-cost-tot">All-In: <strong>${fmtGBP(b.grand)}</strong><br>${SPEC_INFO[zSpec].label} · ${costState.labour==='trade'?'Full Trade':'DIY Mix'}</div>`
+        + `<div><div class="mc-cost-main">${fmtGBP(displayCost)}</div><div style="font-size:9.8px;opacity:.82;">25y £${zMo25}/mo · 30y £${zMo30}/mo</div></div>`
+        + `<div class="mc-cost-tot">All-In: <strong>${fmtGBP(b.grand)}</strong><br>25y <strong>${fmtGBP(mtHud.mo25)}</strong> · 30y <strong>${fmtGBP(mtHud.mo30)}</strong>/mo</div>`
         + `</div>`
         + `<div class="mc-cost-pills">${spPills}<span style="width:4px"></span>${lbPills}</div>`
         + `<div class="mc-cost-rows">${rowsHtml}</div>`
-        + `<div class="mc-cost-foot"><span>Hover/click row → highlight 3D pin</span><span>Key G</span></div>`;
+        + `<div class="mc-cost-foot"><span>Click row: Trade → DIY Mat → OFF</span><span>Key G</span></div>`;
     }
 
     function drawFpsCostPins(basis, w, h) {
@@ -5764,6 +5779,23 @@
         return `<span class="fit-pill ${ok?'yes':'no'}" onclick="setScenario('${sm.id}')" title="Click to switch active scenario">${ok?'✓':'×'} ${sm.short} (${fmtK(g)})</span>`;
       }).join('');
 
+      const actMt = calcMortgage(actCur.grand);
+      const mortTotalRow = (() => {
+        const cells = SCENARIO_META.map(sm => {
+          const m = calcMortgage(budgets[sm.id].grand);
+          const col = m.ltv > 85 ? '#dc2626' : (m.ltv > 75 ? '#d97706' : '#15803d');
+          return `<td style="${sm.id===scenario?'background:rgba(2,132,199,0.08);':''}"><strong style="color:${col};">${fmtGBP(m.totalMort)}</strong><br><span style="font-size:10.5px;color:${col};">${m.ltv.toFixed(0)}% LTV</span></td>`;
+        }).join('');
+        return `<tr style="background:var(--surface-2);"><td><strong>Total Mortgage Needed (Base ${fmtK(actMt.baseMort)} + Build)</strong><br><span style="color:var(--muted);font-size:11.5px;">Based on ${fmtK(mortState.sale)} sale, ${fmtK(mortState.buy)} buy, ${fmtK(mortState.loans)} loans &amp; ${fmtK(mortState.fees)} fees</span></td><td><span class="tag tag-pro">LTV</span></td>${cells}</tr>`;
+      })();
+      const mortMoRow = (() => {
+        const cells = SCENARIO_META.map(sm => {
+          const m = calcMortgage(budgets[sm.id].grand);
+          return `<td style="${sm.id===scenario?'background:rgba(2,132,199,0.08);':''}"><strong>25y: ${fmtGBP(m.mo25)}/mo</strong><br><span style="color:#15803d;font-weight:700;font-size:11.5px;">30y: ${fmtGBP(m.mo30)}/mo</span></td>`;
+        }).join('');
+        return `<tr style="background:var(--surface-2);"><td><strong>Est. Monthly Mortgage — 25 yr vs 30 yr (@ ${mortState.rate.toFixed(1)}%)</strong><br><span style="color:var(--muted);font-size:11.5px;">Full repayment mortgage comparing 25-year vs 30-year monthly cost</span></td><td><span class="tag tag-diy">25y / 30y</span></td>${cells}</tr>`;
+      })();
+
       root.innerHTML = `
         <div class="budget-bar">
           <div class="budget-grp">
@@ -5796,7 +5828,7 @@
           <div class="stat" style="border-left-color:${actMeta.accent};">
             <div class="k">Active: ${actMeta.name}</div>
             <div class="v" style="color:${actMeta.accent};">${fmtGBP(actCur.grand)}</div>
-            <div class="s">All-In (${spInfo.label}${hasZoneOverrides?' + Room HUD':''} · ${costState.labour==='trade'?'Full Trade':'DIY Mix'} · VAT+Fees+12%)</div>
+            <div class="s"><strong>25y: ${fmtGBP(actMt.mo25)}/mo</strong> · <strong style="color:#15803d;">30y: ${fmtGBP(actMt.mo30)}/mo</strong> (${fmtK(actMt.totalMort)} · ${actMt.ltv.toFixed(0)}% LTV)</div>
           </div>
           <div class="stat acc-blue">
             <div class="k">Core Extension (+12% Cont.)</div>
@@ -5835,6 +5867,8 @@
               ${addRows}
               ${makeSubRow('12% Contingency Allowance (all build & fit-out lines)', 'Excludes statutory/planning fees · Essential buffer for 1970s drainage/groundwork surprises', '12%', b => b.contingency)}
               ${makeSubRow('GRAND ALL-IN TURNKEY BUDGET (A + B + C + 12%)', 'Realistic 2025/2026 South Wales SA10 total incl. 20% VAT, fees & 12% contingency', 'ALL-IN', b => b.grand)}
+              ${mortTotalRow}
+              ${mortMoRow}
             </tbody>
           </table>
         </div>
