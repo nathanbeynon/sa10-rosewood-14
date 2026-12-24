@@ -279,6 +279,49 @@
     .fit-pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin: 2px 3px 2px 0; cursor: pointer; border: 1px solid transparent; }
     .fit-pill.yes { background: rgba(21, 128, 61, 0.14); color: #15803d; border-color: rgba(21, 128, 61, 0.35); }
     .fit-pill.no { background: rgba(100, 116, 139, 0.12); color: var(--muted); border-color: var(--border); }
+    /* LIVE VISUAL 3D BUDGET & MORTGAGE STRIP */
+    .vis-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; margin-bottom: 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; }
+    .vis-gauge-wrap { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 220px; }
+    .vis-tot { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .vis-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(100,116,139,0.20); overflow: hidden; min-width: 72px; }
+    .vis-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease, background 0.25s ease; }
+    .vis-mort-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 11.8px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .vis-mort-btn:hover { border-color: var(--accent); }
+    .vis-mort-btn.warn { border-color: rgba(217,119,6,0.55); background: rgba(217,119,6,0.10); color: #b45309; }
+    .vis-mort-btn.danger { border-color: rgba(220,38,38,0.55); background: rgba(220,38,38,0.10); color: #b91c1c; }
+    .vis-bp-grp { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .vis-bp-grp button { padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .vis-bp-grp button:hover { border-color: var(--accent); }
+    .vis-bp-grp button.bp-active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .vis-bp-grp button.bp-green { background: #15803d; color: #fff; border-color: #15803d; }
+    .mort-drawer { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; padding: 11px 14px; margin-bottom: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 11.5px; }
+    .mort-field { display: flex; flex-direction: column; gap: 3px; }
+    .mort-field label { font-size: 10.5px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+    .mort-field label strong { color: var(--text); }
+    .mort-field input[type="range"] { width: 100%; accent-color: #0d9488; cursor: pointer; }
+    .mort-summary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; }
+    /* CLICKABLE 3D COST PINS OVERLAY */
+    .pin-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
+    .pin-3d { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; border: 1.5px solid rgba(15,23,42,0.18); background: rgba(255,255,255,0.93); color: #0f172a; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.22); backdrop-filter: blur(6px); white-space: nowrap; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .pin-3d:hover { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 6px 18px rgba(15,23,42,0.32); z-index: 9; }
+    .pin-3d .p-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .pin-3d .p-tag { font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; letter-spacing: 0.02em; }
+    .pin-3d.m-trade { border-color: rgba(15,23,42,0.28); }
+    .pin-3d.m-trade .p-dot { background: #0284c7; }
+    .pin-3d.m-trade .p-tag { background: #0f172a; color: #fff; }
+    .pin-3d.m-mat { border-color: rgba(13,148,136,0.55); background: rgba(240,253,250,0.95); }
+    .pin-3d.m-mat .p-dot { background: #0d9488; }
+    .pin-3d.m-mat .p-tag { background: #0d9488; color: #fff; }
+    .pin-3d.m-off { border-color: rgba(100,116,139,0.45); background: rgba(241,245,249,0.88); color: #475569; }
+    .pin-3d.m-off .p-dot { background: #94a3b8; }
+    .pin-3d.m-off .p-tag { background: #cbd5e1; color: #334155; }
+    .pin-3d.m-roof { border-color: rgba(124,58,237,0.55); background: rgba(245,243,255,0.96); color: #4c1d95; }
+    .pin-3d.m-roof .p-dot { background: #7c3aed; }
+    .pin-3d.m-roof .p-tag { background: #7c3aed; color: #fff; }
+    body.theme-dark .pin-3d { background: rgba(15,23,42,0.90); color: #f8fafc; border-color: rgba(148,163,184,0.35); }
+    body.theme-dark .pin-3d.m-mat { background: rgba(13,60,56,0.92); color: #ccfbf1; }
+    body.theme-dark .pin-3d.m-off { background: rgba(30,41,59,0.84); color: #94a3b8; }
+    body.theme-dark .pin-3d.m-roof { background: rgba(46,16,101,0.92); color: #ede9fe; }
     .tag-pro { color: var(--fg); background: var(--surface-2); border-color: var(--border); }
     .tag-hyb { color: var(--warn); background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.30); }
     .tag-later { color: var(--muted); background: transparent; border-color: var(--border); }
@@ -392,7 +435,8 @@
           <button id="sc-flat" onclick="setScenario('flat')">Flat + Skylights</button>
           <button id="sc-nogar" onclick="setScenario('nogar')">Vaulted (No Gar.)</button>
           <button id="sc-now" onclick="setScenario('now')">As-Is</button>
-          <button id="btn-dims" class="active" onclick="toggleDims()">Labels</button>
+          <button id="btn-pins" class="active" onclick="toggleCostPins()">🏷 3D Price Pins: ON</button>
+          <button id="btn-dims" onclick="toggleDims()">Labels</button>
           <button onclick="downloadPNG()">Save PNG</button>
         </div>
       </div>
@@ -433,9 +477,13 @@
         <button id="btn-touchpad" onclick="toggleTouchPad()">📱 Touch Pad</button>
       </div>
 
+      <div id="vis-budget-strip" class="vis-strip"></div>
+      <div id="mort-drawer" class="mort-drawer hidden"></div>
+
       <div id="stage-wrap" class="stage-wrap sky-day">
         <canvas id="c3d"></canvas>
         <canvas id="hud"></canvas>
+        <div id="pin-layer" class="pin-layer"></div>
         <div id="mc-crosshair" class="mc-crosshair hidden"></div>
         <div id="mc-hud-pill" class="mc-hud-pill hidden"><span id="mc-dot" class="mc-dot"></span><span id="mc-status">Walk · Click view to lock mouse</span></div>
         <div id="mc-cost-card" class="mc-cost-card hidden"></div>
@@ -526,7 +574,9 @@
     let roofMode = 'slate';   // 'slate' | 'zinc' | 'brown'
     let moodMode = 'day';     // 'day' | 'golden' | 'twilight'
     let solarOn = true;
-    let showDims = true;
+    let showDims = false;
+    let costPinsOn = true;
+    let lastModernFinish = 'cedar';
 
     const FINISHES = {
       cedar:    { wallTex:'render', wallCol:'#f4f0e8', baseTex:'render', baseCol:'#e4ded3', cladTex:'cedar', cladCol:'#ffffff', dormTex:'cedar', dormCol:'#f5ebe0', trim:'#1e2530', frame:'#1e2530', label:'Warm Cedar + Cream Render' },
@@ -564,7 +614,17 @@
 
     function setFinish(f) {
       finishMode = f;
+      if (f !== 'orig') lastModernFinish = f;
       ['cedar','black','graphite','sage','orig'].forEach(k => document.getElementById('st-'+k).classList.toggle('active', k===f));
+      if (typeof costState !== 'undefined') {
+        if (f === 'orig') costState.itemModes.ext_clad = 'off';
+        else if (costState.itemModes.ext_clad === 'off') delete costState.itemModes.ext_clad;
+      }
+      if (typeof renderBudgetTab === 'function') renderBudgetTab();
+      if (typeof updateVisBudgetStrip === 'function') updateVisBudgetStrip();
+      if (typeof renderMortDrawer === 'function') renderMortDrawer();
+      if (typeof updateVisBudgetStrip === 'function') updateVisBudgetStrip();
+      if (typeof updateCostHud === 'function') updateCostHud();
       draw3D();
     }
     function setRoof(r) {
@@ -584,7 +644,14 @@
       const b = document.getElementById('btn-solar');
       b.classList.toggle('active', solarOn);
       b.textContent = solarOn ? '☀ Solar + Battery: ON' : '☀ Solar + Battery: OFF';
+      if (typeof costState !== 'undefined') {
+        if (!solarOn) costState.itemModes.solar = 'off';
+        else if (costState.itemModes.solar === 'off') delete costState.itemModes.solar;
+      }
       if (typeof renderBudgetTab === 'function') renderBudgetTab();
+      if (typeof updateVisBudgetStrip === 'function') updateVisBudgetStrip();
+      if (typeof renderMortDrawer === 'function') renderMortDrawer();
+      if (typeof updateVisBudgetStrip === 'function') updateVisBudgetStrip();
       if (typeof updateCostHud === 'function') updateCostHud();
       draw3D();
     }
@@ -764,6 +831,8 @@
       else if (fpMode === 'orig') setFpMode('open');
       else renderFP();
       if (typeof renderBudgetTab === 'function') renderBudgetTab();
+      if (typeof updateVisBudgetStrip === 'function') updateVisBudgetStrip();
+      if (typeof renderMortDrawer === 'function') renderMortDrawer();
       if (cutawayMode === 3 && fpCam.spot === 'master' && !isTwoSc) {
         enterWalk('kitchen'); return;
       } else {
@@ -794,7 +863,22 @@
       updateChrome(); startMcLoop(); draw3D();
     }
 
-    function toggleDims() { showDims = !showDims; document.getElementById('btn-dims').classList.toggle('active', showDims); draw3D(); }
+    function toggleDims() {
+      showDims = !showDims;
+      if (showDims) costPinsOn = false;
+      const bd = document.getElementById('btn-dims'), bp = document.getElementById('btn-pins');
+      if (bd) bd.classList.toggle('active', showDims);
+      if (bp) { bp.classList.toggle('active', costPinsOn); bp.textContent = costPinsOn ? '🏷 3D Price Pins: ON' : '🏷 3D Price Pins: OFF'; }
+      draw3D();
+    }
+    function toggleCostPins() {
+      costPinsOn = !costPinsOn;
+      if (costPinsOn) showDims = false;
+      const bd = document.getElementById('btn-dims'), bp = document.getElementById('btn-pins');
+      if (bd) bd.classList.toggle('active', showDims);
+      if (bp) { bp.classList.toggle('active', costPinsOn); bp.textContent = costPinsOn ? '🏷 3D Price Pins: ON' : '🏷 3D Price Pins: OFF'; }
+      draw3D();
+    }
 
     function setCam(preset) {
       if (cutawayMode === 3) cutawayMode = 0;
@@ -2793,7 +2877,12 @@
 
     function buildScene() {
       const m = createCol();
-      const pal = FINISHES[finishMode];
+      const newDriveOn = (typeof getItemMode === 'function') ? (getItemMode('driveway') !== 'off') : true;
+      const newWinsOn  = (typeof getItemMode === 'function') ? (getItemMode('ex_wins') !== 'off') : true;
+      const garOffOn   = (typeof getItemMode === 'function') ? (getItemMode('garage_office') !== 'off') : true;
+      const playRmOn   = (typeof getItemMode === 'function') ? (getItemMode('playroom') !== 'off') : true;
+      const gardenOn   = (typeof getItemMode === 'function') ? (getItemMode('garden') !== 'off') : true;
+      const pal = { ...FINISHES[finishMode], frame: newWinsOn ? FINISHES[finishMode].frame : '#f8fafc' };
       const rf = ROOFS[roofMode];
       const hasVault = (scenario !== 'now');
       const isFlatExt = (scenario === 'flat');
@@ -2802,8 +2891,8 @@
       const isDblDormer = (scenario === 'dblDormer');
       const hasPitchedVault = (scenario === 'vault' || scenario === 'nogar' || isDblDormer);
       const showGar = (scenario !== 'nogar');
-      const blendGar = (scenario === 'vault' || scenario === 'flat' || isTwoStorey || isDblDormer);
-      const showGardenRm = (scenario !== 'now');
+      const blendGar = garOffOn && (scenario === 'vault' || scenario === 'flat' || isTwoStorey || isDblDormer);
+      const showGardenRm = (scenario !== 'now') && playRmOn;
 
       // 1. Extended Welsh valley horizon apron + ROSEWOOD CLOSE CUL-DE-SAC ROAD & PAVEMENT (NORTH)
       const gApron = moodMode === 'twilight' ? '#1c2824' : (moodMode === 'golden' ? '#586646' : '#8aa86e');
@@ -2811,11 +2900,15 @@
       m.poly([[-6.0,-2.0],[20.0,-2.0],[20.0,10.2],[11.5,7.2],[7.0,4.8],[2.0,3.2],[-6.0,3.0]], 0.00, 'tarmac', '#8a94a6', [0.35,0.35]);
       m.poly([[0.0,3.0],[2.2,3.1],[6.8,4.9],[11.4,7.4],[13.5,9.2],[13.5,10.5],[0.0,10.5]], 0.01, 'tarmac', '#b4becd', [0.4,0.4]);
 
-      // 2. WEST BRICK-PAVED DRIVEWAY (+ concrete kerb edging) + FRONT NORTH LAWN
-      m.poly([[0.4,3.4],[3.55,3.4],[3.55,19.3],[0.4,19.3]], 0.02, 'blockPave', '#ffffff', [0.55,0.55]);
-      m.box(3.50, 0.01, 5.2, 3.60, 0.065, 12.2, 'solid', '#cbd5e1'); // East driveway kerb border
-      m.box(0.48, 0.01, 3.4, 0.58, 0.065, 19.2, 'solid', '#cbd5e1');  // West driveway kerb
-      m.box(0.58, 0.008, 3.28, 3.55, 0.04, 3.40, 'solid', '#94a3b8'); // Dropped kerb ramp lip
+      // 2. WEST DRIVEWAY (New Herringbone Block Paving + Kerbs when ON vs Tired Concrete/Tarmac when OFF!) + FRONT NORTH LAWN
+      if (newDriveOn) {
+        m.poly([[0.4,3.4],[3.55,3.4],[3.55,19.3],[0.4,19.3]], 0.02, 'blockPave', '#ffffff', [0.55,0.55]);
+        m.box(3.50, 0.01, 5.2, 3.60, 0.065, 12.2, 'solid', '#cbd5e1'); // East driveway kerb border
+        m.box(0.48, 0.01, 3.4, 0.58, 0.065, 19.2, 'solid', '#cbd5e1');  // West driveway kerb
+        m.box(0.58, 0.008, 3.28, 3.55, 0.04, 3.40, 'solid', '#94a3b8'); // Dropped kerb ramp lip
+      } else {
+        m.poly([[0.4,3.4],[3.55,3.4],[3.55,19.3],[0.4,19.3]], 0.02, 'tarmac', '#7f8794', [0.42,0.42]);
+      }
       m.poly([[3.55,5.0],[6.8,5.6],[11.8,8.8],[11.8,12.2],[3.55,12.2]], 0.02, 'grass', '#c8e0a8', [0.32,0.32]);
       m.poly([[11.4,10.5],[12.5,10.5],[12.5,22.4],[11.4,22.4]], 0.02, 'tarmac', '#94a3b8', [0.5,0.5]);
       // Side front entrance cantilevered canopy w/ fascia rim, lead flashing, tie-rods, doorstep & plaque "14"
@@ -2833,7 +2926,7 @@
 
       // 3. ENCLOSED SOUTH REAR GARDEN (12.0 x 12.6m box!)
       m.poly([[0.5,22.4],[12.4,22.4],[12.4,35.0],[0.5,35.0]], 0.02, 'grass', '#c8e49b', [0.35,0.35]);
-      if (hasVault) {
+      if (hasVault && gardenOn) {
         // Large-format Italian limestone porcelain terrace + flush charcoal kerb & ACO channel drain!
         const patW0 = blendGar ? 0.70 : 3.50;
         m.poly([[patW0,26.58],[12.2,26.58],[12.2,29.55],[patW0,29.55]], 0.036, 'porcelain', '#e4e7eb', [0.55,0.55]);
@@ -2959,9 +3052,12 @@
           m.quad(bSlR, [cfX0+0.24,cfDeck,cfZ0], [cfX0+0.24,cfDeck+0.14,cfZ0], [cfX0+0.24,0.22,cfZ0-1.18], [cfX0+0.24,0.08,cfZ0-1.18], 1, 1);
           m.quad(bSlR, [cfX1-0.24,cfDeck,cfZ0], [cfX1-0.24,cfDeck+0.14,cfZ0], [cfX1-0.24,0.22,cfZ0-1.18], [cfX1-0.24,0.08,cfZ0-1.18], 1, 1);
         }
-      } else {
+      } else if (!hasVault) {
         m.poly([[3.5,22.4],[12.2,22.4],[12.2,25.6],[3.5,25.6]], 0.035, 'paving', '#e7d9c2', [0.55,0.55]);
         m.poly([[7.1,25.6],[8.2,25.6],[8.2,34.4],[7.1,34.4]], 0.035, 'paving', '#e2d7c5', [0.55,0.55]);
+      } else {
+        // Basic garden (when Patio & 5 Garden Features toggled OFF): plain step strip + open lawn!
+        m.poly([[3.55,26.58],[11.45,26.58],[11.45,27.55],[3.55,27.55]], 0.032, 'paving', '#cfd4dc', [0.55,0.55]);
       }
 
       // Boundary fences (concrete gravel board, posts, dark timber panels, capping rail + East side gate)
@@ -2993,7 +3089,7 @@
       if (hasVault) {
         m.tree(4.85, 33.85, 1.85, 0.56, true); // Potted olive/ornamental tree beside Garden Room
       }
-      if (!showGardenRm) { m.shrub(8.8, 25.0, 1.15, 1.45, '#86efac'); m.tree(2.9, 33.2, 3.0, 1.05, false); }
+      if (!hasVault) { m.shrub(8.8, 25.0, 1.15, 1.45, '#86efac'); m.tree(2.9, 33.2, 3.0, 1.05, false); }
 
       // Shadows + Subtle Soft Pitched-Roof Neighbour Silhouettes (ground-anchored, unobtrusive)
       m.shadow(3.6, 12.2, 11.4, hasVault ? 26.6 : 22.4, 5.2);
@@ -3843,7 +3939,10 @@
       const basis=getCameraBasis();
       if (gl) {
         const kSp = (typeof getZoneSpec === 'function') ? getZoneSpec('kitchen') : 'mid';
-        const key=`${scenario}|${cutawayMode}|${finishMode}|${roofMode}|${solarOn}|${moodMode}|${kSp}`;
+        const visKey = (typeof getItemMode === 'function')
+          ? ['driveway','ex_wins','garage_office','playroom','garden','ext_clad'].map(k => getItemMode(k)==='off'?'0':'1').join('')
+          : '111111';
+        const key=`${scenario}|${cutawayMode}|${finishMode}|${roofMode}|${solarOn}|${moodMode}|${kSp}|${visKey}`;
         if(key!==sceneKey){ sceneBatches=buildScene(); sceneKey=key; }
         gl.viewport(0,0,canvas.width,canvas.height);
         gl.clearColor(0, 0, 0, 0);
@@ -3854,6 +3953,7 @@
         gl.depthMask(true);
       }
       drawHUD(basis,w,h);
+      if (typeof render3DPins === 'function') render3DPins(basis, w, h);
       if (cutawayMode === 3) drawMiniMap();
     }
 
@@ -4012,16 +4112,25 @@
           addSegs('X', 8.32,  0.10, 17.65, 18.80, [[17.86,18.60]]);
           addSegs('Z', 18.80, 0.12, 7.50, 11.34, []);
           addSegs('Z', 19.20, 0.12, 3.66, 7.50, [[6.60,7.50]]); // Hall -> Open-Plan Hub!
+          const garOn = (typeof getItemMode === 'function') ? (getItemMode('garage_office') !== 'off') : true;
+          const plyOn = (typeof getItemMode === 'function') ? (getItemMode('playroom') !== 'off') : true;
+          const grdOn = (typeof getItemMode === 'function') ? (getItemMode('garden') !== 'off') : true;
           if (scenario !== 'nogar') {
-            // Walkable Garage-to-Office shell w/ wide open South patio doors!
-            w.push([0.62,19.16,0.82,26.46], [3.38,19.16,3.56,26.46], [0.62,19.16,3.56,19.38]);
-            addSegs('Z', 26.38, 0.16, 0.62, 3.56, [[1.08, 3.12]]);
+            if (garOn) {
+              // Walkable Garage-to-Office shell w/ wide open South patio doors!
+              w.push([0.62,19.16,0.82,26.46], [3.38,19.16,3.56,26.46], [0.62,19.16,3.56,19.38]);
+              addSegs('Z', 26.38, 0.16, 0.62, 3.56, [[1.08, 3.12]]);
+            } else {
+              w.push([0.62,19.16,3.52,26.42]);
+            }
           }
-          const gW = scenario==='nogar'?4.2:3.6, gD = scenario==='nogar'?3.0:2.8, gx0=0.72, gx1=gx0+gW, gz1=34.40, gz0=gz1-gD;
-          w.push([gx0,gz0,gx0+0.16,gz1], [gx1-0.16,gz0,gx1,gz1], [gx0,gz1-0.16,gx1,gz1]);
-          addSegs('Z', gz0+0.06, 0.14, gx0, gx1, [[gx0+0.42, gx1-0.42]]); // Open Garden Room sliding door!
-          // Patio & 5 South Rear Garden Items collision footprints
-          w.push(
+          if (plyOn) {
+            const gW = scenario==='nogar'?4.2:3.6, gD = scenario==='nogar'?3.0:2.8, gx0=0.72, gx1=gx0+gW, gz1=34.40, gz0=gz1-gD;
+            w.push([gx0,gz0,gx0+0.16,gz1], [gx1-0.16,gz0,gx1,gz1], [gx0,gz1-0.16,gx1,gz1]);
+            addSegs('Z', gz0+0.06, 0.14, gx0, gx1, [[gx0+0.42, gx1-0.42]]); // Open Garden Room sliding door!
+          }
+          // Patio & 5 South Rear Garden Items collision footprints (only when garden features ON!)
+          if (grdOn) w.push(
             [7.85, 27.68, 9.85, 28.62],  // Outdoor dining table
             [11.42, 27.02, 12.19, 29.13], // Raised East planter
             [4.25, 27.66, 6.75, 28.44],  // Outdoor L-Sofa main
@@ -4872,12 +4981,16 @@
       { id:'artex',       cat:'who', zone:'upstairs',    name:'14. Artex Over-Board / Skim & Loft Insulation', desc:'Eliminate all 1970s textured ceilings, skim walls & 270mm mineral wool upgrade', mode:'hyb', type:'str', diySave:0.15, vals:{ two:6400,  twoDormer:6400,  dblDormer:6400,  vault:6400,  flat:6400,  nogar:6400,  now:6800 } },
       { id:'ex_rooms',    cat:'who', zone:'front_rooms', name:'15. Lounge, Study, Hall, Oak Stairs & Beds Refresh', desc:'13-tread oak staircase refurb, landing Z=17.10 reclaim, oak doors, carpets & paint', mode:'diy', type:'fin', diySave:0.44, vals:{ two:9400,  twoDormer:9400,  dblDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:7200 } },
       { id:'bath_wc',     cat:'who', zone:'bath_wc',     name:'16. Family Bath (E Dormer) & Cloakroom WC Refit', desc:'P-bath/walk-in shower, heated towel rail, tiling & GF Cloakroom WC suite', mode:'hyb', type:'fin', diySave:0.20, vals:{ two:9200,  twoDormer:9200,  dblDormer:9200,  vault:9200,  flat:9200,  nogar:9200,  now:7800 } },
+      { id:'ext_clad',    cat:'who', zone:'front',       name:'17. External Render, Cedar Cladding & Fascia Wrap', desc:'Silicone K-Rend over pebbledash, cedar/composite dormer cladding & anthracite gutters (OFF = keep pebbledash)', mode:'hyb', type:'fin', diySave:0.22, vals:{ two:13200, twoDormer:13800, dblDormer:13600, vault:12400, flat:11800, nogar:11400, now:10800 } },
+      { id:'ex_wins',     cat:'who', zone:'front',       name:'18. Existing House Anthracite Windows & Front Door', desc:'Replace old white uPVC front/dormer/gable windows + composite front door (OFF = keep white uPVC)', mode:'pro', type:'fin', diySave:0.00, vals:{ two:8600,  twoDormer:8600,  dblDormer:8200,  vault:8600,  flat:8600,  nogar:8600,  now:9200 } },
 
       // Itemized Lifestyle & Plot Add-Ons
-      { id:'garage_office', cat:'add', zone:'garage',   name:'17. Garage → Home Office + Cedar Clad Blend',  desc:'Insulated stud/screed, patio doors, desk/elec & exterior cedar slats (demolish in No-Gar)', mode:'diy', type:'fin', diySave:0.36, vals:{ two:9800,  twoDormer:9800,  dblDormer:9800,  vault:9800,  flat:9800,  nogar:3200,  now:1200 } },
-      { id:'playroom',    cat:'add', zone:'playroom',    name:'18. Kids Playroom (Garden Rm) + Play Deck',    desc:'Insulated cedar garden cabin (3.6×2.8m or 4.2×3.0m) + deck, mud kitchen & power', mode:'diy', type:'fin', diySave:0.34, vals:{ two:9600,  twoDormer:9600,  dblDormer:9600,  vault:9600,  flat:9600,  nogar:11400, now:0    } },
-      { id:'garden',      cat:'add', zone:'garden',      name:'19. Porcelain Patio + 5 Rear Garden Features', desc:'Flush patio, raised planter + L-sofa/table, egg chair, BBQ station, swing & climbing tower', mode:'diy', type:'fin', diySave:0.35, vals:{ two:10800, twoDormer:10800, dblDormer:10800, vault:10800, flat:10800, nogar:10800, now:4200 } },
-      { id:'solar',       cat:'add', zone:'overview',    name:'20. Solar PV Array + 10kWh Battery (Live Toggle)', desc:'All-black MCS roof array + hybrid inverter/battery (+EV point); toggles w/ 3D Solar btn', mode:'pro', type:'str', diySave:0.00, vals:{ two:9400,  twoDormer:9400,  dblDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:9400 }, solarOnly:true }
+      { id:'driveway',      cat:'add', zone:'front',     name:'19. New Front Driveway (Block Paving / Resin + Kerbs)', desc:'~48m² excavation, Type-1 sub-base, ACO drains, kerbs & herringbone blocks (OFF = keep existing drive)', mode:'diy', type:'fin', diySave:0.42, vals:{ two:7400,  twoDormer:7400,  dblDormer:7400,  vault:7400,  flat:7400,  nogar:7400,  now:7400 } },
+      { id:'garage_office', cat:'add', zone:'garage',    name:'20. Garage → Home Office + Cedar Clad Blend',  desc:'Insulated stud/screed, patio doors, desk/elec & exterior cedar slats (OFF = keep old garage)', mode:'diy', type:'fin', diySave:0.36, vals:{ two:9800,  twoDormer:9800,  dblDormer:9800,  vault:9800,  flat:9800,  nogar:3200,  now:1200 } },
+      { id:'playroom',      cat:'add', zone:'playroom',  name:'21. Kids Playroom (Garden Rm) + Play Deck',    desc:'Insulated cedar garden cabin (3.6×2.8m or 4.2×3.0m) + deck, mud kitchen & power (OFF = open lawn)', mode:'diy', type:'fin', diySave:0.34, vals:{ two:9600,  twoDormer:9600,  dblDormer:9600,  vault:9600,  flat:9600,  nogar:11400, now:0    } },
+      { id:'garden',        cat:'add', zone:'garden',    name:'22. Porcelain Patio + 5 Rear Garden Features', desc:'Flush patio, raised planter + L-sofa/table, egg chair, BBQ station, swing & climbing tower', mode:'diy', type:'fin', diySave:0.35, vals:{ two:10800, twoDormer:10800, dblDormer:10800, vault:10800, flat:10800, nogar:10800, now:4200 } },
+      { id:'solar',         cat:'add', zone:'overview',  name:'23. Solar PV Array + 10kWh Battery (Live Toggle)', desc:'All-black MCS roof array + hybrid inverter/battery (+EV point); toggles w/ 3D Solar btn', mode:'pro', type:'str', diySave:0.00, vals:{ two:9400,  twoDormer:9400,  dblDormer:9400,  vault:9400,  flat:9400,  nogar:9400,  now:9400 }, solarOnly:true },
+      { id:'move_rent',     cat:'add', zone:'overview',  name:'24. Temp Move-Out Rent & Storage (~3–4 Months)', desc:'Realistic allowance if moving out during heavy knock-through/rewire (toggle OFF if staying w/ family)', mode:'pro', type:'fee', diySave:0.00, vals:{ two:4800,  twoDormer:5200,  dblDormer:4400,  vault:4000,  flat:2400,  nogar:4200,  now:1200 } }
     ];
 
     const ZONE_META = {
@@ -4892,7 +5005,7 @@
       garage:      { title:'Converted Garage Home Office',     items:['garage_office'] },
       playroom:    { title:'Kids Playroom & Play Deck',        items:['playroom'] },
       garden:      { title:'South Patio & 5 Garden Features',  items:['garden'] },
-      front:       { title:'Driveway, Envelope & Prof. Fees',  items:['fees','rewire','solar'] },
+      front:       { title:'Driveway, Cladding, Render & Windows', items:['ext_clad','driveway','ex_wins','fees'] },
       overview:    { title:'Full Project Summary',             items:['shell','kitchen','glazing','steels','rewire'] }
     };
 
@@ -5028,12 +5141,252 @@
       strip: 0.25, fees: 1.00, shell: 0.56, steels: 0.58, glazing: 0.72, bed2fix: 0.45,
       firstfix: 0.48, plaster_ext: 0.35, kitchen: 0.65, ensuite: 0.58, floor_ext: 0.48,
       rewire: 0.45, heating: 0.55, artex: 0.42, ex_rooms: 0.46, bath_wc: 0.56,
-      garage_office: 0.42, playroom: 0.44, garden: 0.45, solar: 0.68
+      ext_clad: 0.44, ex_wins: 0.60, driveway: 0.44,
+      garage_office: 0.42, playroom: 0.44, garden: 0.45, solar: 0.68, move_rent: 1.00
     };
+
+    const mortState = { sale: 233000, deduct: 50000, gpCash: 50000, fees: 15000, loans: 18000, buy: 330000, rate: 4.5, term: 30, open: false, activeBp: '' };
+    costState.targetBudget = 140000;
+
+    function calcMortgage(renoCost) {
+      const netDep = mortState.sale - mortState.deduct - mortState.fees - mortState.loans + mortState.gpCash;
+      const baseMort = Math.max(0, mortState.buy - netDep);
+      const totalMort = Math.max(0, baseMort + renoCost);
+      const ltv = mortState.buy > 0 ? (totalMort / mortState.buy) * 100 : 0;
+      const r = (mortState.rate / 100) / 12, n = mortState.term * 12;
+      const monthly = (r > 0 && totalMort > 0) ? totalMort * (r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1) : (totalMort / Math.max(1, n));
+      const max85Reno = Math.max(0, Math.round(mortState.buy * 0.85 - baseMort));
+      return { netDep, baseMort, totalMort, ltv, monthly, max85Reno };
+    }
+    function toggleMortDrawer() { mortState.open = !mortState.open; renderMortDrawer(); }
+    function setMortField(k, v) {
+      mortState[k] = Number(v);
+      updateVisBudgetStrip();
+      renderMortDrawer();
+    }
+    function renderMortDrawer() {
+      const el = document.getElementById('mort-drawer');
+      if (!el) return;
+      el.classList.toggle('hidden', !mortState.open);
+      if (!mortState.open) return;
+      const b = calcScenarioBudget(scenario);
+      const mt = calcMortgage(b.grand);
+      const fld = (k, lbl, min, max, step, fmt) =>
+        `<div class="mort-field"><label><span>${lbl}</span><strong>${fmt(mortState[k])}</strong></label>`
+        + `<input type="range" min="${min}" max="${max}" step="${step}" value="${mortState[k]}" oninput="setMortField('${k}',this.value)"></div>`;
+      el.innerHTML =
+        fld('sale', 'Current House Sale', 180000, 320000, 1000, fmtK) +
+        fld('deduct', 'Minus Existing / Holdback', 0, 100000, 5000, fmtK) +
+        fld('gpCash', 'Extra / Grandparents Cash', 0, 120000, 5000, fmtK) +
+        fld('loans', 'Pay Off Car Loans', 0, 40000, 1000, fmtK) +
+        fld('fees', 'LTT + Moving Fees', 5000, 25000, 1000, fmtK) +
+        fld('buy', 'New House Purchase', 280000, 400000, 5000, fmtK) +
+        fld('rate', 'Mortgage Rate', 3.5, 6.0, 0.1, v => v.toFixed(1)+'%') +
+        fld('term', 'Mortgage Term', 15, 35, 5, v => v+' yrs') +
+        `<div class="mort-summary">`
+        + `<span><strong>Net Deposit:</strong> ${fmtGBP(mt.netDep)} → <strong>Base Mortgage:</strong> ${fmtGBP(mt.baseMort)}</span>`
+        + `<span><strong>With Active Build (${fmtK(b.grand)}):</strong> <strong style="color:${mt.ltv>85?'#dc2626':(mt.ltv>75?'#d97706':'#15803d')}">${fmtGBP(mt.totalMort)} (${mt.ltv.toFixed(0)}% LTV) · ${fmtGBP(mt.monthly)}/mo</strong></span>`
+        + `<span><strong>Max Day-1 Cash @ 85% LTV:</strong> ${fmtGBP(mt.max85Reno)}</span>`
+        + `</div>`;
+    }
+
+    function applyVisualBlueprint(bp) {
+      mortState.activeBp = bp;
+      const syncBtnSolar = (on) => {
+        solarOn = on;
+        const b = document.getElementById('btn-solar');
+        if (b) { b.textContent = solarOn ? '☀ Solar + Battery: ON' : '☀ Solar + Battery: OFF'; b.classList.toggle('active', solarOn); }
+      };
+      const syncFin = (f) => {
+        finishMode = f;
+        if (f !== 'orig') lastModernFinish = f;
+        ['cedar','black','graphite','sage','orig'].forEach(k => { const el=document.getElementById('st-'+k); if(el) el.classList.toggle('active', k===f); });
+      };
+      costState.labour = 'trade';
+      costState.spec = 'mid';
+      costState.zoneSpecs = {};
+      if (bp === '140complete') {
+        costState.targetBudget = 140000;
+        costState.itemModes = {
+          strip:'mat', floor_ext:'mat', ex_rooms:'mat',
+          garage_office:'mat', garden:'mat',
+          driveway:'off', playroom:'off', solar:'off', ex_wins:'off', ext_clad:'off', move_rent:'off'
+        };
+        syncBtnSolar(false); syncFin('orig');
+        setScenario('flat');
+      } else if (bp === '140shell') {
+        costState.targetBudget = 140000;
+        costState.spec = 'std';
+        costState.itemModes = {
+          strip:'mat', floor_ext:'mat', kitchen:'mat',
+          ensuite:'off', ex_rooms:'off', bath_wc:'off', ext_clad:'off', ex_wins:'off',
+          driveway:'off', garage_office:'off', playroom:'off', garden:'off', solar:'off', move_rent:'off'
+        };
+        syncBtnSolar(false); syncFin('orig');
+        setScenario('two');
+      } else if (bp === '165dbl') {
+        costState.targetBudget = 180000;
+        costState.itemModes = {
+          strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat',
+          garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat',
+          solar:'off', ex_wins:'off', move_rent:'off'
+        };
+        syncBtnSolar(false); syncFin(lastModernFinish || 'cedar');
+        setScenario('dblDormer');
+      } else if (bp === '200forever') {
+        costState.targetBudget = 200000;
+        costState.itemModes = {
+          strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', ensuite:'mat', bath_wc:'mat',
+          garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat',
+          solar:'off', move_rent:'off'
+        };
+        syncBtnSolar(false); syncFin(lastModernFinish || 'cedar');
+        setScenario('two');
+      }
+      updateVisBudgetStrip();
+      renderMortDrawer();
+      renderBudgetTab();
+      updateCostHud();
+      draw3D();
+    }
+
+    function updateVisBudgetStrip() {
+      const el = document.getElementById('vis-budget-strip');
+      if (!el) return;
+      const b = calcScenarioBudget(scenario);
+      const mt = calcMortgage(b.grand);
+      const tb = costState.targetBudget || 140000;
+      const pct = Math.min(100, Math.round((b.grand / Math.max(1, tb)) * 100));
+      const over = b.grand - tb;
+      const barCol = over <= 0 ? '#15803d' : (over <= 18000 ? '#d97706' : '#dc2626');
+      const tl = TIMELINE_MODEL[scenario] || TIMELINE_MODEL.two;
+      const ltvCls = mt.ltv > 85 ? 'danger' : (mt.ltv > 75 ? 'warn' : '');
+      const ltvWarn = mt.ltv > 85 ? ' ⚠ >85% LTV!' : '';
+      const bp = mortState.activeBp;
+      el.innerHTML =
+        `<div class="vis-gauge-wrap">`
+        + `<div><div class="vis-tot" style="color:${barCol};">${fmtGBP(b.grand)} <span style="font-size:11px;font-weight:600;color:var(--muted);">/ ${fmtK(tb)} pot</span></div>`
+        + `<div style="font-size:10.5px;color:var(--muted);">${over<=0 ? fmtGBP(-over)+' under target' : fmtGBP(over)+' over target'} · ${tl.proWks} on site</div></div>`
+        + `<div class="vis-track"><div class="vis-fill" style="width:${pct}%;background:${barCol};"></div></div>`
+        + `</div>`
+        + `<button class="vis-mort-btn ${ltvCls}" onclick="toggleMortDrawer()" title="Click to adjust Sale, Purchase, Cash, Rate & Term">`
+        + `🏠 ${fmtK(mt.totalMort)} (${mt.ltv.toFixed(0)}% LTV) · ${fmtGBP(mt.monthly)}/mo${ltvWarn} ▾`
+        + `</button>`
+        + `<div class="vis-bp-grp">`
+        + `<button class="${bp==='140complete'?'bp-green':''}" onclick="applyVisualBlueprint('140complete')" title="Flat + Skylights + DIY Garden/Garage/Drive (~£135k–£142k)">★ £140k Complete</button>`
+        + `<button class="${bp==='140shell'?'bp-active':''}" onclick="applyVisualBlueprint('140shell')" title="2-St Vaulted Master Phase-1 Shell (~£140k, DIY finishes later)">£140k 2-St Shell</button>`
+        + `<button class="${bp==='165dbl'?'bp-active':''}" onclick="applyVisualBlueprint('165dbl')" title="Double Dormer 1-St + Cedar Cladding + DIY Garden/Garage/Playroom/Drive (~£180k)">£180k Dbl Dormer</button>`
+        + `<button class="${bp==='200forever'?'bp-active':''}" onclick="applyVisualBlueprint('200forever')" title="2-St Vaulted Master Forever Home + Cedar Cladding + DIY Plot (~£200k)">£200k Forever</button>`
+        + `</div>`;
+    }
+
+    function cycle3DPin(id) {
+      mortState.activeBp = '';
+      if (id === '_roof') {
+        const order = ['flat', 'vault', 'dblDormer', 'two', 'twoDormer'];
+        const next = order[(order.indexOf(scenario) + 1) % order.length];
+        setScenario(next);
+        return;
+      }
+      if (id === 'solar') {
+        toggleSolar();
+        return;
+      }
+      const cur = getItemMode(id);
+      const eff = (cur === 'auto') ? (costState.labour === 'mat' ? 'mat' : 'trade') : cur;
+      const next = (eff === 'trade') ? 'mat' : (eff === 'mat' ? 'off' : 'trade');
+      setItemMode(id, next);
+    }
+
+    function render3DPins(basis, w, h) {
+      const layer = document.getElementById('pin-layer');
+      if (!layer) return;
+      if (!costPinsOn || cutawayMode === 3) { layer.innerHTML = ''; return; }
+      const mvp = mvpOf(basis, w, h);
+      const proj = (pt) => {
+        const x=pt[0], y=pt[1], z=pt[2];
+        const cx=mvp[0]*x+mvp[4]*y+mvp[8]*z+mvp[12], cy=mvp[1]*x+mvp[5]*y+mvp[9]*z+mvp[13];
+        const cz=mvp[2]*x+mvp[6]*y+mvp[10]*z+mvp[14], cw=mvp[3]*x+mvp[7]*y+mvp[11]*z+mvp[15];
+        if (cw <= 0.1 || cz < -cw || cz > cw) return null;
+        return [(cx/cw*0.5+0.5)*w, (0.5-cy/cw*0.5)*h, cz/cw];
+      };
+      const b = calcScenarioBudget(scenario);
+      const hasVault = (scenario !== 'now');
+      const isTwo = (scenario === 'two' || scenario === 'twoDormer');
+      const pins = [];
+      if (cutawayMode === 0) {
+        pins.push({ id:'driveway', pt:[1.95, 0.55, 11.2], name:'Driveway' });
+        pins.push({ id:'ext_clad', pt:[7.40, 3.80, 12.15], name:'Render & Cladding' });
+        pins.push({ id:'ex_wins',  pt:[5.40, 1.55, 12.15], name:'Windows' });
+        if (scenario !== 'nogar') pins.push({ id:'garage_office', pt:[2.10, 2.75, 22.8], name:'Garage→Office' });
+        if (hasVault) {
+          pins.push({ id:'_roof', pt:[7.50, isTwo ? 6.05 : 5.20, 24.8], name:'Extension' });
+          pins.push({ id:'playroom', pt:[2.50, 2.55, 32.8], name:'Kids Playroom' });
+          pins.push({ id:'garden',   pt:[8.10, 1.15, 29.6], name:'Patio & Garden' });
+        }
+        pins.push({ id:'solar', pt:[9.50, 5.20, 19.8], name:'Solar+Batt' });
+      } else if (cutawayMode === 2) {
+        if (hasVault) {
+          pins.push({ id:'kitchen', pt:[8.8, 1.7, 21.7], name:'Kitchen & Island' });
+          pins.push({ id:'floor_ext', pt:[5.8, 1.4, 24.4], name:'Floor & Media Wall' });
+        }
+        pins.push({ id:'ex_rooms', pt:[5.4, 1.5, 14.5], name:'Front Rooms' });
+        pins.push({ id:'rewire',   pt:[9.4, 1.5, 13.8], name:'Full Rewire' });
+        pins.push({ id:'heating',  pt:[5.5, 1.6, 18.2], name:'Boiler & Rads' });
+        if (scenario !== 'nogar') pins.push({ id:'garage_office', pt:[2.1, 1.8, 22.8], name:'Garage→Office' });
+      } else if (cutawayMode === 1) {
+        pins.push({ id:'artex', pt:[6.5, 4.3, 14.8], name:'Artex & Loft' });
+        pins.push({ id:'bath_wc', pt:[9.9, 4.3, 17.4], name:'Family Bath' });
+        if (isTwo) {
+          pins.push({ id:'ensuite', pt:[9.0, 4.3, 20.5], name:'En-Suite & Dress' });
+          pins.push({ id:'_roof', pt:[7.5, 4.3, 24.8], name:'Master Suite' });
+        }
+      }
+
+      const projected = [];
+      for (const pin of pins) {
+        const p = proj(pin.pt);
+        if (!p || p[0] < 65 || p[0] > w - 65 || p[1] < 48 || p[1] > h - 38) continue;
+        // Sort front-most (closest to camera) first, with Extension roof pin always highest priority!
+        const prio = (pin.id === '_roof') ? -999 : p[2];
+        projected.push({ pin, p, prio });
+      }
+      projected.sort((a, b) => a.prio - b.prio);
+
+      const placed = [];
+      let html = '';
+      for (const { pin, p } of projected) {
+        if (placed.some(q => Math.abs(q[0] - p[0]) < 138 && Math.abs(q[1] - p[1]) < 34)) continue;
+        placed.push(p);
+
+        if (pin.id === '_roof') {
+          const sm = SCENARIO_META.find(s => s.id === scenario) || SCENARIO_META[0];
+          html += `<button class="pin-3d m-roof" style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;" onclick="cycle3DPin('_roof')" title="Click to switch Extension Design & compare price live!">`
+            + `<span class="p-dot"></span><span>${sm.short} · ${fmtK(b.extAllIn)}</span><span class="p-tag">↻ SWAP</span></button>`;
+          continue;
+        }
+        const item = COST_ITEMS.find(x => x.id === pin.id);
+        if (!item) continue;
+        const cur = getItemMode(pin.id);
+        const eff = (cur === 'auto') ? (costState.labour === 'mat' ? 'mat' : 'trade') : cur;
+        const isOff = (cur === 'off') || (pin.id === 'solar' && !solarOn);
+        const cost = getItemCost(item, scenario);
+        const cls = isOff ? 'm-off' : (eff === 'mat' ? 'm-mat' : 'm-trade');
+        const tag = isOff ? 'OFF' : (eff === 'mat' ? 'DIY MAT' : (pin.id === 'solar' ? 'ON' : 'TRADE'));
+        const priceTxt = isOff ? '£0' : (cost >= 1000 ? '£'+(cost/1000).toFixed(1)+'k' : fmtGBP(cost));
+        const tip = pin.id === 'solar'
+          ? 'Click to toggle Solar + Battery ON / OFF'
+          : 'Click to cycle: Trade → DIY Materials Only (free labour) → OFF (£0)';
+        html += `<button class="pin-3d ${cls}" style="left:${p[0].toFixed(1)}px;top:${p[1].toFixed(1)}px;" onclick="cycle3DPin('${pin.id}')" title="${tip}">`
+          + `<span class="p-dot"></span><span>${pin.name} ${priceTxt}</span><span class="p-tag">${tag}</span></button>`;
+      }
+      layer.innerHTML = html;
+    }
 
     function getItemMode(id) {
       if (costState.itemModes[id]) return costState.itemModes[id];
       if (id === 'solar' && !solarOn) return 'off';
+      if (id === 'ext_clad' && finishMode === 'orig') return 'off';
       return 'auto'; // 'auto' follows global Trade / DIY Mix / Materials Only setting
     }
     function setItemMode(id, mode) {
@@ -5043,29 +5396,50 @@
         const wantSolar = (mode !== 'off');
         if (wantSolar !== solarOn) { solarOn = wantSolar; const b = document.getElementById('btn-solar'); if (b) { b.textContent = solarOn ? '☀ Solar + Battery: ON' : '☀ Solar + Battery: OFF'; b.classList.toggle('active', solarOn); } }
       }
+      if (id === 'ext_clad') {
+        const wantClad = (mode !== 'off');
+        if (!wantClad && finishMode !== 'orig') {
+          finishMode = 'orig';
+          ['cedar','black','graphite','sage','orig'].forEach(k => { const el=document.getElementById('st-'+k); if(el) el.classList.toggle('active', k==='orig'); });
+        } else if (wantClad && finishMode === 'orig') {
+          finishMode = lastModernFinish || 'cedar';
+          ['cedar','black','graphite','sage','orig'].forEach(k => { const el=document.getElementById('st-'+k); if(el) el.classList.toggle('active', k===finishMode); });
+        }
+      }
+      updateVisBudgetStrip();
+      renderMortDrawer();
       renderBudgetTab();
       updateCostHud();
       draw3D();
     }
     function setTargetBudget(val) {
       costState.targetBudget = val;
+      updateVisBudgetStrip();
       renderBudgetTab();
     }
     function applyBudgetPreset(preset) {
+      mortState.activeBp = '';
       if (preset === 'my130k') {
-        costState.targetBudget = 130000;
+        costState.targetBudget = 140000;
         costState.labour = 'trade';
         costState.itemModes = {
           garage_office: 'mat',
           playroom: 'mat',
           garden: 'mat',
+          driveway: 'mat',
           solar: 'off'
         };
         if (solarOn) { solarOn = false; const b = document.getElementById('btn-solar'); if (b) { b.textContent = '☀ Solar + Battery: OFF'; b.classList.remove('active'); } }
       } else if (preset === 'reset') {
         costState.labour = 'trade';
         costState.itemModes = {};
+        if (finishMode === 'orig') {
+          finishMode = lastModernFinish || 'cedar';
+          ['cedar','black','graphite','sage','orig'].forEach(k => { const el=document.getElementById('st-'+k); if(el) el.classList.toggle('active', k===finishMode); });
+        }
       }
+      updateVisBudgetStrip();
+      renderMortDrawer();
       renderBudgetTab();
       updateCostHud();
       draw3D();
@@ -5122,12 +5496,16 @@
     function setCostSpec(sp, zoneKey) {
       if (zoneKey && zoneKey !== 'overview') costState.zoneSpecs[zoneKey] = sp;
       else { costState.spec = sp; costState.zoneSpecs = {}; }
+      updateVisBudgetStrip();
+      renderMortDrawer();
       renderBudgetTab();
       updateCostHud();
       draw3D();
     }
     function setCostLabour(lb) {
       costState.labour = lb;
+      updateVisBudgetStrip();
+      renderMortDrawer();
       renderBudgetTab();
       updateCostHud();
       draw3D();
@@ -5177,11 +5555,14 @@
       ].join('');
       const rowsHtml = zItems.slice(0, 4).map(r => {
         const hl = costState.hoverItem === r.item.id ? ' hl' : '';
-        const tag = r.item.mode === 'pro' ? 'PRO' : (r.item.mode === 'hyb' ? 'HYB' : 'DIY');
+        const cur = getItemMode(r.item.id);
+        const eff = (cur === 'auto') ? (costState.labour === 'mat' ? 'mat' : 'trade') : cur;
+        const isOff = (cur === 'off');
+        const mTag = isOff ? 'OFF' : (eff === 'mat' ? 'MAT' : 'TRD');
         const shortName = r.item.name.replace(/^\d+\.\s*/, '');
-        return `<div class="mc-cost-row${hl}" onmouseenter="setHoverCostItem('${r.item.id}')" onmouseleave="setHoverCostItem(null)" onclick="setHoverCostItem(costState.hoverItem==='${r.item.id}'?null:'${r.item.id}')">`
-          + `<span class="rn">[${tag}] ${shortName}</span>`
-          + `<span class="rv">${fmtGBP(r.cost)}</span></div>`;
+        return `<div class="mc-cost-row${hl}" onmouseenter="setHoverCostItem('${r.item.id}')" onmouseleave="setHoverCostItem(null)" onclick="cycle3DPin('${r.item.id}')" title="Click to cycle Trade → DIY Mat. Only → OFF">`
+          + `<span class="rn">[${mTag}] ${shortName}</span>`
+          + `<span class="rv">${isOff ? 'OFF' : fmtGBP(r.cost)}</span></div>`;
       }).join('');
 
       card.innerHTML = `<div class="mc-cost-hd">`
@@ -5308,7 +5689,7 @@
         `<button class="active-green" onclick="applyBudgetPreset('my130k')" title="Sets Garden, Garage Office & Kids Playroom to Materials Only (your free labour) & defers Solar">★ My £130k Plan (DIY Garden+Garage+Playroom)</button>`,
         `<button onclick="applyBudgetPreset('reset')">↺ Reset All Full-Trade</button>`
       ].join('');
-      const targetBtns = [100000, 130000, 150000, 180000, 200000].map(v =>
+      const targetBtns = [100000, 130000, 140000, 150000, 180000, 200000].map(v =>
         `<button class="${costState.targetBudget===v?'active':''}" onclick="setTargetBudget(${v})">£${v/1000}k</button>`
       ).join('');
 
