@@ -10495,7 +10495,11 @@ three/build/three.module.js:
         + `<span><strong>Net Deposit:</strong> ${fmtGBP(mt.netDep)} → <strong>Base:</strong> ${fmtGBP(mt.baseMort)}</span>`
         + `<span><strong>Total Mortgage (${mt.ltv.toFixed(0)}% LTV):</strong> <strong style="color:${mt.ltv>85?'#dc2626':(mt.ltv>75?'#d97706':'#15803d')}">${fmtGBP(mt.totalMort)}</strong> · <strong>25y:</strong> ${fmtGBP(mt.mo25)}/mo vs <strong>30y:</strong> ${fmtGBP(mt.mo30)}/mo <span style="color:#15803d;font-weight:700;">(−${fmtGBP(save30)}/mo)</span></span>`
         + `<span><strong>Max Day-1 Cash @ 85% LTV:</strong> ${fmtGBP(mt.max85Reno)}</span>`
-        + `</div>`;
+        + `<span style="flex-basis:100%;padding-top:4px;border-top:1px dashed var(--border);">`
+        + `<strong>SA10 7UL Street-Ceiling Check:</strong> Buy ${fmtGBP(mortState.buy)} + Reno ${fmtGBP(b.grand)} = <strong>${fmtGBP(mortState.buy + b.grand)}</strong> (${fmtGBP(mortState.buy + b.grand + mortState.fees)} incl. fees) → `
+        + `<strong>Est. Finished Value: ~${fmtGBP(calcRosewoodGDV(b).gdv)}</strong> (Post-Works LTV: <strong>${calcRosewoodGDV(b).postLtv.toFixed(0)}%</strong> · `
+        + `<strong style="color:${calcRosewoodGDV(b).equityGap>=-15000?'#15803d':(calcRosewoodGDV(b).equityGap>=-40000?'#d97706':'#dc2626')}">${calcRosewoodGDV(b).equityGap>=0?'+'+fmtGBP(calcRosewoodGDV(b).equityGap)+' Equity Gain':'−'+fmtGBP(-calcRosewoodGDV(b).equityGap)+' Over Street Ceiling'}</strong> · Comps: #15 Rosewood £270k, #16 Maplewood £355k, #4 Furzeland £365k, #5 Brynglas £450k)`
+        + `</span></div>`;
     }
 
     function applyVisualBlueprint(bp) {
@@ -10570,27 +10574,76 @@ three/build/three.module.js:
       draw3D();
     }
 
+    // Empirical SA10 7UL / Furzeland / Maplewood Land Registry Post-Works Valuation (GDV) & Street Ceiling Model
+    // Anchored to verified comps: #15 Rosewood £270k (Jul 2025, 121m²), #17 Rosewood £285k, #16 Maplewood £355k (Apr 2026, 137m²),
+    // #4 Furzeland £365k (May 2026, ~144m²), #5 Brynglas £450k (Oct 2025, 167m²); soft cul-de-sac ceiling compression above £435k (cap ~£465k).
+    function calcRosewoodGDV(b) {
+      const on = (id) => getItemMode(id) !== 'off';
+      let raw = 295000; // Unmodernised 129m² As-Is shell value on Rosewood Close (Artex, old M&E, pebbledash)
+      // Existing-house internal modernisation uplift (up to +£60k -> ~£355k modernised 4-bed chalet matching #16 Maplewood / #4 Furzeland)
+      if (on('kitchen'))  raw += (mod.ext !== 'none' ? 18000 : 14000);
+      if (on('bath_wc'))  raw += 9000;
+      if (on('rewire'))   raw += 7000;
+      if (on('heating'))  raw += 7500;
+      if (on('artex'))    raw += 8500;
+      if (on('ex_rooms')) raw += 10000;
+      // Kerb appeal uplift (K-Rend + Cedar + Anthracite Windows + Block Driveway)
+      if (on('ext_clad') && finishMode !== 'orig') raw += 8500;
+      if (on('ex_wins'))  raw += 4500;
+      if (on('driveway')) raw += 4500;
+      // Core extension floor-area uplift
+      const extActive = mod.ext !== 'none' && on('shell');
+      if (extActive) {
+        if (mod.ext === 'flat') raw += 36000;
+        else if (mod.ext === 'vault') raw += 42000;
+        else if (mod.ext === 'two') raw += 68000 + (mod.extWestDormer ? 5000 : 0) + (on('ensuite') ? 6000 : 0);
+      }
+      if (mod.eastDormer && on('east_dormer')) raw += (mod.ext === 'two' ? 10000 : 16500);
+      // Plot, outbuildings & layout uplift
+      if (mod.frontDoor === 'front' && on('front_door_move')) raw += 3000;
+      if (mod.garagePos === 'flush' && on('garage_move')) raw += 4500;
+      else if (mod.garagePos === 'none') raw -= 4000;
+      if (mod.garagePos !== 'none' && on('garage_office')) raw += 7000;
+      if (on('playroom')) raw += 6000;
+      if (on('garden'))   raw += 5000;
+      if (solarOn && on('solar')) raw += 5500;
+      // Street-ceiling compression above £430k on 1970s chalet close (buyers >£470k shift to Princess Dr / Bittern Ct / Dyffryn Rd)
+      let gdv = raw <= 430000 ? raw : (430000 + (raw - 430000) * 0.40);
+      gdv = Math.min(465000, Math.round(gdv / 1000) * 1000);
+      const totalIn = mortState.buy + b.grand; // Purchase + Reno (excl. moving/LTT sunk costs, or +mortState.fees w/ fees)
+      const totalInWithFees = totalIn + mortState.fees;
+      const equityGap = gdv - totalIn; // vs Purchase + Reno
+      const postLtv = gdv > 0 ? (calcMortgage(b.grand).totalMort / gdv) * 100 : 0;
+      return { gdv, totalIn, totalInWithFees, equityGap, postLtv };
+    }
+
     function updateVisBudgetStrip() {
       const el = document.getElementById('vis-budget-strip');
       if (!el) return;
       const b = calcScenarioBudget(scenario);
       const mt = calcMortgage(b.grand);
+      const v = calcRosewoodGDV(b);
       const tb = costState.targetBudget || 140000;
       const pct = Math.min(100, Math.round((b.grand / Math.max(1, tb)) * 100));
       const over = b.grand - tb;
       const barCol = over <= 0 ? '#15803d' : (over <= 18000 ? '#d97706' : '#dc2626');
       const tl = TIMELINE_MODEL[scenario] || TIMELINE_MODEL.two;
       const ltvCls = mt.ltv > 85 ? 'danger' : (mt.ltv > 75 ? 'warn' : '');
-      const ltvWarn = mt.ltv > 85 ? ' ⚠ >85% LTV!' : '';
+      const ltvWarn = mt.ltv > 85 ? ' ⚠ >85% Buy LTV' : '';
+      const eqCls = v.equityGap >= -15000 ? '' : (v.equityGap >= -40000 ? 'warn' : 'danger');
+      const eqTxt = v.equityGap >= 0 ? ('+' + fmtK(v.equityGap) + ' Equity') : ('−' + fmtK(-v.equityGap) + ' Ceiling Gap');
       const bp = mortState.activeBp;
       el.innerHTML =
         `<div class="vis-gauge-wrap">`
         + `<div><div class="vis-tot" style="color:${barCol};">${fmtGBP(b.grand)} <span style="font-size:11px;font-weight:600;color:var(--muted);">/ ${fmtK(tb)} pot</span></div>`
-        + `<div style="font-size:10.5px;color:var(--muted);">${over<=0 ? fmtGBP(-over)+' under target' : fmtGBP(over)+' over target'} · ${tl.proWks} on site</div></div>`
+        + `<div style="font-size:10.5px;color:var(--muted);">${over<=0 ? fmtGBP(-over)+' under target' : fmtGBP(over)+' over target'} · ${tl.proWks}</div></div>`
         + `<div class="vis-track"><div class="vis-fill" style="width:${pct}%;background:${barCol};"></div></div>`
         + `</div>`
-        + `<button class="vis-mort-btn ${ltvCls}" onclick="toggleMortDrawer()" title="Click to adjust Sale, Purchase, Cash, Rate & Term">`
-        + `🏠 ${fmtK(mt.totalMort)} (${mt.ltv.toFixed(0)}% LTV) · 25y ${fmtGBP(mt.mo25)} | 30y ${fmtGBP(mt.mo30)}/mo${ltvWarn} ▾`
+        + `<button class="vis-mort-btn ${ltvCls}" onclick="toggleMortDrawer()" title="Click to adjust Purchase Price (£330k), Sale (£233k), Cash, Rate & Term">`
+        + `🏠 Mort ${fmtK(mt.totalMort)} · 25y ${fmtGBP(mt.mo25)} | 30y ${fmtGBP(mt.mo30)}/mo${ltvWarn} ▾`
+        + `</button>`
+        + `<button class="vis-mort-btn ${eqCls}" onclick="toggleMortDrawer()" title="SA10 7UL Street-Ceiling Check (based on #15 Rosewood £270k, #16 Maplewood £355k, #4 Furzeland £365k, #5 Brynglas £450k): Buy ${fmtK(mortState.buy)} + Reno ${fmtK(b.grand)} = ${fmtK(v.totalIn)} Total In vs ~${fmtK(v.gdv)} Est. End Value (${v.postLtv.toFixed(0)}% Post-Works LTV)">`
+        + `📈 Worth ~${fmtK(v.gdv)} vs ${fmtK(v.totalIn)} In (${eqTxt})`
         + `</button>`
         + `<div class="vis-bp-grp">`
         + `<button class="${bp==='140complete'?'bp-green':''}" onclick="applyVisualBlueprint('140complete')" title="Flat + Skylights + DIY Garden/Garage/Drive (~£135k–£142k)">★ £140k Complete</button>`
