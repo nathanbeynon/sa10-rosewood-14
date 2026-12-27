@@ -329,6 +329,33 @@
     .c-chip.c-mat { background: rgba(13,148,136,0.14); color: #0f766e; border-color: rgba(13,148,136,0.45); }
     body.theme-dark .c-chip.c-mat { background: rgba(13,148,136,0.25); color: #5eead4; }
     .c-chip.c-off { opacity: 0.48; border-style: dashed; background: transparent; font-weight: 600; }
+    /* 10 VISUAL LAYOUT & BUDGET BLUEPRINT CARDS */
+    .opt10-wrap { display: flex; flex-direction: column; gap: 7px; padding: 9px 11px; margin-bottom: 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .opt10-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; }
+    .opt10-hd-btn { padding: 3px 9px; font-size: 10.5px; font-weight: 700; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); cursor: pointer; }
+    .opt10-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 1120px) { .opt10-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px)  { .opt10-grid { grid-template-columns: 1fr; } }
+    .opt10-card { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 7px 8.5px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--fg); cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease; }
+    .opt10-card:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    .opt10-card.active { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2,132,199,0.22); background: var(--surface); }
+    body.theme-dark .opt10-card.active { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
+    .opt10-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; width: 100%; }
+    .opt10-num { font-size: 9.8px; font-weight: 800; padding: 1px 5.5px; border-radius: 999px; color: #fff; flex-shrink: 0; }
+    .opt10-tag { font-size: 9.3px; font-weight: 800; padding: 1px 5.5px; border-radius: 5px; background: rgba(15,23,42,0.08); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.theme-dark .opt10-tag { background: rgba(255,255,255,0.10); }
+    .opt10-ttl { font-size: 11.2px; font-weight: 800; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .opt10-prc { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; width: 100%; }
+    .opt10-prc strong { font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; }
+    .opt10-prc span { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .opt10-sub { font-size: 9.8px; color: var(--muted); line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .opt10-eq { font-size: 9.7px; font-weight: 800; padding: 2px 5.5px; border-radius: 5px; margin-top: 1px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .opt10-eq.eq-ok { background: rgba(21,128,61,0.13); color: #15803d; }
+    body.theme-dark .opt10-eq.eq-ok { background: rgba(34,197,94,0.18); color: #86efac; }
+    .opt10-eq.eq-warn { background: rgba(217,119,6,0.14); color: #b45309; }
+    body.theme-dark .opt10-eq.eq-warn { background: rgba(245,158,11,0.20); color: #fcd34d; }
+    .opt10-eq.eq-bad { background: rgba(220,38,38,0.13); color: #dc2626; }
+    body.theme-dark .opt10-eq.eq-bad { background: rgba(239,68,68,0.22); color: #fca5a5; }
     /* CLICKABLE 3D COST PINS OVERLAY */
     .pin-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
     .pin-3d { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; border: 1.5px solid rgba(15,23,42,0.18); background: rgba(255,255,255,0.93); color: #0f172a; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.22); backdrop-filter: blur(6px); white-space: nowrap; transition: transform 0.12s ease, box-shadow 0.12s ease; }
@@ -471,6 +498,9 @@
           <button id="sc-now" onclick="setScenario('now')"></button>
         </div>
       </div>
+
+      <!-- 10 CURATED ARCHITECTURAL LAYOUT & BUDGET OPTIONS (1-CLICK 3D + 2D + EQUITY!) -->
+      <div id="opt10-wrap" class="opt10-wrap"></div>
 
       <!-- MODULAR MIX-&-MATCH ARCHITECTURE & PLOT BUILDER (ANY COMBINATION!) -->
       <div id="mod-builder" class="mod-builder">
@@ -6499,6 +6529,7 @@ three/build/three.module.js:
       if (typeof updateVisBudgetStrip === 'function') updateVisBudgetStrip();
       if (typeof renderCostChipStrip === 'function') renderCostChipStrip();
       if (typeof renderMortDrawer === 'function') renderMortDrawer();
+      if (typeof renderOpt10Deck === 'function') renderOpt10Deck();
 
       if (cutawayMode === 3 && fpCam.spot === 'master' && mod.ext !== 'two') {
         enterWalk('kitchen'); return;
@@ -6509,7 +6540,7 @@ three/build/three.module.js:
     }
 
     function setModExt(extType) {
-      mortState.activeBp = '';
+      mortState.activeBp = ''; mortState.activeOpt = '';
       mod.ext = extType;
       // If user explicitly selects an extension after zeroing everything, ensure core shell items aren't stuck OFF
       if (extType !== 'none' && typeof costState !== 'undefined') {
@@ -6520,7 +6551,7 @@ three/build/three.module.js:
       syncModularUI();
     }
     function toggleEastDormer() {
-      mortState.activeBp = '';
+      mortState.activeBp = ''; mortState.activeOpt = '';
       mod.eastDormer = !mod.eastDormer;
       if (mod.eastDormer && typeof costState !== 'undefined' && costState.itemModes.east_dormer === 'off') {
         delete costState.itemModes.east_dormer;
@@ -6528,7 +6559,7 @@ three/build/three.module.js:
       syncModularUI();
     }
     function toggleExtWestDormer() {
-      mortState.activeBp = '';
+      mortState.activeBp = ''; mortState.activeOpt = '';
       if (mod.ext !== 'two') {
         mod.ext = 'two';
         mod.extWestDormer = true;
@@ -6538,7 +6569,7 @@ three/build/three.module.js:
       syncModularUI();
     }
     function setFrontDoor(pos) {
-      mortState.activeBp = '';
+      mortState.activeBp = ''; mortState.activeOpt = '';
       mod.frontDoor = pos;
       // Flush garage covers the West side door (Z=17.2..18.1), so switching back to West side door shifts garage back to Rear
       if (pos === 'side' && mod.garagePos === 'flush') mod.garagePos = 'rear';
@@ -6548,7 +6579,7 @@ three/build/three.module.js:
       syncModularUI();
     }
     function setGaragePos(pos) {
-      mortState.activeBp = '';
+      mortState.activeBp = ''; mortState.activeOpt = '';
       mod.garagePos = pos;
       // Moving garage flush to Z=12.2..19.2 physically covers the old West side door, so automatically pair with Front Door on North Front!
       if (pos === 'flush' && mod.frontDoor === 'side') {
@@ -10618,6 +10649,7 @@ three/build/three.module.js:
     }
 
     function updateVisBudgetStrip() {
+      if (typeof renderOpt10Deck === 'function') renderOpt10Deck();
       const el = document.getElementById('vis-budget-strip');
       if (!el) return;
       const b = calcScenarioBudget(scenario);
@@ -10734,6 +10766,7 @@ three/build/three.module.js:
       }
 
       activeChips.sort((a, c) => c.cost - a.cost);
+      if (typeof window.chipsExpanded === 'undefined') window.chipsExpanded = false;
 
       const mkChip = (c) => {
         const cls = c.eff === 'off' ? 'c-off' : (c.eff === 'mat' ? 'c-mat' : 'c-trd');
@@ -10745,17 +10778,22 @@ three/build/three.module.js:
         return `<button class="c-chip ${cls}" onclick="${fn}" title="${tip}"><span class="cd" style="background:${c.dotCol}"></span><span>${c.lbl} <strong>${tag}</strong></span></button>`;
       };
 
+      const shownActive = window.chipsExpanded ? activeChips : activeChips.slice(0, 7);
+      const hiddenCnt = Math.max(0, activeChips.length - shownActive.length) + (window.chipsExpanded ? 0 : offChips.length);
+
       el.innerHTML =
         `<div class="chip-hd">`
-        + `<div class="chip-hd-left"><strong>Where Every £ Goes (${fmtGBP(b.grand)}):</strong> <span style="color:var(--muted);">Click any pill to cycle <strong>Trade → DIY Mat → OFF (£0)</strong> — zero hidden costs!</span></div>`
+        + `<div class="chip-hd-left"><strong>Where Every £ Goes (${fmtGBP(b.grand)}):</strong> <span style="color:var(--muted);">Click any pill: <strong>Trade → DIY Mat → OFF (£0)</strong></span></div>`
         + `<div class="chip-hd-btns">`
         + `<button onclick="toggleInsideGutGroup()" title="Toggles existing house Kitchen, Bath/WC, Rewire, Boiler, Artex, Stairs/Rooms, Fees & Rent">🏠 Inside House Gut (${insideAnyOn ? fmtK(insideTot)+' ON' : 'OFF £0'})</button>`
         + `<button class="zero-btn" onclick="zeroAllCosts()" title="Turn EVERY option & contingency OFF (£0) so you can click ON only what you want!">🧹 Zero All → £0</button>`
-        + `<button onclick="applyBudgetPreset('reset');mod.contingencyOn=true;syncModularUI();" title="Turn active layout items back ON at Full Trade">↺ Restore Active</button>`
+        + `<button onclick="applyBudgetPreset('reset');mod.contingencyOn=true;syncModularUI();" title="Turn active layout items back ON at Full Trade">↺ Restore</button>`
+        + `<button onclick="window.chipsExpanded=!window.chipsExpanded;renderCostChipStrip();">${window.chipsExpanded ? '▴ Top 7 Only' : '▾ All '+(activeChips.length+offChips.length)+' Items'}</button>`
         + `</div></div>`
         + `<div class="chip-list">`
-        + (activeChips.length ? activeChips.map(mkChip).join('') : `<span style="color:#15803d;font-weight:700;">✓ All renovation items OFF (£0) — click any item below or module above to add!</span>`)
-        + (offChips.length ? `<span style="color:var(--muted);font-weight:700;margin:0 4px;">OFF:</span>` + offChips.map(mkChip).join('') : '')
+        + (shownActive.length ? shownActive.map(mkChip).join('') : `<span style="color:#15803d;font-weight:700;">✓ All renovation items OFF (£0) — click "+ All Items" or any module above to add!</span>`)
+        + (!window.chipsExpanded && hiddenCnt > 0 ? `<button class="c-chip" onclick="window.chipsExpanded=true;renderCostChipStrip();">+${hiddenCnt} more items ▾</button>` : '')
+        + (window.chipsExpanded && offChips.length ? `<span style="color:var(--muted);font-weight:700;margin:0 4px;">OFF:</span>` + offChips.map(mkChip).join('') : '')
         + `</div>`;
     }
 
@@ -10886,8 +10924,8 @@ three/build/three.module.js:
         if (!item) continue;
         const cur = getItemMode(pin.id);
         const eff = (cur === 'auto') ? (costState.labour === 'mat' ? 'mat' : 'trade') : cur;
-        const isOff = (cur === 'off') || (pin.id === 'solar' && !solarOn);
         const cost = getItemCost(item, scenario);
+        const isOff = (cur === 'off') || (pin.id === 'solar' && !solarOn) || (cost === 0);
         const m25 = Math.round(calcMonthlyAmt(cost, 25)), m30 = Math.round(calcMonthlyAmt(cost, 30));
         const cls = isOff ? 'm-off' : (eff === 'mat' ? 'm-mat' : 'm-trade');
         const tag = isOff ? 'OFF' : (eff === 'mat' ? 'DIY MAT' : (pin.id === 'solar' ? 'ON' : 'TRADE'));
@@ -11243,6 +11281,176 @@ three/build/three.module.js:
       }
     }
 
+    let opt10Collapsed = false;
+    const TEN_OPTIONS = [
+      {
+        id:'opt1', num:1, short:'Smart Internal Gut + DIY Office', tag:'Lowest Risk', accent:'#475569', cam:'garden',
+        desc:'No extension · Full interior gut (Kitchen, Bath/WC, Rewire, Boiler, Artex) + DIY Rear Office & Patio · 141m² garden',
+        cfg:{ ext:'none', eastDormer:false, extWestDormer:false, frontDoor:'side', garagePos:'rear', finish:'orig', solar:false, spec:'mid', target:60000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', garage_office:'mat', garden:'mat', playroom:'off', driveway:'off', ext_clad:'off', ex_wins:'off', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt2', num:2, short:'Front Door + Flush Office (No Ext)', tag:'163m² Mega-Gdn!', accent:'#0d9488', cam:'street',
+        desc:'Move Door to Front (+Central Hall) + Move Garage Flush w/ Front (+22m²) · Full gut + DIY K-Rend/Drive · Huge 163m² garden!',
+        cfg:{ ext:'none', eastDormer:false, extWestDormer:false, frontDoor:'front', garagePos:'flush', finish:'cedar', solar:false, spec:'mid', target:90000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', front_door_move:'mat', garage_move:'mat', garage_office:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', playroom:'off', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt3', num:3, short:'Welsh-PD Flat Skylight Hub (Lean)', tag:'Under £130k!', accent:'#0284c7', cam:'garden',
+        desc:'Flat + 2× Skylights (58m² Island Hub + 7.3m Bi-Folds) · Keep side door, white wins & rear DIY Office + DIY Patio/Floors',
+        cfg:{ ext:'flat', eastDormer:false, extWestDormer:false, frontDoor:'side', garagePos:'rear', finish:'orig', solar:false, spec:'mid', target:130000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', garage_office:'mat', garden:'mat', ext_clad:'off', ex_wins:'off', playroom:'off', driveway:'off', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt4', num:4, short:'★ Front-Hall Flat Family Complete', tag:'★ ~£142k Sweet Spot', accent:'#15803d', cam:'street',
+        desc:'Move Door to Front (+Hall) + Flat Skylight Hub + DIY Rear Office + Kids Playroom + 5-Feat Garden + New Drive + Cedar Clad',
+        cfg:{ ext:'flat', eastDormer:false, extWestDormer:false, frontDoor:'front', garagePos:'rear', finish:'cedar', solar:false, spec:'mid', target:145000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', front_door_move:'mat', garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', ex_wins:'off', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt5', num:5, short:'Front-Hall + Flush Gar. + Flat Hub', tag:'121m² Gdn + Hub', accent:'#16a34a', cam:'street',
+        desc:'Move Door North + Flush Side Office (+22m² SW garden -> 121m²!) + Flat Skylight Hub + Playroom + New Drive + Cedar Clad',
+        cfg:{ ext:'flat', eastDormer:false, extWestDormer:false, frontDoor:'front', garagePos:'flush', finish:'cedar', solar:false, spec:'mid', target:165000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', front_door_move:'mat', garage_move:'mat', garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt6', num:6, short:'Double Dormer + Front-Hall Flat', tag:'Zero Eaves Void', accent:'#0f766e', cam:'garden',
+        desc:'Full East + West Box Dormers (4 full-ht upstairs beds, no 2-St ext!) + Front Door/Hall + Flat Hub + DIY Office/Playroom/Drive',
+        cfg:{ ext:'flat', eastDormer:true, extWestDormer:false, frontDoor:'front', garagePos:'rear', finish:'graphite', solar:false, spec:'mid', target:175000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', front_door_move:'mat', garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt7', num:7, short:'1-St Vaulted + No Garage (117m²)', tag:'Open Sun Lawn', accent:'#d97706', cam:'garden',
+        desc:'Move Door to Front + Demolish Garage (opens W sun!) + 1-St Vaulted Apex Hub + Larger 4.2×3m Studio + Charred Black Clad',
+        cfg:{ ext:'vault', eastDormer:false, extWestDormer:false, frontDoor:'front', garagePos:'none', finish:'black', solar:false, spec:'mid', target:180000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', front_door_move:'mat', garage_move:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt8', num:8, short:'★ 2-St Vaulted Master Smart DIY', tag:'★ Best 2-St Value', accent:'#7c3aed', cam:'garden',
+        desc:'2-St Vaulted Master + En-Suite + Apex Glass · Keep Rear DIY Office (£0 garage move waste!) + DIY Floors/Garden + Cedar Clad',
+        cfg:{ ext:'two', eastDormer:false, extWestDormer:false, frontDoor:'side', garagePos:'rear', finish:'cedar', solar:false, spec:'mid', target:195000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', ensuite:'mat', bath_wc:'mat', garage_office:'mat', garden:'mat', ext_clad:'mat', playroom:'off', driveway:'off', solar:'off', move_rent:'off' } }
+      },
+      {
+        id:'opt9', num:9, short:'Front Door + Flush Gar. + 1-St Vault', tag:'+22m² Gdn+Solar', accent:'#0369a1', cam:'street',
+        desc:'Move Door North + Flush Side Office (+22m² SW garden -> 121m²!) + 1-St Vaulted Apex Hub + Playroom + Drive + Solar/Battery',
+        cfg:{ ext:'vault', eastDormer:false, extWestDormer:false, frontDoor:'front', garagePos:'flush', finish:'cedar', solar:true, spec:'mid', target:200000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', bath_wc:'mat', front_door_move:'mat', garage_move:'mat', garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', move_rent:'off' } }
+      },
+      {
+        id:'opt10', num:10, short:'Front Door + Flush Gar. + 2-St Master', tag:'Ultimate Forever', accent:'#6d28d9', cam:'street',
+        desc:'Move Door North + Flush Side Office (+22m² SW garden -> 121m²!) + 2-St Vaulted Master + En-Suite + Playroom + Drive + Cedar',
+        cfg:{ ext:'two', eastDormer:false, extWestDormer:false, frontDoor:'front', garagePos:'flush', finish:'cedar', solar:false, spec:'mid', target:215000,
+          modes:{ strip:'mat', floor_ext:'mat', ex_rooms:'mat', kitchen:'mat', ensuite:'mat', bath_wc:'mat', front_door_move:'mat', garage_move:'mat', garage_office:'mat', playroom:'mat', garden:'mat', driveway:'mat', ext_clad:'mat', solar:'off', move_rent:'off' } }
+      }
+    ];
+
+    function evalOptionMetrics(opt) {
+      const snap = {
+        mod: { ...mod }, fin: finishMode, sol: solarOn,
+        spec: costState.spec, zSpecs: { ...costState.zoneSpecs },
+        lab: costState.labour, modes: { ...costState.itemModes }, sc: scenario
+      };
+      const c = opt.cfg;
+      mod.ext = c.ext; mod.eastDormer = c.eastDormer; mod.extWestDormer = c.extWestDormer;
+      mod.frontDoor = c.frontDoor; mod.garagePos = c.garagePos; mod.contingencyOn = true;
+      finishMode = c.finish; solarOn = c.solar;
+      costState.spec = c.spec || 'mid'; costState.zoneSpecs = {}; costState.labour = 'trade';
+      costState.itemModes = { ...c.modes };
+      scenario = deriveLegacyScenario();
+
+      const b = calcScenarioBudget(scenario);
+      const mt = calcMortgage(b.grand);
+      const val = calcRosewoodGDV(b);
+
+      const hasExt = (c.ext !== 'none');
+      const playOn = (c.modes.playroom !== 'off');
+      let gardenM2 = hasExt ? 109 : 141;
+      if (playOn) gardenM2 -= (c.garagePos === 'none' ? 13 : 10);
+      if (c.garagePos === 'flush') gardenM2 += 22;
+      else if (c.garagePos === 'none') gardenM2 += 21;
+
+      let houseM2 = 129;
+      if (hasExt) houseM2 += 31;
+      if (c.ext === 'two') houseM2 += (c.extWestDormer ? 28 : 24);
+      if (c.eastDormer) houseM2 += 13;
+
+      Object.assign(mod, snap.mod);
+      finishMode = snap.fin; solarOn = snap.sol;
+      costState.spec = snap.spec; costState.zoneSpecs = snap.zSpecs;
+      costState.labour = snap.lab; costState.itemModes = snap.modes;
+      scenario = snap.sc;
+
+      return { b, mt, val, houseM2, gardenM2 };
+    }
+
+    function applyTenOption(optId, jumpTo3D) {
+      const opt = TEN_OPTIONS.find(o => o.id === optId);
+      if (!opt) return;
+      const c = opt.cfg;
+      mortState.activeOpt = optId;
+      mortState.activeBp = '';
+      mod.ext = c.ext; mod.eastDormer = c.eastDormer; mod.extWestDormer = c.extWestDormer;
+      mod.frontDoor = c.frontDoor; mod.garagePos = c.garagePos; mod.contingencyOn = true;
+      finishMode = c.finish;
+      if (c.finish !== 'orig') lastModernFinish = c.finish;
+      ['cedar','black','graphite','sage','orig'].forEach(k => { const el=document.getElementById('st-'+k); if(el) el.classList.toggle('active', k===finishMode); });
+      solarOn = !!c.solar;
+      const bs = document.getElementById('btn-solar');
+      if (bs) { bs.classList.toggle('active', solarOn); bs.textContent = solarOn ? '☀ Solar + Battery: ON' : '☀ Solar + Battery: OFF'; }
+      costState.spec = c.spec || 'mid';
+      costState.zoneSpecs = {};
+      costState.labour = 'trade';
+      costState.targetBudget = c.target || 140000;
+      costState.itemModes = { ...c.modes };
+      if (jumpTo3D && currentTab !== '3d') switchTab('3d');
+      if (cutawayMode === 0) {
+        if (opt.cam === 'street') {
+          cam.tx = 6.2; cam.ty = 2.1; cam.tz = 15.2; cam.yaw = -2.05; cam.pitch = 0.25; cam.dist = 19.0;
+        } else {
+          cam.tx = 6.3; cam.ty = 2.2; cam.tz = 25.0; cam.yaw = 2.08; cam.pitch = 0.30; cam.dist = 20.8;
+        }
+      }
+      syncModularUI();
+    }
+
+    function toggleOpt10Deck() {
+      opt10Collapsed = !opt10Collapsed;
+      renderOpt10Deck();
+    }
+
+    function renderOpt10Deck() {
+      const el = document.getElementById('opt10-wrap');
+      if (!el) return;
+      const curOpt = TEN_OPTIONS.find(o => o.id === mortState.activeOpt);
+      if (opt10Collapsed) {
+        el.innerHTML = `<div class="opt10-hd"><div><strong>10 Curated Layout &amp; Budget Options (£60k → £220k)</strong>${curOpt ? ` · Active: <strong>#${curOpt.num} ${curOpt.short}</strong>` : ''}</div><button class="opt10-hd-btn" onclick="toggleOpt10Deck()">▾ Show All 10 Options</button></div>`;
+        return;
+      }
+      const cardsHtml = TEN_OPTIONS.map(opt => {
+        const m = evalOptionMetrics(opt);
+        const isAct = (mortState.activeOpt === opt.id);
+        const eq = m.val.equityGap;
+        const eqCls = eq >= -25000 ? 'eq-ok' : (eq >= -50000 ? 'eq-warn' : 'eq-bad');
+        const eqSign = eq >= 0 ? ('+' + fmtK(eq)) : ('−' + fmtK(-eq));
+        const doorLbl = opt.cfg.frontDoor === 'front' ? '🚪Front' : '🚪Side';
+        const garLbl = opt.cfg.garagePos === 'flush' ? '🚗Flush(+22m²)' : (opt.cfg.garagePos === 'none' ? '🌿NoGar' : '🏢RearOff');
+        return `<button class="opt10-card${isAct?' active':''}" onclick="applyTenOption('${opt.id}', false)" title="${opt.desc}">`
+          + `<div class="opt10-top"><span class="opt10-num" style="background:${opt.accent}">#${opt.num}</span><span class="opt10-tag">${opt.tag}</span></div>`
+          + `<div class="opt10-ttl">${opt.short}</div>`
+          + `<div class="opt10-prc"><strong style="color:${opt.accent}">${fmtGBP(m.b.grand)}</strong><span>30y £${Math.round(m.mt.mo30).toLocaleString('en-GB')}/m</span></div>`
+          + `<div class="opt10-sub">${m.houseM2}m² · ${m.gardenM2}m² Gdn · ${doorLbl} · ${garLbl}</div>`
+          + `<div class="opt10-eq ${eqCls}">Worth ~${fmtK(m.val.gdv)} vs ${fmtK(m.val.totalIn)} (${eqSign})</div>`
+          + `</button>`;
+      }).join('');
+      el.innerHTML =
+        `<div class="opt10-hd">`
+        + `<div><strong>10 Layout &amp; Budget Options (Click Any Card to Load in 3D &amp; 2D):</strong> <span style="color:var(--muted);">Uses your DIY free labour on non-structural Plot/Garage/Floors · Live SA10 street-ceiling check on ${fmtK(mortState.buy)} buy</span></div>`
+        + `<button class="opt10-hd-btn" onclick="toggleOpt10Deck()">▴ Compact</button>`
+        + `</div>`
+        + `<div class="opt10-grid">${cardsHtml}</div>`;
+    }
+
     function renderBudgetTab() {
       const root = document.getElementById('budget-root');
       if (!root) return;
@@ -11364,6 +11572,48 @@ three/build/three.module.js:
       })();
 
       root.innerHTML = `
+        <div class="budget-subttl" style="margin-top:0;">
+          <span>10 Complete Layout &amp; Budget Blueprints — Side-by-Side Value &amp; SA10 Street-Ceiling Matrix</span>
+          <span style="font-size:11.5px;color:var(--muted);font-weight:500;">Click any row to load straight into the 3D House &amp; 2D Floor Plan</span>
+        </div>
+        <div class="tbl-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th># / Blueprint Layout</th>
+                <th>Door &amp; Garage</th>
+                <th>House / Garden</th>
+                <th>Reno Budget (DIY Hyb.)</th>
+                <th>Total In (${fmtK(mortState.buy)} Buy)</th>
+                <th>Est. SA10 Value</th>
+                <th>Equity / Ceiling Gap</th>
+                <th>Mortgage (25y / 30y)</th>
+                <th>3D Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${TEN_OPTIONS.map(opt => {
+                const m = evalOptionMetrics(opt);
+                const isAct = mortState.activeOpt === opt.id;
+                const eq = m.val.equityGap;
+                const eqCol = eq >= -25000 ? '#15803d' : (eq >= -50000 ? '#d97706' : '#dc2626');
+                const doorGar = (opt.cfg.frontDoor === 'front' ? 'North Front + Hall' : 'West Side (As-Is)') + ' · ' + (opt.cfg.garagePos === 'flush' ? 'Flush Side (+22m²)' : (opt.cfg.garagePos === 'none' ? 'Garage Removed' : 'Rear DIY Office'));
+                return `<tr style="${isAct?'background:rgba(2,132,199,0.09);':''}">`
+                  + `<td><strong style="color:${opt.accent}">#${opt.num}. ${opt.short}</strong> <span class="tag tag-diy">${opt.tag}</span><br><span style="font-size:11px;color:var(--muted);">${opt.desc}</span></td>`
+                  + `<td style="font-size:11.5px;">${doorGar}</td>`
+                  + `<td><strong>${m.houseM2} m²</strong><br><span style="font-size:11px;color:var(--muted);">${m.gardenM2} m² garden</span></td>`
+                  + `<td><strong style="color:${opt.accent};font-size:13px;">${fmtGBP(m.b.grand)}</strong></td>`
+                  + `<td>${fmtGBP(m.val.totalIn)}</td>`
+                  + `<td><strong>~${fmtGBP(m.val.gdv)}</strong></td>`
+                  + `<td><strong style="color:${eqCol};">${eq>=0?'+'+fmtGBP(eq):'−'+fmtGBP(-eq)}</strong></td>`
+                  + `<td><strong>30y: ${fmtGBP(m.mt.mo30)}/mo</strong><br><span style="font-size:11px;color:var(--muted);">25y: ${fmtGBP(m.mt.mo25)}/mo</span></td>`
+                  + `<td><button class="walk-btn" style="padding:4px 9px;font-size:11px;cursor:pointer;border-radius:7px;border:1px solid var(--border);" onclick="applyTenOption('${opt.id}', true)">👁 Load 3D</button></td>`
+                  + `</tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
         <div class="budget-bar">
           <div class="budget-grp">
             <span class="ctrl-label">Global Labour</span>
